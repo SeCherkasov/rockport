@@ -74,6 +74,8 @@ running the port.
 - CMake 3.20 or newer, Ninja, and GNU Make.
 - GCC/G++ with C++20 support. MSVC is not supported.
 - Python 3.10+ for the i686 builds and the analysis tooling.
+- Git LFS for the bundled Xbox 360 texture pack; run `git lfs install` before
+  cloning.
 - Linux x64: SDL2 development headers, `glslangValidator`, a Vulkan loader,
   and either a Vulkan 1.3 or OpenGL 4.6 driver. XRandR headers are optional.
 - Linux i686: 32-bit glibc, libstdc++, SDL2, and matching graphics drivers.

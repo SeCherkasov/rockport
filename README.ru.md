@@ -75,6 +75,8 @@ x64 имеет смысл для разработки, сравнения с i68
 - CMake 3.20+, Ninja и GNU Make.
 - GCC/G++ с C++20. MSVC не поддерживается.
 - Python 3.10+ для i686-сборок и инструментов анализа.
+- Git LFS для вложенного пакета текстур Xbox 360; выполните `git lfs install`
+  перед клонированием.
 - Linux x64: заголовки SDL2, `glslangValidator`, Vulkan loader и драйвер
   Vulkan 1.3 либо OpenGL 4.6. Заголовки XRandR необязательны.
 - Linux i686: 32-битные glibc, libstdc++, SDL2 и подходящие графические
