@@ -1,0 +1,1454 @@
+#define NFS_COPY_DEFINITIONS
+#include "game/world/original_data/hot_position_script_token.h"
+// .rdata: world.
+#include "game/world/effects/skid_set_definition.h"
+#include "game/world/roads/path_finder.h"
+#include "game/world/original_data/low_rdata.h"
+#include "game/world/roads/road_profile_storage.h"
+#include "game/world/roads/wroadnav.h"
+//
+// The original's .rdata, one definition per object of the `make
+// globals` map, at the place the linker gives it: every object is in its
+// own subsection `.ordata$0x<address>`, which cmake/win32_layout.ld
+// concatenates sorted by name, that is by the original's address, each
+// aligned to four as the original laid them out. The symbol is the
+// object's label: `nfs_data_N` resolves to it (tools/nfsre/datanames.py),
+// and `make datasrc` compares the built executable with the original image
+// object by object, a pointer by what it points at. `field_XX` has a type
+// the original's own reads prove (tools/nfsre/datatypes.py); `unk_XX` is a
+// word or byte nothing proves a type for. Only the self-boot executable
+// builds this file: the ASI module reads the same bytes inside speed.exe.
+
+#include "game/car/render/car_service_packet.h"
+#include "game/world/vehicles/world_service_packet_size.h"
+
+#include "game/world/original_data/objects.h"
+#include "core/original_data/shared/objects.h"
+#include "game/world/legacy/helirenderconn.h"
+#include "game/world/render/smackable_render_connection.h"
+#include "game/world/render/vehicle_fragment_connection.h"
+
+namespace nfs::copy {
+
+using HotPositionScriptTokenStorage = char[16];
+NFS_COPY_RDATA(0x008B4750)
+const HotPositionScriptTokenStorage NFS_COPY_NAME(hotPositionScriptToken) = "HOTPOSITION:";
+
+// Original exception cleanup passes this tag to the block-only release entry.
+using TrackStreamerPoolReleaseTagStorage = char[16];
+NFS_COPY_RDATA(0x008B2AF0)
+const TrackStreamerPoolReleaseTagStorage NFS_COPY_NAME(trackStreamerPoolReleaseTag) = "TSMemoryPool";
+
+NFS_COPY_RDATA(0x008B2A08)
+const Rdata_008B2A08 NFS_COPY_NAME(skidSegmentEncodingAndPoolName) = {
+    0.015625f, "SKID_ROAD", {}
+};
+NFS_COPY_ALIAS(rdata_008B2A08, skidSegmentEncodingAndPoolName, 0);
+
+NFS_COPY_RDATA(0x008B5B30)
+const float NFS_COPY_NAME(roadDirectionReverseByteScale) = -0.007874016f;
+NFS_COPY_ALIAS(rdata_008B5B30, roadDirectionReverseByteScale, 0);
+
+
+// Physical remnants belong to the removed run, not to the live EH object.
+template <typename T, unsigned N>
+struct __attribute__((packed)) RdataWithRemovedTail {
+    T payload;
+    uint8_t removed_tail[N];
+};
+NFS_COPY_CODE(8916176); // 0x00880CD0: IsSkinned native instance cleanup.
+NFS_COPY_REF(rdata_008E4770);
+// Keep 4 physical bytes of the remaining removed gap.
+using Group_008E4770WithTail = RdataWithRemovedTail<Rdata_008E4770, 4>;
+static_assert(sizeof(Group_008E4770WithTail) == sizeof(Rdata_008E4770) + 4);
+static_assert(offsetof(Group_008E4770WithTail, payload) == 0);
+NFS_COPY_RDATA(0x008E4770)
+const Group_008E4770WithTail NFS_COPY_NAME(group_008E4770_with_tail) = {{
+    -1, nfs_code_8916176, 0x19930520u, 1,
+    rdata_008E4770_ref, 0, nullptr, 0, nullptr
+}, {}};
+NFS_COPY_ALIAS(rdata_008E4770, group_008E4770_with_tail, 0);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+NFS_COPY_CODE(7864016); // 0x0077FED0: 77FDF0 catch-all deallocate/rethrow.
+NFS_COPY_REF(rdata_008E5F0C);
+// Restore 4 physical bytes after the removed run at 0x008E5F5C (452 original bytes).
+using Group_008E5F0CWithTail = RdataWithRemovedTail<Rdata_008E5F0C, 4>;
+static_assert(sizeof(Group_008E5F0CWithTail) == sizeof(Rdata_008E5F0C) + 4);
+
+NFS_COPY_RDATA(0x008E5F0C)
+const Group_008E5F0CWithTail NFS_COPY_NAME(group_008E5F0C_with_tail) = {{
+    {{-1, nullptr}, {-1, nullptr}},
+    {0, nullptr, {}, nfs_code_7864016},
+    {0, 0, 1, 1, rdata_008E5F0C_ref + 0x10},
+    0x19930520u, 2, rdata_008E5F0C_ref, 1,
+    rdata_008E5F0C_ref + 0x20, {}
+}, {}};
+NFS_COPY_ALIAS(rdata_008E5F0C, group_008E5F0C_with_tail, 0);
+
+// Gather783D70 now uses its C++ runtime cleanup credit. Its old map/FuncInfo
+// has no live registration or reader; retain only the physical 36+4-byte slot.
+// In particular, do not recreate the removed borrowed-EBP cleanup action.
+using Group_008E6120WithTail = RdataWithRemovedTail<Rdata_008E6120, 4>;
+static_assert(sizeof(Group_008E6120WithTail) == sizeof(Rdata_008E6120) + 4);
+
+NFS_COPY_RDATA(0x008E6120)
+const Group_008E6120WithTail NFS_COPY_NAME(group_008E6120_with_tail) = {};
+NFS_COPY_ALIAS(rdata_008E6120, group_008E6120_with_tail, 0);
+
+NFS_COPY_CODE(4204800);
+NFS_COPY_CODE(4204832);
+NFS_COPY_CODE(4204848);
+NFS_COPY_CODE(4220416);
+NFS_COPY_CODE(4220432);
+NFS_COPY_CODE(4220464);
+NFS_COPY_CODE(4220496);
+NFS_COPY_CODE(4259264);
+NFS_COPY_CODE(4259280);
+NFS_COPY_CODE(4259296);
+NFS_COPY_CODE(4893392);
+NFS_COPY_CODE(4893408);
+NFS_COPY_CODE(7302912);
+NFS_COPY_CODE(7564160);
+NFS_COPY_CODE(7591872);
+NFS_COPY_CODE(7591888);
+NFS_COPY_CODE(7591952);
+NFS_COPY_CODE(7592000);
+NFS_COPY_CODE(7597584);
+NFS_COPY_CODE(7610336);
+NFS_COPY_CODE(7610480);
+NFS_COPY_CODE(7610608);
+NFS_COPY_CODE(7610992);
+NFS_COPY_CODE(7611008);
+NFS_COPY_CODE(7632576);
+NFS_COPY_CODE(7632592);
+NFS_COPY_CODE(7648832);
+NFS_COPY_CODE(7686112);
+NFS_COPY_CODE(7686128);
+NFS_COPY_CODE(7686144);
+NFS_COPY_CODE(7686160);
+NFS_COPY_CODE(7704560);
+NFS_COPY_CODE(7704576);
+NFS_COPY_CODE(7704592);
+NFS_COPY_CODE(7705264);
+NFS_COPY_CODE(7705568);
+NFS_COPY_CODE(7711200);
+NFS_COPY_CODE(7711616);
+NFS_COPY_CODE(7711648);
+NFS_COPY_CODE(7717424);
+NFS_COPY_CODE(7766752);
+NFS_COPY_CODE(7766896);
+NFS_COPY_CODE(7767120);
+NFS_COPY_CODE(7767264);
+NFS_COPY_CODE(7801680);
+NFS_COPY_CODE(7801712);
+NFS_COPY_CODE(7814608);
+NFS_COPY_CODE(7814624);
+NFS_COPY_CODE(7814640);
+NFS_COPY_CODE(7845568);
+NFS_COPY_CODE(7899040);
+NFS_COPY_CODE(8147456);
+NFS_COPY_REF(rdata_0089494C);
+
+
+
+
+NFS_COPY_CODE(8910512);
+NFS_COPY_CODE(8910520);
+NFS_COPY_REF(rdata_008E2C20);
+// Restore 4 physical bytes after the removed run at 0x008E2C4C (276 original bytes).
+using Group_008E2C20WithTail = RdataWithRemovedTail<Rdata_008E2C20, 4>;
+static_assert(sizeof(Group_008E2C20WithTail) == sizeof(Rdata_008E2C20) + 4);
+
+NFS_COPY_RDATA(0x008E2C20)
+const Group_008E2C20WithTail NFS_COPY_NAME(group_008E2C20_with_tail) = {{
+    {{-1, nfs_code_8910512}, {0, nfs_code_8910520}},
+    0x19930520u, 2, rdata_008E2C20_ref, 0, {}
+}, {}};
+NFS_COPY_ALIAS(rdata_008E2C20, group_008E2C20_with_tail, 0);
+
+NFS_COPY_CODE(8921600); // 0x00882200: 786750 list cleanup.
+NFS_COPY_REF(rdata_008E6298);
+// Restore 4 physical bytes after the removed run at 0x008E62BC (708 original bytes).
+using Group_008E6298WithTail = RdataWithRemovedTail<Rdata_008E6298, 4>;
+static_assert(sizeof(Group_008E6298WithTail) == sizeof(Rdata_008E6298) + 4);
+
+NFS_COPY_RDATA(0x008E6298)
+const Group_008E6298WithTail NFS_COPY_NAME(group_008E6298_with_tail) = {{
+    -1, nfs_code_8921600, 0x19930520u, 1,
+    rdata_008E6298_ref, 0, {}
+}, {}};
+NFS_COPY_ALIAS(rdata_008E6298, group_008E6298_with_tail, 0);
+
+NFS_COPY_RDATA(0x0089097C)
+const float NFS_COPY_NAME(rdata_0089097C) = 0.9999f;
+
+NFS_COPY_RDATA(0x00894678)
+const Rdata_00894678 NFS_COPY_NAME(rdata_00894678) = {
+    0.4f,
+    {
+        0x3e800000u, 0x41a00000u, 0x42c80000u, 0x40a00000u, 0x42200000u,
+        0x40400000u, 0x41a00000u, 0x41200000u, 0x41a00000u, 0x42b40000u
+    }
+};
+
+NFS_COPY_RDATA(0x00894770)
+const Rdata_00894770 NFS_COPY_NAME(rdata_00894770) = {0.1f, 3.0f, 3.5f, 2.0f};
+
+NFS_COPY_RDATA(0x0089494C)
+const Rdata_0089494C NFS_COPY_NAME(rdata_0089494C) = {"Seeulator", {}};
+
+NFS_COPY_RDATA(0x00894AC4)
+const float NFS_COPY_NAME(rdata_00894AC4) = 32768.0f;
+
+NFS_COPY_RDATA(0x00894B54)
+const float NFS_COPY_NAME(rdata_00894B54) = 15.960001f;
+
+NFS_COPY_RDATA(0x008A869C)
+const Rdata_008A869C NFS_COPY_NAME(rdata_008A869C) = {"CARS\\TEXTURES.BIN", {}};
+
+NFS_COPY_RDATA(0x008A87A4)
+const uint32_t NFS_COPY_NAME(rdata_008A87A4) = 0x00004350u;
+
+NFS_COPY_RDATA(0x008A8A98)
+const Rdata_008A8A98 NFS_COPY_NAME(rdata_008A8A98) = "CODEINE";
+
+NFS_COPY_RDATA(0x008A8CDC)
+const Rdata_008A8CDC NFS_COPY_NAME(rdata_008A8CDC) = {
+    "BeginGameFlowLoadTrack", {}
+};
+
+NFS_COPY_RDATA(0x008A8CF4)
+const Rdata_008A8CF4 NFS_COPY_NAME(rdata_008A8CF4) = {
+    "TRACKS\\STREAM%s.BUN", {}
+};
+
+NFS_COPY_RDATA(0x008A8D0C)
+const Rdata_008A8D0C NFS_COPY_NAME(rdata_008A8D0C) = {"BeginWorldLoad", {}};
+
+NFS_COPY_RDATA(0x008A8E48)
+const Rdata_008A8E48 NFS_COPY_NAME(rdata_008A8E48) = "Build Type: %s\012";
+
+NFS_COPY_RDATA(0x008A8E58)
+const Rdata_008A8E58 NFS_COPY_NAME(rdata_008A8E58) =
+    "ERROR:  Joylog captured with %s, you're running %s\012";
+
+NFS_COPY_RDATA(0x008A8E8C)
+const Rdata_008A8E8C NFS_COPY_NAME(rdata_008A8E8C) = {
+    "Joylog Build Version: %s\012", {}, 0x0074704fu
+};
+
+NFS_COPY_RDATA(0x008A8EAC)
+const Rdata_008A8EAC NFS_COPY_NAME(rdata_008A8EAC) = {" Release", {}};
+
+NFS_COPY_RDATA(0x008A8EB8)
+const Rdata_008A8EB8 NFS_COPY_NAME(rdata_008A8EB8) = "Changelist: %s\012";
+
+NFS_COPY_RDATA(0x008A8EC8)
+const Rdata_008A8EC8 NFS_COPY_NAME(rdata_008A8EC8) = {
+    "Joylog Changelist: %s\012", 0x00
+};
+
+NFS_COPY_RDATA(0x008A916C)
+const Rdata_008A916C NFS_COPY_NAME(rdata_008A916C) = {"TRACKS\\%s.BUN", {}};
+
+NFS_COPY_RDATA(0x008A917C)
+const Rdata_008A917C NFS_COPY_NAME(rdata_008A917C) = {
+    "GLOBAL\\INGAMEB.BUN", {}
+};
+
+NFS_COPY_RDATA(0x008A9190)
+const Rdata_008A9190 NFS_COPY_NAME(rdata_008A9190) = {
+    "GLOBAL\\INGAMEB.LZC", {}
+};
+
+NFS_COPY_RDATA(0x008A91A4)
+const Rdata_008A91A4 NFS_COPY_NAME(rdata_008A91A4) = {
+    "Global\\InGameSplitScreen.bun", {}
+};
+
+NFS_COPY_RDATA(0x008A91C4)
+const Rdata_008A91C4 NFS_COPY_NAME(rdata_008A91C4) = {
+    "Global\\InGameA.bun", {}
+};
+
+NFS_COPY_RDATA(0x008A91D8)
+const Rdata_008A91D8 NFS_COPY_NAME(rdata_008A91D8) = {
+    "RegionLoader::LoadHandler", {}
+};
+
+NFS_COPY_RDATA(0x008A9288)
+const Rdata_008A9288 NFS_COPY_NAME(rdata_008A9288) = {
+    "193669 193671 193675 193772...", {}
+};
+
+NFS_COPY_RDATA(0x008AB248)
+const float NFS_COPY_NAME(rdata_008AB248) = 23592960.0f;
+
+NFS_COPY_RDATA(0x008AB698)
+const float NFS_COPY_NAME(rdata_008AB698) = 0.71428573f;
+
+NFS_COPY_RDATA(0x008ADF84)
+const float NFS_COPY_NAME(rdata_008ADF84) = 6.0f;
+
+NFS_COPY_RDATA(0x008ADF88)
+const float NFS_COPY_NAME(rdata_008ADF88) = 250.0f;
+
+NFS_COPY_RDATA(0x008ADF8C)
+const Rdata_008ADF8C NFS_COPY_NAME(rdata_008ADF8C) = {
+    1.35f, {0x3f000000u, 0x3f800000u, 0x00000000u, 0x3f400000u}
+};
+
+NFS_COPY_RDATA(0x008AE8F4)
+const float NFS_COPY_NAME(rdata_008AE8F4) = 0.0019607844f;
+
+NFS_COPY_RDATA(0x008AFB78)
+const Rdata_008AFB78 NFS_COPY_NAME(rdata_008AFB78) = {"SHADOW", 0x00};
+
+NFS_COPY_RDATA(0x008AFEE8)
+const Rdata_008AFEE8 NFS_COPY_NAME(rdata_008AFEE8) = {
+    "ShadowMapMeshSlotPool", {}
+};
+
+NFS_COPY_RDATA(0x008B01C4)
+const Rdata_008B01C4 NFS_COPY_NAME(rdata_008B01C4) = {
+    300.0f,
+    {
+        0x3fcdfefcu, 0x47800000u, 0x43b40000u, 0x40c90fdbu, 0x41c00000u,
+        0x3f000000u, 0x3f800000u, 0x00000000u, 0x10080400u, 0x00102018u,
+        0x01010101u, 0x02020202u, 0x10080804u, 0x00201010u, 0x00100804u,
+        0x0004000cu, 0x00182010u, 0x00000000u, 0x00201000u, 0x18201020u,
+        0x20101010u, 0x00000000u, 0x00001020u, 0x00000000u, 0x18100820u
+    },
+    {},
+    {
+        0x10100804u, 0x00201810u, 0x00080804u, 0x10181008u, 0x00200010u,
+        0x0000100cu
+    },
+    {}, {0x08040410u, 0x18102000u, 0x01010101u, 0x01010101u, 0x00000001u}, {},
+    {0x3e800000u, 0x40000000u, 0x3f000000u}
+};
+
+NFS_COPY_RDATA(0x008B02F4)
+const Group_008B02F4 NFS_COPY_NAME(group_008B02F4) = {
+    {75.0f, {0x00, 0x00, 0xe0}}, {"@READY", {}}
+};
+NFS_COPY_ALIAS(rdata_008B02F4, group_008B02F4, 0);
+NFS_COPY_ALIAS(rdata_008B02FB, group_008B02F4, 7);
+
+NFS_COPY_RDATA(0x008B058C)
+const float NFS_COPY_NAME(rdata_008B058C) = 0.0033333334f;
+
+NFS_COPY_RDATA(0x008B05EC)
+const Rdata_008B05EC NFS_COPY_NAME(rdata_008B05EC) = {"SimEnd", {}};
+
+NFS_COPY_RDATA(0x008B0620)
+const Rdata_008B0620 NFS_COPY_NAME(rdata_008B0620) = {"OnlineRemotePlayer", {}};
+
+NFS_COPY_RDATA(0x008B0634)
+const Rdata_008B0634 NFS_COPY_NAME(rdata_008B0634) = {"OnlineLocalPlayer", {}};
+
+NFS_COPY_RDATA(0x008B06DC)
+const Rdata_008B06DC NFS_COPY_NAME(rdata_008B06DC) = {"EndingNIS", {}};
+
+NFS_COPY_RDATA(0x008B265C)
+const float NFS_COPY_NAME(rdata_008B265C) = 140.0f;
+
+NFS_COPY_RDATA(0x008B2774)
+const Rdata_008B2774 NFS_COPY_NAME(rdata_008B2774) = {0.05f, 0x40800000u};
+
+NFS_COPY_RDATA(0x008B277C)
+const float NFS_COPY_NAME(rdata_008B277C) = 4.0f;
+
+NFS_COPY_RDATA(0x008B2780)
+const Rdata_008B2780 NFS_COPY_NAME(rdata_008B2780) = {
+    10.0f,
+    {
+        0x3fcdfefcu, 0x47800000u, 0x43b40000u, 0x40c90fdbu, 0x41c00000u,
+        0x3f000000u, 0x3f800000u, 0x43000000u
+    },
+    {}
+};
+
+NFS_COPY_RDATA(0x008B27A8)
+const Rdata_008B27A8 NFS_COPY_NAME(rdata_008B27A8) = {
+    1.5f, {0x42c80000u, 0x3f800000u, 0x42960000u}
+};
+
+NFS_COPY_RDATA(0x008B27B8)
+const float NFS_COPY_NAME(rdata_008B27B8) = 60.0f;
+
+NFS_COPY_RDATA(0x008B27BC)
+const float NFS_COPY_NAME(rdata_008B27BC) = 20.0f;
+
+NFS_COPY_RDATA(0x008B27C0)
+const Rdata_008B27C0 NFS_COPY_NAME(rdata_008B27C0) = {
+    90.0f, {0x3ea8f5c3u, 0x3e4ccccdu}
+};
+
+NFS_COPY_RDATA(0x008B27CC)
+const float NFS_COPY_NAME(rdata_008B27CC) = 5.0f;
+
+NFS_COPY_RDATA(0x008B27D0)
+const Rdata_008B27D0 NFS_COPY_NAME(rdata_008B27D0) = {
+    30.0f, {0x461c4000u, 0x00000000u}, rdata_0089494C_ref
+};
+
+NFS_COPY_RDATA(0x008B27E0)
+const float NFS_COPY_NAME(rdata_008B27E0) = 6.0f;
+
+NFS_COPY_RDATA(0x008B27E4)
+const Rdata_008B27E4 NFS_COPY_NAME(rdata_008B27E4) = {
+    25.0f, {0x40800000u, 0x40800000u}
+};
+
+NFS_COPY_RDATA(0x008B27F0)
+const Rdata_008B27F0 NFS_COPY_NAME(rdata_008B27F0) = {
+    8.7f, {0x40c00000u, 0x42700000u, 0x3f800000u}
+};
+
+NFS_COPY_RDATA(0x008B2800)
+const Rdata_008B2800 NFS_COPY_NAME(rdata_008B2800) = {17.0f, "FREE_ROAM", {}};
+
+NFS_COPY_RDATA(0x008B2810)
+const Rdata_008B2810 NFS_COPY_NAME(rdata_008B2810) = {"SCENERY_GROUP_", {}};
+
+NFS_COPY_RDATA(0x008B2820)
+const Rdata_008B2820 NFS_COPY_NAME(rdata_008B2820) = {"PLAYER_BARRIERS_", {}};
+
+NFS_COPY_RDATA(0x008B2834)
+const Rdata_008B2834 NFS_COPY_NAME(rdata_008B2834) = {"BARRIERS_", {}, 0x00};
+
+NFS_COPY_RDATA(0x008B2840)
+const Rdata_008B2840 NFS_COPY_NAME(rdata_008B2840) = {"BARRIER_", {}};
+
+NFS_COPY_RDATA(0x008B284C)
+const Rdata_008B284C NFS_COPY_NAME(rdata_008B284C) = {
+    "..\\..\\World\\Global\\Scripts\\PrecullerBooBooScript.hoo", {}
+};
+
+NFS_COPY_RDATA(0x008B2940)
+const Rdata_008B2940 NFS_COPY_NAME(rdata_008B2940) = {"PURSUIT_START", {}};
+
+NFS_COPY_RDATA(0x008B2950)
+const Rdata_008B2950 NFS_COPY_NAME(rdata_008B2950) = {"NO_COP_SPAWN", {}};
+
+NFS_COPY_RDATA(0x008B2960)
+const Rdata_008B2960 NFS_COPY_NAME(rdata_008B2960) = {"JUMP_CAM", {}};
+
+NFS_COPY_RDATA(0x008B296C)
+const Rdata_008B296C NFS_COPY_NAME(rdata_008B296C) = {"NEIGHBOURHOOD", {}};
+
+NFS_COPY_RDATA(0x008B297C)
+const Rdata_008B297C NFS_COPY_NAME(rdata_008B297C) = "DYNAMIC";
+
+NFS_COPY_RDATA(0x008B2984)
+const Rdata_008B2984 NFS_COPY_NAME(rdata_008B2984) = "TRAFFIC_PATTERN";
+
+NFS_COPY_RDATA(0x008B2994)
+const Rdata_008B2994 NFS_COPY_NAME(rdata_008B2994) = {"HIDDEN", {}};
+
+NFS_COPY_RDATA(0x008B299C)
+const Rdata_008B299C NFS_COPY_NAME(rdata_008B299C) = {"GARAGE", {}};
+
+NFS_COPY_RDATA(0x008B29A4)
+const Rdata_008B29A4 NFS_COPY_NAME(rdata_008B29A4) = "STREAMER_PREDICTION";
+
+NFS_COPY_RDATA(0x008B29B8)
+const Rdata_008B29B8 NFS_COPY_NAME(rdata_008B29B8) = {"OVERPASS_SMALL", {}};
+
+NFS_COPY_RDATA(0x008B29C8)
+const Rdata_008B29C8 NFS_COPY_NAME(rdata_008B29C8) = {"OVERPASS", {}};
+
+NFS_COPY_RDATA(0x008B29D4)
+const Rdata_008B29D4 NFS_COPY_NAME(rdata_008B29D4) = {"TUNNEL", {}};
+
+NFS_COPY_RDATA(0x008B29DC)
+const Rdata_008B29DC NFS_COPY_NAME(rdata_008B29DC) = {"GUIDED_RESET", {}};
+
+NFS_COPY_RDATA(0x008B29EC)
+const Rdata_008B29EC NFS_COPY_NAME(rdata_008B29EC) = {"RESET_TO_POINT", {}};
+
+NFS_COPY_RDATA(0x008B29FC)
+const Rdata_008B29FC NFS_COPY_NAME(rdata_008B29FC) = {"RESET", {}};
+
+NFS_COPY_RDATA(0x008B2A04)
+const float NFS_COPY_NAME(rdata_008B2A04) = 64.0f;
+
+NFS_COPY_RDATA(0x008B2A18)
+const Rdata_008B2A18 NFS_COPY_NAME(rdata_008B2A18) = "SkidSetSlotPool";
+
+NFS_COPY_RDATA(0x008B2A28)
+const Rdata_008B2A28 NFS_COPY_NAME(rdata_008B2A28) = {"ClanSlotPool", {}};
+
+NFS_COPY_RDATA(0x008B2A38)
+const float NFS_COPY_NAME(rdata_008B2A38) = 8192.0f;
+
+NFS_COPY_RDATA(0x008B2A40)
+const float NFS_COPY_NAME(rdata_008B2A40) = -1.1f;
+
+NFS_COPY_RDATA(0x008B2A44)
+const Rdata_008B2A44 NFS_COPY_NAME(rdata_008B2A44) = "TRACKSTREAMER: ";
+
+NFS_COPY_RDATA(0x008B2A5C)
+const Rdata_008B2A5C NFS_COPY_NAME(rdata_008B2A5C) = {"GAMECUBE", {}};
+
+NFS_COPY_RDATA(0x008B2A68)
+const Rdata_008B2A68 NFS_COPY_NAME(rdata_008B2A68) = {"%c%d", {}, 0x00207325u};
+
+NFS_COPY_RDATA(0x008B2A74)
+const Rdata_008B2A74 NFS_COPY_NAME(rdata_008B2A74) = {
+    "EventHandlerSlotPool", {}
+};
+
+NFS_COPY_RDATA(0x008B2A8C)
+const Rdata_008B2A8C NFS_COPY_NAME(rdata_008B2A8C) = {"EventSlotPool", {}};
+
+NFS_COPY_RDATA(0x008B2A9C)
+const float NFS_COPY_NAME(rdata_008B2A9C) = 0.013333334f;
+
+NFS_COPY_RDATA(0x008B2AA0)
+const Rdata_008B2AA0 NFS_COPY_NAME(rdata_008B2AA0) = {
+    0.014285714f, "CLR", 0x00544553u
+};
+
+NFS_COPY_RDATA(0x008B2AAC)
+const Rdata_008B2AAC NFS_COPY_NAME(rdata_008B2AAC) = "BOOBOO:";
+
+NFS_COPY_RDATA(0x008B2AB4)
+const Rdata_008B2AB4 NFS_COPY_NAME(rdata_008B2AB4) = {
+    "TRACKS\\PrecullerBooBooScript.hoo", {}
+};
+
+NFS_COPY_RDATA(0x008B2AD8)
+const Rdata_008B2AD8 NFS_COPY_NAME(rdata_008B2AD8) = "MARKER_BOUNDARY";
+
+NFS_COPY_RDATA(0x008B2B00)
+const Rdata_008B2B00 NFS_COPY_NAME(rdata_008B2B00) = "Track Streaming";
+
+NFS_COPY_RDATA(0x008B2B38)
+const Rdata_008B2B38 NFS_COPY_NAME(rdata_008B2B38) = "%s - %s";
+
+NFS_COPY_RDATA(0x008B2B58)
+const Rdata_008B2B58 NFS_COPY_NAME(rdata_008B2B58) = {"Undo", {}};
+
+NFS_COPY_RDATA(0x008B2B98)
+const Rdata_008B2B98 NFS_COPY_NAME(rdata_008B2B98) = {
+    3.1415927f,
+    {
+        0x43000000u, 0x3fcdfefcu, 0x47800000u, 0x43b40000u, 0x40c90fdbu,
+        0x41c00000u, 0x3f000000u, 0x3f800000u, 0x457a0000u, 0x41f00000u,
+        0x42c80000u, 0x43fa0000u, 0x447a0000u, 0x3f99999au
+    }
+};
+
+NFS_COPY_RDATA(0x008B2BD4)
+const float NFS_COPY_NAME(rdata_008B2BD4) = 1.5f;
+
+NFS_COPY_RDATA(0x008B2BD8)
+const Rdata_008B2BD8 NFS_COPY_NAME(rdata_008B2BD8) = {0.075f, 0x3e4ccccdu};
+
+NFS_COPY_RDATA(0x008B2E8C)
+const Rdata_008B2E8C NFS_COPY_NAME(rdata_008B2E8C) = {
+    16.0f, {0x3ca3d70au, 0x3f866666u, 0x3f866666u, 0x00000000u}
+};
+
+NFS_COPY_RDATA(0x008B2EA0)
+const Rdata_008B2EA0 NFS_COPY_NAME(rdata_008B2EA0) = {
+    1.05f,
+    {
+        0x3f866666u, 0x3c23d70au, 0x3dcccccdu, 0x3f800000u, 0xbf800000u,
+        0x3f800000u
+    }
+};
+
+NFS_COPY_RDATA(0x008B2EBC)
+const Rdata_008B2EBC NFS_COPY_NAME(rdata_008B2EBC) = {
+    120.0f, 25.0f, 20.0f, 10.0f, 0.0f
+};
+
+NFS_COPY_RDATA(0x008B2ED0)
+const Rdata_008B2ED0 NFS_COPY_NAME(rdata_008B2ED0) = {
+    80.0f, 40.0f, 20.0f, 10.0f, 0.0f
+};
+
+NFS_COPY_RDATA(0x008B2EE4)
+const Rdata_008B2EE4 NFS_COPY_NAME(rdata_008B2EE4) = {
+    18.0f, 0.7f,
+    {
+        0x41200000u, 0x40e00000u, 0x3cf5c28fu, 0x41a00000u, 0x00000000u,
+        0x3e1eb852u, 0x3f8ccccdu, 0x3fb33333u
+    }
+};
+
+NFS_COPY_RDATA(0x008B2F28)
+const float NFS_COPY_NAME(rdata_008B2F28) = 8.0f;
+
+NFS_COPY_RDATA(0x008B2F38)
+const Rdata_008B2F38 NFS_COPY_NAME(rdata_008B2F38) = {
+    60.0f,
+    {
+        0x00000000u, 0x3f000000u, 0x41200000u, 0x3f000000u, 0x3e99999au,
+        0x3dcccccdu
+    }
+};
+
+NFS_COPY_RDATA(0x008B2F60)
+const Group_008B2F60 NFS_COPY_NAME(group_008B2F60) = {
+    {0.005f, 0x3dcccccdu, {}},
+    {"\?33s\?", {0x00, 0x80, 0x3e}, {0x41200000u, 0x3e4ccccdu}}
+};
+NFS_COPY_ALIAS(rdata_008B2F60, group_008B2F60, 0);
+NFS_COPY_ALIAS(rdata_008B2F6B, group_008B2F60, 11);
+
+NFS_COPY_RDATA(0x008B2F84)
+const Group_008B2F84 NFS_COPY_NAME(group_008B2F84) = {
+    {
+        5.0f,
+        {
+            0x40a00000u, 0x41a00000u, 0x41c00000u, 0x3e4ccccdu, 0x3e99999au,
+            0x3e19999au, 0x41f00000u, 0xbdf5c28fu, 0x42a00000u, 0x42a00000u
+        },
+        {0x00, 0x00, 0x0c}
+    },
+    {
+        "Bfff\?", {0x00, 0xde, 0x42},
+        {
+            0x43000000u, 0x43090000u, 0x42940000u, 0x3f400000u, 0x3dcccccdu,
+            0x3f000000u
+        }
+    }
+};
+NFS_COPY_ALIAS(rdata_008B2F84, group_008B2F84, 0);
+NFS_COPY_ALIAS(rdata_008B2FB3, group_008B2F84, 47);
+
+NFS_COPY_RDATA(0x008B2FE8)
+const float NFS_COPY_NAME(rdata_008B2FE8) = 0.00005f;
+
+NFS_COPY_RDATA(0x008B2FEC)
+const Group_008B2FEC NFS_COPY_NAME(group_008B2FEC) = {
+    {400.0f, {0x41200000u, 0x3e800000u, 0x3e800000u}, {0x00, 0x00, 0x80}},
+    {"=PERF_PART_TI_EXTREME_PERFORMANCE_TIRES", {}}
+};
+NFS_COPY_ALIAS(rdata_008B2FEC, group_008B2FEC, 0);
+NFS_COPY_ALIAS(rdata_008B2FFF, group_008B2FEC, 19);
+
+NFS_COPY_RDATA(0x008B4274)
+const Rdata_008B4274 NFS_COPY_NAME(rdata_008B4274) = {
+    "CARFX_BREAK_WINDOW_RIGHT_REAR", {}
+};
+
+NFS_COPY_RDATA(0x008B4294)
+const Rdata_008B4294 NFS_COPY_NAME(rdata_008B4294) = {
+    "CARFX_BREAK_WINDOW_RIGHT_FRONT", {}
+};
+
+NFS_COPY_RDATA(0x008B42B4)
+const Rdata_008B42B4 NFS_COPY_NAME(rdata_008B42B4) = {
+    "CARFX_BREAK_WINDOW_LEFT_REAR", {}
+};
+
+NFS_COPY_RDATA(0x008B42D4)
+const Rdata_008B42D4 NFS_COPY_NAME(rdata_008B42D4) = {
+    "CARFX_BREAK_WINDOW_LEFT_FRONT", {}
+};
+
+NFS_COPY_RDATA(0x008B42F4)
+const Rdata_008B42F4 NFS_COPY_NAME(rdata_008B42F4) = "CARFX_BREAK_WINDOW_REAR";
+
+NFS_COPY_RDATA(0x008B430C)
+const Rdata_008B430C NFS_COPY_NAME(rdata_008B430C) = {
+    "CARFX_BREAK_WINDSHIELD", {}
+};
+
+NFS_COPY_RDATA(0x008B4324)
+const Rdata_008B4324 NFS_COPY_NAME(rdata_008B4324) = {
+    "CARFX_BREAK_BRAKELIGHT_CENTRE", {}
+};
+
+NFS_COPY_RDATA(0x008B4344)
+const Rdata_008B4344 NFS_COPY_NAME(rdata_008B4344) = {
+    "CARFX_BREAK_BRAKELIGHT_RIGHT", {}
+};
+
+NFS_COPY_RDATA(0x008B4364)
+const Rdata_008B4364 NFS_COPY_NAME(rdata_008B4364) =
+    "CARFX_BREAK_BRAKELIGHT_LEFT";
+
+NFS_COPY_RDATA(0x008B4380)
+const Rdata_008B4380 NFS_COPY_NAME(rdata_008B4380) =
+    "CARFX_BREAK_HEADLIGHT_RIGHT";
+
+NFS_COPY_RDATA(0x008B439C)
+const Rdata_008B439C NFS_COPY_NAME(rdata_008B439C) = {
+    "CARFX_BREAK_HEADLIGHT_LEFT", {}
+};
+
+NFS_COPY_RDATA(0x008B43B8)
+const Rdata_008B43B8 NFS_COPY_NAME(rdata_008B43B8) =
+    "CARFX_BREAK_LICENSE_PLATE_RIGHT";
+
+NFS_COPY_RDATA(0x008B43D8)
+const Rdata_008B43D8 NFS_COPY_NAME(rdata_008B43D8) =
+    "CARFX_BREAK_LICENSE_PLATE_FRONT";
+
+NFS_COPY_RDATA(0x008B43F8)
+const Rdata_008B43F8 NFS_COPY_NAME(rdata_008B43F8) = {
+    "CARFX_BREAK_SIDE_MIRROR_RIGHT", {}
+};
+
+NFS_COPY_RDATA(0x008B4418)
+const Rdata_008B4418 NFS_COPY_NAME(rdata_008B4418) = {
+    "CARFX_BREAK_SIDE_MIRROR_LEFT", {}
+};
+
+NFS_COPY_RDATA(0x008B4438)
+const Rdata_008B4438 NFS_COPY_NAME(rdata_008B4438) = {"CARFX_NOS_BLOWOFF", {}};
+
+NFS_COPY_RDATA(0x008B444C)
+const Rdata_008B444C NFS_COPY_NAME(rdata_008B444C) = {
+    "CARFX_EXHAUST_BLOWOFF", {}
+};
+
+NFS_COPY_RDATA(0x008B4464)
+const Rdata_008B4464 NFS_COPY_NAME(rdata_008B4464) = "CARFX_EXHAUST_SMOKE";
+
+NFS_COPY_RDATA(0x008B4478)
+const Rdata_008B4478 NFS_COPY_NAME(rdata_008B4478) = "CARFX_NITRO";
+
+NFS_COPY_RDATA(0x008B4484)
+const Rdata_008B4484 NFS_COPY_NAME(rdata_008B4484) = {
+    "CARFX_DRIVE_ON_FLAT_TIRE", {}
+};
+
+NFS_COPY_RDATA(0x008B44A0)
+const Rdata_008B44A0 NFS_COPY_NAME(rdata_008B44A0) = {"CARFX_BLOWN_TIRE", {}};
+
+NFS_COPY_RDATA(0x008B44B4)
+const Rdata_008B44B4 NFS_COPY_NAME(rdata_008B44B4) = {"CARFX_DAM_ENGINE", {}};
+
+NFS_COPY_RDATA(0x008B44C8)
+const Rdata_008B44C8 NFS_COPY_NAME(rdata_008B44C8) = {"CARFX_DAM_RADIATOR", {}};
+
+NFS_COPY_RDATA(0x008B44DC)
+const Rdata_008B44DC NFS_COPY_NAME(rdata_008B44DC) = {"CARFX_BOTTOM_OUT", {}};
+
+NFS_COPY_RDATA(0x008B44F0)
+const Rdata_008B44F0 NFS_COPY_NAME(rdata_008B44F0) = "CARFX_TIRE_SPEW";
+
+NFS_COPY_RDATA(0x008B4500)
+const Rdata_008B4500 NFS_COPY_NAME(rdata_008B4500) = {"CARFX_SKID_SMOKE", {}};
+
+NFS_COPY_RDATA(0x008B4514)
+const Rdata_008B4514 NFS_COPY_NAME(rdata_008B4514) = {"CARFX_DRIVE_OVER2", {}};
+
+NFS_COPY_RDATA(0x008B4528)
+const Rdata_008B4528 NFS_COPY_NAME(rdata_008B4528) = {"CARFX_DRIVE_OVER", {}};
+
+NFS_COPY_RDATA(0x008B453C)
+const Rdata_008B453C NFS_COPY_NAME(rdata_008B453C) = {"CARFX_NONE", {}};
+
+NFS_COPY_RDATA(0x008B4548)
+const Rdata_008B4548 NFS_COPY_NAME(rdata_008B4548) = "SkipFEStartPosition";
+
+NFS_COPY_RDATA(0x008B455C)
+const Rdata_008B455C NFS_COPY_NAME(rdata_008B455C) = {
+    "L2RX", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B4564)
+const Rdata_008B4564 NFS_COPY_NAME(rdata_008B4564) = {
+    "L5RD", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B456C)
+const Rdata_008B456C NFS_COPY_NAME(rdata_008B456C) = {
+    "L4RA", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B4574)
+const Rdata_008B4574 NFS_COPY_NAME(rdata_008B4574) = {
+    "L2RG", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B457C)
+const Rdata_008B457C NFS_COPY_NAME(rdata_008B457C) = {
+    "L2RE", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B4584)
+const Rdata_008B4584 NFS_COPY_NAME(rdata_008B4584) = {
+    "L2RD", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B458C)
+const Rdata_008B458C NFS_COPY_NAME(rdata_008B458C) = {
+    "L2RC", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B4594)
+const Rdata_008B4594 NFS_COPY_NAME(rdata_008B4594) = {
+    "L2RB", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B459C)
+const Rdata_008B459C NFS_COPY_NAME(rdata_008B459C) = {
+    "L2RA", {0x00, 0x00, 0x00}
+};
+
+NFS_COPY_RDATA(0x008B46DC)
+const Rdata_008B46DC NFS_COPY_NAME(rdata_008B46DC) = {"REMAP_SCRIPT", {}};
+
+NFS_COPY_RDATA(0x008B46F4)
+const Rdata_008B46F4 NFS_COPY_NAME(rdata_008B46F4) = {"RESPONSE_REMAP%d", {}};
+
+NFS_COPY_RDATA(0x008B4708)
+const Rdata_008B4708 NFS_COPY_NAME(rdata_008B4708) = {
+    "MIN_CHEAT_THRESHOLD", 0x00003135u
+};
+
+NFS_COPY_RDATA(0x008B4720)
+const Rdata_008B4720 NFS_COPY_NAME(rdata_008B4720) = {"GRAPH_SCRIPT", {}};
+
+NFS_COPY_RDATA(0x008B4730)
+const Rdata_008B4730 NFS_COPY_NAME(rdata_008B4730) = {"GRAPH", {}};
+
+NFS_COPY_RDATA(0x008B4738)
+const Rdata_008B4738 NFS_COPY_NAME(rdata_008B4738) = {"RESPONSE_GRAPH", {}};
+
+NFS_COPY_RDATA(0x008B4760)
+const Rdata_008B4760 NFS_COPY_NAME(rdata_008B4760) = {
+    "HOTPOSITION: %8.2f,%8.2f,%8.2f  Angle = 0x%04x  Speed = %.2f\015\012", {}
+};
+
+NFS_COPY_RDATA(0x008B47A0)
+const Rdata_008B47A0 NFS_COPY_NAME(rdata_008B47A0) =
+    "//\015\012// HotPosition - %s\015\012//\015\012\015\012";
+
+NFS_COPY_RDATA(0x008B483C)
+const Rdata_008B483C NFS_COPY_NAME(rdata_008B483C) = {
+    &nfs_code_7564160, &nfs_code_8147456, &nfs_code_8147456, &nfs_code_8147456,
+    &nfs_code_8147456, &nfs_code_8147456, &nfs_code_8147456, &nfs_code_8147456,
+    &nfs_code_8147456, &nfs_code_8147456
+};
+
+NFS_COPY_RDATA(0x008B48D8)
+const Rdata_008B48D8 NFS_COPY_NAME(rdata_008B48D8) = {
+    "CarEmitterPositionSlotPool", {}
+};
+
+NFS_COPY_RDATA(0x008B4910)
+const Rdata_008B4910 NFS_COPY_NAME(rdata_008B4910) = {"2PLAYERHEADLIGHT1", {}};
+
+NFS_COPY_RDATA(0x008B4A68)
+const Rdata_008B4A68 NFS_COPY_NAME(rdata_008B4A68) = {"CARLOADER: %d ", {}};
+
+NFS_COPY_RDATA(0x008B4A78)
+const Rdata_008B4A78 NFS_COPY_NAME(rdata_008B4A78) = {"WorldModelSlotPool", {}};
+
+NFS_COPY_RDATA(0x008B4A8C)
+const Rdata_008B4A8C NFS_COPY_NAME(rdata_008B4A8C) = {"RAINDROP", {}};
+
+NFS_COPY_RDATA(0x008B4A98)
+const Rdata_008B4A98 NFS_COPY_NAME(rdata_008B4A98) = {350.0f, {}};
+
+NFS_COPY_RDATA(0x008B4AA0)
+const Rdata_008B4AA0 NFS_COPY_NAME(rdata_008B4AA0) = {
+    0.02, "XB_DONUTSIGNB_1B_BK_00", {}
+};
+
+NFS_COPY_RDATA(0x008B4AC0)
+const Rdata_008B4AC0 NFS_COPY_NAME(rdata_008B4AC0) = {
+    "XO_WINDMILL_BLADE_1B_JG_00", {}
+};
+
+NFS_COPY_RDATA(0x008B4ADC)
+const Rdata_008B4ADC NFS_COPY_NAME(rdata_008B4ADC) = {
+    "VehiclePartDamageZoneSlotPool", {}
+};
+
+NFS_COPY_RDATA(0x008B4AFC)
+const Rdata_008B4AFC NFS_COPY_NAME(rdata_008B4AFC) = {
+    "VehicleDamagePartSlotPool", {}
+};
+
+NFS_COPY_RDATA(0x008B4B30)
+const float NFS_COPY_NAME(rdata_008B4B30) = -0.016666668f;
+
+NFS_COPY_RDATA(0x008B4B64)
+const Rdata_008B4B64 NFS_COPY_NAME(rdata_008B4B64) = {
+    &nfs_code_7610336, &nfs_code_4893392, &nfs_code_4893408, &nfs_code_7610480,
+    reinterpret_cast<NfsCodePtr>(&::nfs::car::CarServicePacket::Size), &nfs_code_7610608, &nfs_code_7711648, &nfs_code_7610992,
+    &nfs_code_7611008
+};
+
+NFS_COPY_RDATA(0x008B4BB0)
+const float NFS_COPY_NAME(rdata_008B4BB0) = -1.1920929e-7f;
+
+NFS_COPY_RDATA(0x008B4BB4)
+const float NFS_COPY_NAME(rdata_008B4BB4) = 1.1920929e-7f;
+
+NFS_COPY_RDATA(0x008B4BC8)
+const float NFS_COPY_NAME(rdata_008B4BC8) = -6.2831855f;
+
+NFS_COPY_RDATA(0x008B4BCC)
+const float NFS_COPY_NAME(rdata_008B4BCC) = 0.0052359f;
+
+NFS_COPY_RDATA(0x008B4BD0)
+const float NFS_COPY_NAME(rdata_008B4BD0) = 0.0034906f;
+
+NFS_COPY_RDATA(0x008B4BD4)
+const float NFS_COPY_NAME(rdata_008B4BD4) = 150.79645f;
+
+NFS_COPY_RDATA(0x008B4BD8)
+const float NFS_COPY_NAME(rdata_008B4BD8) = 0.00261795f;
+
+NFS_COPY_RDATA(0x008B4BDC)
+const Rdata_008B4BDC NFS_COPY_NAME(rdata_008B4BDC) = {
+    37.699112f, {&nfs_code_7705264, &nfs_code_7632576, &nfs_code_7632592}
+};
+
+NFS_COPY_RDATA(0x008B4C1C)
+const Rdata_008B4C1C NFS_COPY_NAME(rdata_008B4C1C) = "SPINNER_TEXTURE";
+
+NFS_COPY_RDATA(0x008B4C38)
+const Rdata_008B4C38 NFS_COPY_NAME(rdata_008B4C38) = {"_PRECOM_", {}};
+
+NFS_COPY_RDATA(0x008B4C44)
+const Rdata_008B4C44 NFS_COPY_NAME(rdata_008B4C44) = "TEXTURE";
+
+NFS_COPY_RDATA(0x008B4C60)
+const Rdata_008B4C60 NFS_COPY_NAME(rdata_008B4C60) = {
+    &nfs_code_7717424, &nfs_code_7648832, &nfs_code_7591872, &nfs_code_7591888,
+    &nfs_code_7591952, &nfs_code_7592000
+};
+
+NFS_COPY_RDATA(0x008B4CA4)
+const Rdata_008B4CA4 NFS_COPY_NAME(rdata_008B4CA4) = {"_WIDE", {}};
+
+NFS_COPY_RDATA(0x008B4CAC)
+const Rdata_008B4CAC NFS_COPY_NAME(rdata_008B4CAC) = {"_RECT", {}};
+
+NFS_COPY_RDATA(0x008B4CB4)
+const Rdata_008B4CB4 NFS_COPY_NAME(rdata_008B4CB4) = "_SQUARE";
+
+NFS_COPY_RDATA(0x008B4CC4)
+const Rdata_008B4CC4 NFS_COPY_NAME(rdata_008B4CC4) = {"WIDE", {}};
+
+NFS_COPY_RDATA(0x008B4CCC)
+const Rdata_008B4CCC NFS_COPY_NAME(rdata_008B4CCC) = {"RECT", {}};
+
+NFS_COPY_RDATA(0x008B4CD4)
+const Rdata_008B4CD4 NFS_COPY_NAME(rdata_008B4CD4) = {"SQUARE", {}};
+
+NFS_COPY_RDATA(0x008B4CDC)
+const Rdata_008B4CDC NFS_COPY_NAME(rdata_008B4CDC) = {"LARGE", {}};
+
+NFS_COPY_RDATA(0x008B4CE4)
+const Rdata_008B4CE4 NFS_COPY_NAME(rdata_008B4CE4) = {"MEDIUM", {}};
+
+NFS_COPY_RDATA(0x008B4CEC)
+const Rdata_008B4CEC NFS_COPY_NAME(rdata_008B4CEC) = {"SMALL", {}};
+
+NFS_COPY_RDATA(0x008B4CFC)
+const Rdata_008B4CFC NFS_COPY_NAME(rdata_008B4CFC) = {"DUMMY_NUMBER_RIGHT", {}};
+
+NFS_COPY_RDATA(0x008B4D10)
+const Rdata_008B4D10 NFS_COPY_NAME(rdata_008B4D10) = {"DUMMY_NUMBER_LEFT", {}};
+
+NFS_COPY_RDATA(0x008B4D24)
+const Rdata_008B4D24 NFS_COPY_NAME(rdata_008B4D24) = {"DUMMY_DECAL6", {}};
+
+NFS_COPY_RDATA(0x008B4D34)
+const Rdata_008B4D34 NFS_COPY_NAME(rdata_008B4D34) = {"DUMMY_DECAL5", {}};
+
+NFS_COPY_RDATA(0x008B4D44)
+const Rdata_008B4D44 NFS_COPY_NAME(rdata_008B4D44) = {"DUMMY_DECAL4", {}};
+
+NFS_COPY_RDATA(0x008B4D54)
+const Rdata_008B4D54 NFS_COPY_NAME(rdata_008B4D54) = {"DUMMY_DECAL3", {}};
+
+NFS_COPY_RDATA(0x008B4D64)
+const Rdata_008B4D64 NFS_COPY_NAME(rdata_008B4D64) = {"DUMMY_DECAL2", {}};
+
+NFS_COPY_RDATA(0x008B4D74)
+const Rdata_008B4D74 NFS_COPY_NAME(rdata_008B4D74) = {"DUMMY_DECAL1", {}};
+
+NFS_COPY_RDATA(0x008B4D84)
+const Rdata_008B4D84 NFS_COPY_NAME(rdata_008B4D84) = {
+    458752.0f, "USEMARKER2", {}
+};
+
+NFS_COPY_RDATA(0x008B4D9C)
+const Rdata_008B4D9C NFS_COPY_NAME(rdata_008B4D9C) = {"%s_TREAD_N", {}};
+
+NFS_COPY_RDATA(0x008B4DA8)
+const Rdata_008B4DA8 NFS_COPY_NAME(rdata_008B4DA8) = {"%s_TREAD", {}};
+
+NFS_COPY_RDATA(0x008B4DB4)
+const Rdata_008B4DB4 NFS_COPY_NAME(rdata_008B4DB4) = "%s_RIM_BLUR";
+
+NFS_COPY_RDATA(0x008B4DC0)
+const Rdata_008B4DC0 NFS_COPY_NAME(rdata_008B4DC0) = {"%s_RIM", {}};
+
+NFS_COPY_RDATA(0x008B4DC8)
+const Rdata_008B4DC8 NFS_COPY_NAME(rdata_008B4DC8) = {"%s_TIRE_N", {}};
+
+NFS_COPY_RDATA(0x008B4DD4)
+const Rdata_008B4DD4 NFS_COPY_NAME(rdata_008B4DD4) = "%s_TIRE";
+
+NFS_COPY_RDATA(0x008B4DDC)
+const Rdata_008B4DDC NFS_COPY_NAME(rdata_008B4DDC) = "%s_NEON";
+
+NFS_COPY_RDATA(0x008B4DE4)
+const Rdata_008B4DE4 NFS_COPY_NAME(rdata_008B4DE4) = "%s_SHADOW%s";
+
+NFS_COPY_RDATA(0x008B4DF0)
+const Rdata_008B4DF0 NFS_COPY_NAME(rdata_008B4DF0) = {"AUDIO_SKIN", {}};
+
+NFS_COPY_RDATA(0x008B4DFC)
+const Rdata_008B4DFC NFS_COPY_NAME(rdata_008B4DFC) = "%s_LOGO";
+
+NFS_COPY_RDATA(0x008B4E04)
+const Rdata_008B4E04 NFS_COPY_NAME(rdata_008B4E04) = {"%s_DOOR_HANDLE", {}};
+
+NFS_COPY_RDATA(0x008B4E14)
+const Rdata_008B4E14 NFS_COPY_NAME(rdata_008B4E14) = {"%s_SIDELIGHT", {}};
+
+NFS_COPY_RDATA(0x008B4E24)
+const Rdata_008B4E24 NFS_COPY_NAME(rdata_008B4E24) = {"%s_LICENSE_PLATE", {}};
+
+NFS_COPY_RDATA(0x008B4E38)
+const Rdata_008B4E38 NFS_COPY_NAME(rdata_008B4E38) = {"%s_BADGING_EU", {}};
+
+NFS_COPY_RDATA(0x008B4E48)
+const Rdata_008B4E48 NFS_COPY_NAME(rdata_008B4E48) = {"%s_ENGINE", {}};
+
+NFS_COPY_RDATA(0x008B4E54)
+const Rdata_008B4E54 NFS_COPY_NAME(rdata_008B4E54) = {"%s_DRIVER", {}};
+
+NFS_COPY_RDATA(0x008B4E60)
+const Rdata_008B4E60 NFS_COPY_NAME(rdata_008B4E60) = {"%s_BADGING_N", {}};
+
+NFS_COPY_RDATA(0x008B4E70)
+const Rdata_008B4E70 NFS_COPY_NAME(rdata_008B4E70) = {"%s_BADGING", {}};
+
+NFS_COPY_RDATA(0x008B4E7C)
+const Rdata_008B4E7C NFS_COPY_NAME(rdata_008B4E7C) = {"%s_INTERIOR_N", {}};
+
+NFS_COPY_RDATA(0x008B4E8C)
+const Rdata_008B4E8C NFS_COPY_NAME(rdata_008B4E8C) = "%s_INTERIOR";
+
+NFS_COPY_RDATA(0x008B4E98)
+const Rdata_008B4E98 NFS_COPY_NAME(rdata_008B4E98) = {"%s_MISC_N", {}};
+
+NFS_COPY_RDATA(0x008B4EA4)
+const Rdata_008B4EA4 NFS_COPY_NAME(rdata_008B4EA4) = "%s_MISC";
+
+NFS_COPY_RDATA(0x008B4EAC)
+const Rdata_008B4EAC NFS_COPY_NAME(rdata_008B4EAC) = {"_GLASS_DAMAGE0", {}};
+
+NFS_COPY_RDATA(0x008B4EBC)
+const Rdata_008B4EBC NFS_COPY_NAME(rdata_008B4EBC) = {"_GLASS_ON", {}};
+
+NFS_COPY_RDATA(0x008B4EC8)
+const Rdata_008B4EC8 NFS_COPY_NAME(rdata_008B4EC8) = {"_GLASS_OFF", {}};
+
+NFS_COPY_RDATA(0x008B4ED4)
+const Rdata_008B4ED4 NFS_COPY_NAME(rdata_008B4ED4) = {"_DAMAGE0", {}};
+
+NFS_COPY_RDATA(0x008B4EE0)
+const uint32_t NFS_COPY_NAME(rdata_008B4EE0) = 0x004e4f5fu;
+
+NFS_COPY_RDATA(0x008B4EE4)
+const Rdata_008B4EE4 NFS_COPY_NAME(rdata_008B4EE4) = {"_OFF", {}};
+
+NFS_COPY_RDATA(0x008B4EEC)
+const Rdata_008B4EEC NFS_COPY_NAME(rdata_008B4EEC) = "BRAKELIGHT_GLASS_CENTRE";
+
+NFS_COPY_RDATA(0x008B4F04)
+const Rdata_008B4F04 NFS_COPY_NAME(rdata_008B4F04) = {
+    "BRAKELIGHT_GLASS_RIGHT", {}
+};
+
+NFS_COPY_RDATA(0x008B4F1C)
+const Rdata_008B4F1C NFS_COPY_NAME(rdata_008B4F1C) = {
+    "BRAKELIGHT_GLASS_LEFT", {}
+};
+
+NFS_COPY_RDATA(0x008B4F34)
+const Rdata_008B4F34 NFS_COPY_NAME(rdata_008B4F34) = {"BRAKELIGHT_CENTRE", {}};
+
+NFS_COPY_RDATA(0x008B4F48)
+const Rdata_008B4F48 NFS_COPY_NAME(rdata_008B4F48) = {"BRAKELIGHT_RIGHT", {}};
+
+NFS_COPY_RDATA(0x008B4F5C)
+const Rdata_008B4F5C NFS_COPY_NAME(rdata_008B4F5C) = "BRAKELIGHT_LEFT";
+
+NFS_COPY_RDATA(0x008B4F6C)
+const Rdata_008B4F6C NFS_COPY_NAME(rdata_008B4F6C) = {
+    "HEADLIGHT_GLASS_RIGHT", {}
+};
+
+NFS_COPY_RDATA(0x008B4F84)
+const Rdata_008B4F84 NFS_COPY_NAME(rdata_008B4F84) = {
+    "HEADLIGHT_GLASS_LEFT", {}
+};
+
+NFS_COPY_RDATA(0x008B4F9C)
+const Rdata_008B4F9C NFS_COPY_NAME(rdata_008B4F9C) = "HEADLIGHT_RIGHT";
+
+NFS_COPY_RDATA(0x008B4FAC)
+const Rdata_008B4FAC NFS_COPY_NAME(rdata_008B4FAC) = {"HEADLIGHT_LEFT", {}};
+
+NFS_COPY_RDATA(0x008B4FBC)
+const Rdata_008B4FBC NFS_COPY_NAME(rdata_008B4FBC) = "%s_KIT00_BRAKELIGHT";
+
+NFS_COPY_RDATA(0x008B4FD0)
+const Rdata_008B4FD0 NFS_COPY_NAME(rdata_008B4FD0) = {"%s_KIT00_HEADLIGHT", {}};
+
+NFS_COPY_RDATA(0x008B4FE4)
+const Rdata_008B4FE4 NFS_COPY_NAME(rdata_008B4FE4) = {"%s_SKIN4", {}};
+
+NFS_COPY_RDATA(0x008B4FF0)
+const Rdata_008B4FF0 NFS_COPY_NAME(rdata_008B4FF0) = {"%s_SKIN3", {}};
+
+NFS_COPY_RDATA(0x008B4FFC)
+const Rdata_008B4FFC NFS_COPY_NAME(rdata_008B4FFC) = {"%s_SKIN2", {}};
+
+NFS_COPY_RDATA(0x008B5008)
+const Rdata_008B5008 NFS_COPY_NAME(rdata_008B5008) = {"ROOF_SKIN", {}};
+
+NFS_COPY_RDATA(0x008B5014)
+const Rdata_008B5014 NFS_COPY_NAME(rdata_008B5014) = {"SPOILER_SKIN1", {}};
+
+NFS_COPY_RDATA(0x008B502C)
+const Rdata_008B502C NFS_COPY_NAME(rdata_008B502C) = {"GLOBAL_SKIN1", {}};
+
+NFS_COPY_RDATA(0x008B503C)
+const Rdata_008B503C NFS_COPY_NAME(rdata_008B503C) = {"%s_SKIN1B", {}};
+
+NFS_COPY_RDATA(0x008B5048)
+const Rdata_008B5048 NFS_COPY_NAME(rdata_008B5048) = {"%s_SKIN1", {}};
+
+NFS_COPY_RDATA(0x008B5054)
+const Rdata_008B5054 NFS_COPY_NAME(rdata_008B5054) = {"WHEELS", {}};
+
+NFS_COPY_RDATA(0x008B505C)
+const Rdata_008B505C NFS_COPY_NAME(rdata_008B505C) = {"%s(%d)", {}};
+
+NFS_COPY_RDATA(0x008B5090)
+const Rdata_008B5090 NFS_COPY_NAME(rdata_008B5090) = {
+    "TRACKS\\HotPosition%s.HOT", {}, &nfs_code_7705568
+};
+
+NFS_COPY_RDATA(0x008B50BC)
+const float NFS_COPY_NAME(rdata_008B50BC) = -400.0f;
+
+NFS_COPY_RDATA(0x008B50C0)
+const Rdata_008B50C0 NFS_COPY_NAME(rdata_008B50C0) = {
+    &nfs_code_7711200, &nfs_code_7686144, &nfs_code_7686160, &nfs_code_7686112,
+    &nfs_code_7686128, &nfs_code_7597584, &nfs_code_7711616, &nfs_code_7704576,
+    &nfs_code_7704560, &nfs_code_7704592
+};
+
+NFS_COPY_RDATA(0x008B50E8)
+const Rdata_008B50E8 NFS_COPY_NAME(rdata_008B50E8) = {
+    "DebugVehicleSelection", {}
+};
+
+NFS_COPY_RDATA(0x008B51DC)
+const Rdata_008B51DC NFS_COPY_NAME(rdata_008B51DC) = {
+    "CARS\\%s\\VINYLS.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008B51F0)
+const Rdata_008B51F0 NFS_COPY_NAME(rdata_008B51F0) = {
+    "CARS\\%s\\PREVINYL.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008B5208)
+const Rdata_008B5208 NFS_COPY_NAME(rdata_008B5208) = {
+    "CARS\\%s\\TEXTURES.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008B5220)
+const Rdata_008B5220 NFS_COPY_NAME(rdata_008B5220) = {"Cars", {}};
+
+NFS_COPY_RDATA(0x008B52D0)
+const Rdata_008B52D0 NFS_COPY_NAME(rdata_008B52D0) = "CARBONFIBER";
+
+NFS_COPY_RDATA(0x008B52DC)
+const Rdata_008B52DC NFS_COPY_NAME(rdata_008B52DC) = {"CARSHADOW", {}};
+
+NFS_COPY_RDATA(0x008B52E8)
+const Rdata_008B52E8 NFS_COPY_NAME(rdata_008B52E8) = {"WINDOW_RIGHT_REAR", {}};
+
+NFS_COPY_RDATA(0x008B52FC)
+const Rdata_008B52FC NFS_COPY_NAME(rdata_008B52FC) = {"WINDOW_RIGHT_FRONT", {}};
+
+NFS_COPY_RDATA(0x008B5310)
+const Rdata_008B5310 NFS_COPY_NAME(rdata_008B5310) = {"WINDOW_LEFT_REAR", {}};
+
+NFS_COPY_RDATA(0x008B5324)
+const Rdata_008B5324 NFS_COPY_NAME(rdata_008B5324) = {"WINDOW_LEFT_FRONT", {}};
+
+NFS_COPY_RDATA(0x008B5338)
+const Rdata_008B5338 NFS_COPY_NAME(rdata_008B5338) = "WINDOW_REAR";
+
+NFS_COPY_RDATA(0x008B5344)
+const Rdata_008B5344 NFS_COPY_NAME(rdata_008B5344) = {"TRAFFIC_TIRE", {}};
+
+NFS_COPY_RDATA(0x008B5364)
+const Rdata_008B5364 NFS_COPY_NAME(rdata_008B5364) = {"SkipFE", {}};
+
+NFS_COPY_RDATA(0x008B536C)
+const Rdata_008B536C NFS_COPY_NAME(rdata_008B536C) = {
+    125.0f, "CULLABLE_CAR_PART_UNDERNEATH", {}
+};
+
+NFS_COPY_RDATA(0x008B5874)
+const Rdata_008B5874 NFS_COPY_NAME(rdata_008B5874) = {"Rain", {}};
+
+NFS_COPY_RDATA(0x008B587C)
+const Rdata_008B587C NFS_COPY_NAME(rdata_008B587C) = {"Clouds", {}};
+
+NFS_COPY_RDATA(0x008B5884)
+const Rdata_008B5884 NFS_COPY_NAME(rdata_008B5884) = {"Wind", {}};
+
+NFS_COPY_RDATA(0x008B588C)
+const Rdata_008B588C NFS_COPY_NAME(rdata_008B588C) = {"Normal Fog", {}};
+
+NFS_COPY_RDATA(0x008B5898)
+const Rdata_008B5898 NFS_COPY_NAME(rdata_008B5898) = {"Rain Fog", {}};
+
+NFS_COPY_RDATA(0x008B58A4)
+const Rdata_008B58A4 NFS_COPY_NAME(rdata_008B58A4) = {"Fog Blend Distance", {}};
+
+NFS_COPY_RDATA(0x008B5A10)
+const Rdata_008B5A10 NFS_COPY_NAME(rdata_008B5A10) = {
+    3.1415927f,
+    {
+        0x43000000u, 0x457a0000u, 0x41f00000u, 0x42c80000u, 0x43fa0000u,
+        0x447a0000u, 0x3f800000u, 0x40400000u, 0x3dcccccdu, 0x3e4ccccdu,
+        0x40000000u, 0xc0c00000u, 0x40c00000u, 0x3f4ccccdu
+    }
+};
+
+NFS_COPY_RDATA(0x008B5A4C)
+const Rdata_008B5A4C NFS_COPY_NAME(rdata_008B5A4C) = {
+    0.8f,
+    {
+        0x3f800000u, 0x40000000u, 0x40800000u, 0x40000000u, 0x3fc00000u,
+        0x40000000u, 0x41000000u, 0x40000000u, 0x3f800000u, 0x00000000u
+    }
+};
+
+NFS_COPY_RDATA(0x008B5A78)
+const Rdata_008B5A78 NFS_COPY_NAME(rdata_008B5A78) = {
+    1.5f, {0xc0c00000u, 0x3fe66666u, 0x40000000u, 0x3f800000u}
+};
+
+NFS_COPY_RDATA(0x008B5A98)
+const float NFS_COPY_NAME(rdata_008B5A98) = 20.0f;
+
+NFS_COPY_RDATA(0x008B5A9C)
+const float NFS_COPY_NAME(rdata_008B5A9C) = 32.0f;
+
+NFS_COPY_RDATA(0x008B5AA0)
+const Rdata_008B5AA0 NFS_COPY_NAME(rdata_008B5AA0) = {
+    0xffffdf7fu, 0x00000002u, 0xffffdf7fu, 0xffffdf7bu, 0xffffdf7fu,
+    0x00000402u, 0xffffdf7fu, 0xffffffffu
+};
+
+NFS_COPY_RDATA(0x008B5B34)
+const Rdata_008B5B34 NFS_COPY_NAME(rdata_008B5B34) = {
+    &nfs_code_7766752, &nfs_code_4893392, &nfs_code_4893408, &nfs_code_7766896,
+    reinterpret_cast<NfsCodePtr>(&::nfs::world::WorldBodyServicePacketSize), &nfs_code_7801680
+};
+
+NFS_COPY_RDATA(0x008B5B60)
+const Rdata_008B5B60 NFS_COPY_NAME(rdata_008B5B60) = {
+    &nfs_code_7767120, &nfs_code_4893392, &nfs_code_4893408, &nfs_code_7767264,
+    reinterpret_cast<NfsCodePtr>(&::nfs::world::WorldEffectServicePacketSize), &nfs_code_7801712
+};
+
+NFS_COPY_RDATA(0x008B5BB8)
+const Rdata_008B5BB8 NFS_COPY_NAME(rdata_008B5BB8) = {
+    "THIS_IS_NOT_A_TIME_OF_DAY_SUFFIX", {}
+};
+
+NFS_COPY_RDATA(0x008B5BDC)
+const Rdata_008B5BDC NFS_COPY_NAME(rdata_008B5BDC) = "_Sunset";
+
+NFS_COPY_RDATA(0x008B5BE4)
+const Rdata_008B5BE4 NFS_COPY_NAME(rdata_008B5BE4) = {"XBOX", {}};
+
+NFS_COPY_RDATA(0x008B5BEC)
+const Rdata_008B5BEC NFS_COPY_NAME(rdata_008B5BEC) = {"PSX2", {}};
+
+NFS_COPY_RDATA(0x008B5C18)
+const Rdata_008B5C18 NFS_COPY_NAME(rdata_008B5C18) = {
+    "WGrid", {}, {reinterpret_cast<NfsCodePtr>(&::nfs::world::WRoadNav::Delete), &nfs_code_7845568}
+};
+
+NFS_COPY_RDATA(0x008B5C28)
+const Rdata_008B5C28 NFS_COPY_NAME(rdata_008B5C28) = "AStarSearchSlotPool";
+
+NFS_COPY_RDATA(0x008B5C3C)
+const Rdata_008B5C3C NFS_COPY_NAME(rdata_008B5C3C) = {"AStarNodeSlotPool", {}};
+
+NFS_COPY_RDATA(0x008B5C50)
+const Rdata_008B5C50 NFS_COPY_NAME(rdata_008B5C50) = {
+    &nfs_code_7814640, &nfs_code_4259264, &nfs_code_4259280, &nfs_code_4220464,
+    &nfs_code_4204832, &nfs_code_4204848, &nfs_code_4259296, &nfs_code_7814624,
+    &nfs_code_7302912, &nfs_code_4204800, &nfs_code_4220432, &nfs_code_4220496,
+    &nfs_code_7814608, &nfs_code_7899040, reinterpret_cast<NfsCodePtr>(&::nfs::world::PathFinder::Delete), &nfs_code_4220416
+};
+
+NFS_COPY_RDATA(0x008B5C90)
+const float NFS_COPY_NAME(rdata_008B5C90) = 0.19999999f;
+
+NFS_COPY_RDATA(0x008B5C94)
+const float NFS_COPY_NAME(rdata_008B5C94) = -0.01f;
+
+NFS_COPY_RDATA(0x008B5C9C)
+const Rdata_008B5C9C NFS_COPY_NAME(rdata_008B5C9C) = {0.0f, 0.0f, 1.0f};
+
+NFS_COPY_RDATA(0x008B5D50)
+const float NFS_COPY_NAME(rdata_008B5D50) = 0.03846154f;
+
+NFS_COPY_RDATA(0x008B5DA4)
+const Rdata_008B5DA4 NFS_COPY_NAME(rdata_008B5DA4) = {0.0f, 1.0f, 0.0f};
+
+NFS_COPY_RDATA(0x008C894C)
+const Group_008C894C NFS_COPY_NAME(group_008C894C) = {{}};
+
+NFS_COPY_RDATA(0x008CC640)
+const Group_008CC640 NFS_COPY_NAME(group_008CC640) = {{}};
+
+NFS_COPY_RDATA(0x008E4000)
+const Group_008E4000 NFS_COPY_NAME(group_008E4000) = {{}};
+
+NFS_COPY_RDATA(0x008E45DC)
+const Group_008E45DC NFS_COPY_NAME(group_008E45DC) = {{}};
+
+
+NFS_COPY_RDATA(0x008E555C)
+const Group_008E555C NFS_COPY_NAME(group_008E555C) = {{}};
+
+NFS_COPY_RDATA(0x008E5580)
+const Group_008E5580 NFS_COPY_NAME(group_008E5580) = {{}};
+
+NFS_COPY_RDATA(0x008E5758)
+const Group_008E5758 NFS_COPY_NAME(group_008E5758) = {{}};
+
+NFS_COPY_RDATA(0x008E577C)
+const Group_008E577C NFS_COPY_NAME(group_008E577C) = {{}};
+
+NFS_COPY_RDATA(0x008E57F8)
+const Group_008E57F8 NFS_COPY_NAME(group_008E57F8) = {{}};
+
+NFS_COPY_RDATA(0x008E581C)
+const Group_008E581C NFS_COPY_NAME(group_008E581C) = {{}};
+
+
+NFS_COPY_CODE(7562736);
+NFS_COPY_CODE(7562880);
+NFS_COPY_CODE(7563056);
+NFS_COPY_CODE(7563200);
+NFS_COPY_CODE(7563376);
+NFS_COPY_CODE(7563520);
+NFS_COPY_CODE(7610640);
+NFS_COPY_CODE(7610672);
+NFS_COPY_CODE(7610704);
+
+// Render packet interfaces for helicopters, vehicle fragments and smashable objects.
+NFS_COPY_RDATA(0x008B47C0)
+const Rdata_008B47C0 NFS_COPY_NAME(rdata_008B47C0) = {
+    &nfs_code_7562736, &nfs_code_4893392, &nfs_code_4893408, &nfs_code_7562880,
+    reinterpret_cast<NfsCodePtr>(&::nfs::world::HeliRenderConn::ServicePacketSize), &nfs_code_7610640, &nfs_code_7563056, &nfs_code_4893392,
+    &nfs_code_4893408, &nfs_code_7563200, reinterpret_cast<NfsCodePtr>(&::nfs::world::VehicleFragmentConnection::ServicePacketSize), &nfs_code_7610672
+};
+
+NFS_COPY_RDATA(0x008B480C)
+const Rdata_008B480C NFS_COPY_NAME(rdata_008B480C) = {
+    &nfs_code_7563376, &nfs_code_4893392, &nfs_code_4893408, &nfs_code_7563520,
+    reinterpret_cast<NfsCodePtr>(&::nfs::world::SmackableRenderConnection::ServicePacketSize), &nfs_code_7610704
+};
+
+NFS_COPY_CODE(7571760);
+NFS_COPY_CODE(7571984);
+NFS_COPY_CODE(7572288);
+NFS_COPY_CODE(7705232);
+NFS_COPY_CODE(7705248);
+NFS_COPY_CODE(7726736);
+
+NFS_COPY_RDATA(0x008B5100)
+const VehicleRenderConnectionTableData NFS_COPY_NAME(vehicleRenderConnectionTable) = {
+    &nfs_code_7726736, &nfs_code_7571760, &nfs_code_7705232, &nfs_code_8147456,
+    &nfs_code_8147456, &nfs_code_7571984, &nfs_code_7572288, &nfs_code_7705248
+};
+NFS_COPY_ALIAS(rdata_008B5100, vehicleRenderConnectionTable, 0);
+
+NFS_COPY_RDATA(0x008B5AC0)
+const RoadLaneTypeMasksData NFS_COPY_NAME(roadLaneTypeMasks) = {
+    0x00000402u, 0x00000002u, 0xffffdf5bu, 0x00000472u, 0xffffdf7fu,
+    0x00000402u, 0x00000402u, 0xffffffffu
+};
+NFS_COPY_ALIAS(rdata_008B5AC0, roadLaneTypeMasks, 0);
+
+NFS_COPY_CODE(4212752);
+using RoadNavWithCookiesTableStorage = NfsCodePtr[1];
+NFS_COPY_RDATA(0x00890BF4)
+constinit const RoadNavWithCookiesTableStorage NFS_COPY_NAME(roadNavWithCookiesTable) = {&nfs_code_4212752};
+
+using DoorSceneryGroupNameStorage = char[20];
+NFS_COPY_RDATA(0x008A8984)
+const DoorSceneryGroupNameStorage NFS_COPY_NAME(doorSceneryGroupName) = "SCENERY_GROUP_DOOR";
+NFS_COPY_ALIAS(rdata_008A8984, doorSceneryGroupName, 0);
+
+
+}  // namespace nfs::copy

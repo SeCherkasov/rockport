@@ -1,0 +1,2 @@
+# SpeechController712CD0 / MiscSpeech::SMSCellCall71D860.
+bank SOUND/SPEECH/copspeech

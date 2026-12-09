@@ -1,0 +1,17 @@
+# Announce_7AD640: GameLanguage 0 and unknown values use ENG.
+archive GLOBAL/DYNTEX.BIN
+stamp 0 IMPOUNDED_ENG
+stamp 1 IMPOUNDED_FRE
+stamp 2 IMPOUNDED_GER
+stamp 3 IMPOUNDED_ITA
+stamp 4 IMPOUNDED_SPA
+stamp 5 IMPOUNDED_DUT
+stamp 6 IMPOUNDED_SWE
+stamp 7 IMPOUNDED_DAN
+stamp 8 IMPOUNDED_KOR
+# CHI is requested even when the installed archive does not supply it.
+stamp 9 IMPOUNDED_CHI
+stamp 10 IMPOUNDED_JAP
+stamp 11 IMPOUNDED_THA
+stamp 12 IMPOUNDED_POL
+stamp 13 IMPOUNDED_FIN

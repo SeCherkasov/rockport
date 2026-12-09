@@ -1,0 +1,67 @@
+#include "game/protect/mixblock.h"
+
+#include "core/hook.h"
+
+// Тело шаблона и таблицы — в заголовке: обёртки в protect/ops.cpp
+// вызывают эти конструкторы по имени, а не через OriginalAt.
+
+NFS_BIND_CODE(0x0059c790, nfs::protect::MixConstruct<nfs::protect::M_59c790>);
+NFS_DIAGNOSTIC_CODE(0x0059c790, nfs::protect::MixConstruct<nfs::protect::M_59c790>);
+NFS_BIND_CODE(0x0059c840, nfs::protect::MixConstruct<nfs::protect::M_59c840>);
+NFS_DIAGNOSTIC_CODE(0x0059c840, nfs::protect::MixConstruct<nfs::protect::M_59c840>);
+NFS_BIND_CODE(0x005ecad0, nfs::protect::MixConstruct<nfs::protect::M_5ecad0>);
+NFS_DIAGNOSTIC_CODE(0x005ecad0, nfs::protect::MixConstruct<nfs::protect::M_5ecad0>);
+NFS_BIND_CODE(0x005ecc30, nfs::protect::MixConstruct<nfs::protect::M_5ecc30>);
+NFS_DIAGNOSTIC_CODE(0x005ecc30, nfs::protect::MixConstruct<nfs::protect::M_5ecc30>);
+NFS_BIND_CODE(0x0065ef50, nfs::protect::MixConstruct<nfs::protect::M_65ef50>);
+NFS_DIAGNOSTIC_CODE(0x0065ef50, nfs::protect::MixConstruct<nfs::protect::M_65ef50>);
+NFS_BIND_CODE(0x0065f0b0, nfs::protect::MixConstruct<nfs::protect::M_65f0b0>);
+NFS_DIAGNOSTIC_CODE(0x0065f0b0, nfs::protect::MixConstruct<nfs::protect::M_65f0b0>);
+NFS_BIND_CODE(0x0065f2c0, nfs::protect::MixConstruct<nfs::protect::M_65f2c0>);
+NFS_DIAGNOSTIC_CODE(0x0065f2c0, nfs::protect::MixConstruct<nfs::protect::M_65f2c0>);
+NFS_BIND_CODE(0x0065f370, nfs::protect::MixConstruct<nfs::protect::M_65f370>);
+NFS_DIAGNOSTIC_CODE(0x0065f370, nfs::protect::MixConstruct<nfs::protect::M_65f370>);
+NFS_BIND_CODE(0x006e1bc0, nfs::protect::MixConstruct<nfs::protect::M_6e1bc0>);
+NFS_DIAGNOSTIC_CODE(0x006e1bc0, nfs::protect::MixConstruct<nfs::protect::M_6e1bc0>);
+NFS_BIND_CODE(0x006e1de0, nfs::protect::MixConstruct<nfs::protect::M_6e1de0>);
+NFS_DIAGNOSTIC_CODE(0x006e1de0, nfs::protect::MixConstruct<nfs::protect::M_6e1de0>);
+NFS_BIND_CODE(0x007bec10, nfs::protect::MixConstruct<nfs::protect::M_7bec10>);
+NFS_DIAGNOSTIC_CODE(0x007bec10, nfs::protect::MixConstruct<nfs::protect::M_7bec10>);
+NFS_BIND_CODE(0x007bee20, nfs::protect::MixConstruct<nfs::protect::M_7bee20>);
+NFS_DIAGNOSTIC_CODE(0x007bee20, nfs::protect::MixConstruct<nfs::protect::M_7bee20>);
+NFS_BIND_CODE(0x005ec970, nfs::protect::MixConstruct<nfs::protect::M_5ec970>);
+NFS_DIAGNOSTIC_CODE(0x005ec970, nfs::protect::MixConstruct<nfs::protect::M_5ec970>);
+NFS_BIND_CODE(0x005eca20, nfs::protect::MixConstruct<nfs::protect::M_5eca20>);
+NFS_DIAGNOSTIC_CODE(0x005eca20, nfs::protect::MixConstruct<nfs::protect::M_5eca20>);
+NFS_BIND_CODE(0x0065f000, nfs::protect::MixConstruct<nfs::protect::M_65f000>);
+NFS_DIAGNOSTIC_CODE(0x0065f000, nfs::protect::MixConstruct<nfs::protect::M_65f000>);
+NFS_BIND_CODE(0x0065f210, nfs::protect::MixConstruct<nfs::protect::M_65f210>);
+NFS_DIAGNOSTIC_CODE(0x0065f210, nfs::protect::MixConstruct<nfs::protect::M_65f210>);
+NFS_BIND_CODE(0x006e1c80, nfs::protect::MixConstruct<nfs::protect::M_6e1c80>);
+NFS_DIAGNOSTIC_CODE(0x006e1c80, nfs::protect::MixConstruct<nfs::protect::M_6e1c80>);
+NFS_BIND_CODE(0x006e1d30, nfs::protect::MixConstruct<nfs::protect::M_6e1d30>);
+NFS_DIAGNOSTIC_CODE(0x006e1d30, nfs::protect::MixConstruct<nfs::protect::M_6e1d30>);
+NFS_BIND_CODE(0x006e1f40, nfs::protect::MixConstruct<nfs::protect::M_6e1f40>);
+NFS_DIAGNOSTIC_CODE(0x006e1f40, nfs::protect::MixConstruct<nfs::protect::M_6e1f40>);
+NFS_BIND_CODE(0x006e1ff0, nfs::protect::MixConstruct<nfs::protect::M_6e1ff0>);
+NFS_DIAGNOSTIC_CODE(0x006e1ff0, nfs::protect::MixConstruct<nfs::protect::M_6e1ff0>);
+NFS_BIND_CODE(0x006e20a0, nfs::protect::MixConstruct<nfs::protect::M_6e20a0>);
+NFS_DIAGNOSTIC_CODE(0x006e20a0, nfs::protect::MixConstruct<nfs::protect::M_6e20a0>);
+NFS_BIND_CODE(0x006e2150, nfs::protect::MixConstruct<nfs::protect::M_6e2150>);
+NFS_DIAGNOSTIC_CODE(0x006e2150, nfs::protect::MixConstruct<nfs::protect::M_6e2150>);
+NFS_BIND_CODE(0x007becc0, nfs::protect::MixConstruct<nfs::protect::M_7becc0>);
+NFS_DIAGNOSTIC_CODE(0x007becc0, nfs::protect::MixConstruct<nfs::protect::M_7becc0>);
+NFS_BIND_CODE(0x007bed70, nfs::protect::MixConstruct<nfs::protect::M_7bed70>);
+NFS_DIAGNOSTIC_CODE(0x007bed70, nfs::protect::MixConstruct<nfs::protect::M_7bed70>);
+NFS_BIND_CODE(0x0059c6e0, nfs::protect::MixConstruct<nfs::protect::M_59c6e0>);
+NFS_DIAGNOSTIC_CODE(0x0059c6e0, nfs::protect::MixConstruct<nfs::protect::M_59c6e0>);
+NFS_BIND_CODE(0x005ecb80, nfs::protect::MixConstruct<nfs::protect::M_5ecb80>);
+NFS_DIAGNOSTIC_CODE(0x005ecb80, nfs::protect::MixConstruct<nfs::protect::M_5ecb80>);
+NFS_BIND_CODE(0x0065f160, nfs::protect::MixConstruct<nfs::protect::M_65f160>);
+NFS_DIAGNOSTIC_CODE(0x0065f160, nfs::protect::MixConstruct<nfs::protect::M_65f160>);
+NFS_BIND_CODE(0x0065f420, nfs::protect::MixConstruct<nfs::protect::M_65f420>);
+NFS_DIAGNOSTIC_CODE(0x0065f420, nfs::protect::MixConstruct<nfs::protect::M_65f420>);
+NFS_BIND_CODE(0x006e1b10, nfs::protect::MixConstruct<nfs::protect::M_6e1b10>);
+NFS_DIAGNOSTIC_CODE(0x006e1b10, nfs::protect::MixConstruct<nfs::protect::M_6e1b10>);
+NFS_BIND_CODE(0x006e1e90, nfs::protect::MixConstruct<nfs::protect::M_6e1e90>);
+NFS_DIAGNOSTIC_CODE(0x006e1e90, nfs::protect::MixConstruct<nfs::protect::M_6e1e90>);

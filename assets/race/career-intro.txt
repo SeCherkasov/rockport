@@ -1,0 +1,12 @@
+# RaceDatabase::NextDDayRace (600C30), checked by completed score bit 2.
+case_format MW-%d-%.4sXXX
+safehouse_movie storyfmv_saf25
+# DispatchByKind5A62D0 / Classify577590 / Reserve576C50.
+marker out_of_jail_free 17
+# Auto-start activity used after the first career car purchase.
+safehouse_activity race_bin_16/drive_to_safe_house
+event 16.1.0
+event 16.2.2
+event 16.2.3
+event 16.1.1
+event 16.2.1

@@ -1,0 +1,101 @@
+# GatherPassFlags_7A9090 gathers the prefix in archive order;
+# Spawn_7a2200(select=1) renders every matching model except NEXTGEN.
+# These FE models enter the colour pass after the dynamic shadow pass.
+# CAST_SHADOW_MAP is a model name, not a depth-caster registration.
+platform-prefix BACKDROP
+platform-exclude NEXTGEN
+# FrontendTextures 6BF690, data_008F9314 order. Face suffixes use the
+# current GarageType tag below, for both PC and console cube owners.
+environment GLOBAL/DYNTEX.BIN
+environment-face 0 QRACE_XPOS
+environment-face 1 QRACE_XNEG
+environment-face 2 QRACE_YPOS
+environment-face 3 QRACE_YNEG
+environment-face 4 QRACE_ZPOS
+environment-face 5 QRACE_ZNEG
+# FrontendTextures::PrepareProfileCubes selects the supplied console faces.
+profile-environment profiles/xbox360/XBOX360_FRONTEND.TPK
+profile-environment-prefix X360_FE_
+# FEManager::PlatformTag516E90; shared by the PC and replacement cube.
+profile-environment-tag 1 QRACE
+profile-environment-tag 2 CAREER
+profile-environment-tag 3 CSHOP
+profile-environment-tag 4 CSHOP
+profile-environment-tag 5 CARLOT
+# ShaderRegistry 6D6000 hashes this name; 6D7400 binds its resource to glass.
+window-reflection WINDOWREFLECTION
+# GetTextureInfo 50351A uses the default installed at 502DF0..502E03.
+window-reflection-fallback DEFAULTALPHA
+# Glass replacement entries 13..19 of CarRenderInfo (75FA16, 76044F).
+# Source, undamaged image, packed damage zone, image at level >= 2.
+vehicle-window-alias WINDOW_FRONT WINDOW_FRONT 0 WINDOW_DAMAGE0
+vehicle-window-alias WINDOW_REAR WINDOW_FRONT 1 WINDOW_DAMAGE0
+vehicle-window-alias WINDOW_LEFT_FRONT WINDOW_FRONT 4 WINDOW_DAMAGE0
+vehicle-window-alias WINDOW_LEFT_REAR WINDOW_FRONT 6 WINDOW_DAMAGE0
+vehicle-window-alias WINDOW_RIGHT_FRONT WINDOW_FRONT 5 WINDOW_DAMAGE0
+vehicle-window-alias WINDOW_RIGHT_REAR WINDOW_FRONT 7 WINDOW_DAMAGE0
+vehicle-window-alias REAR_DEFROSTER REAR_DEFROSTER 1 WINDOW_DAMAGE0
+# RideInfo::SetCompositeNameHash747F10, frontend composite slot 1.
+vehicle-skin-template DUMMY_SKIN1
+# CarTextureUsage +2D8 and SwitchCarRenderSkin755E60 primary[8].
+vehicle-skin-alias SPOILER_SKIN1
+# LightMaterial::Update 6BE1B0: streamed alpha endpoints are replaced before
+# registration. Keep the complete witnessed glass/tint policy, including the
+# stock 471A1DCA owner used when the ride has no optional tint part.
+# data_8F91F0/8F9200.
+material-alpha 2388dd82 0.5 1
+material-alpha 23e6a3f4 0.5 1
+material-alpha 23e6b396 0.5 1
+material-alpha 6cf41096 0.5 1
+material-alpha 8062e2c0 0.5 1
+material-alpha 8cb61dcd 0.5 1
+material-alpha 8cb694ed 0.5 1
+material-alpha 8cb95e6b 0.5 1
+material-alpha 8cbc02ec 0.5 1
+material-alpha 8cbe3497 0.5 1
+material-alpha b3645f81 0.5 1
+material-alpha c9d2b801 0.5 1
+# data_8F9204/8F9208: headlight glass.
+material-alpha 33a26cb6 0.4 0.8
+material-alpha a6348ee3 0.4 0.8
+# data_8F91E4/8F91F4.
+material-alpha 12c9453c 0.3 1
+material-alpha 3ed70c43 0.3 1
+material-alpha 471a1dca 0.3 1
+# data_8F91E8/8F91F8.
+material-alpha 89946400 0.3 1
+material-alpha 89f23a14 0.3 1
+# data_8F91EC/8F91FC.
+material-alpha 8050ca3f 0.4 1
+material-alpha 8a616c4c 0.4 1
+material-alpha d68ea0c1 0.4 1
+material-alpha d6ec76d5 0.4 1
+# CarRenderInfo 75FAF6 and UpdateLightTextures 737E30: part slot, fallback
+# stem, source alias, selected suffix. Names stay in the external bindings.
+vehicle-light-alias 64 _KIT00_HEADLIGHT HEADLIGHT_LEFT _ON
+vehicle-light-alias 64 _KIT00_HEADLIGHT HEADLIGHT_RIGHT _ON
+vehicle-light-alias 64 _KIT00_HEADLIGHT HEADLIGHT_GLASS_LEFT _GLASS_ON
+vehicle-light-alias 64 _KIT00_HEADLIGHT HEADLIGHT_GLASS_RIGHT _GLASS_ON
+# CarTextureUsage uses the selected brakelight part at RideInfo+14C;
+# UpdateLightTextures737E30 independently selects left/right/centre masks.
+vehicle-brake-alias 65 _KIT00_BRAKELIGHT BRAKELIGHT_LEFT _OFF _ON 8
+vehicle-brake-alias 65 _KIT00_BRAKELIGHT BRAKELIGHT_RIGHT _OFF _ON 16
+vehicle-brake-alias 65 _KIT00_BRAKELIGHT BRAKELIGHT_CENTRE _OFF _ON 32
+vehicle-brake-alias 65 _KIT00_BRAKELIGHT BRAKELIGHT_GLASS_LEFT _GLASS_OFF _GLASS_ON 8
+vehicle-brake-alias 65 _KIT00_BRAKELIGHT BRAKELIGHT_GLASS_RIGHT _GLASS_OFF _GLASS_ON 16
+vehicle-brake-alias 65 _KIT00_BRAKELIGHT BRAKELIGHT_GLASS_CENTRE _GLASS_OFF _GLASS_ON 32
+# Original GarageDefault light rig (0x008F2D30), kind/heading/pitch/R/G/B/intensity.
+light 0 90 48 1 1 0.95 0.98
+light 0 134 185 0.83 0.83 1 0.5
+light 0 27 175 0.83 0.83 1 0.35
+# ASI SetupShaperLights 1003C6C6..1003C73B, FE preset 1004B4C0.
+# Variant zero is the shared FE rig; variant five is CarLot 1004B2E0.
+profile-light 0 0 90 48 1 1 0.95 0.63
+profile-light 0 0 134 185 0.83 0.83 1 0.33
+profile-light 0 0 27 175 0.83 0.83 1 0.23
+profile-light 5 0 -90 48 1 1 0.95 0.63
+profile-light 5 0 -134 185 0.83 0.83 1 0.33
+profile-light 5 0 -27 175 0.83 0.83 1 0.23
+# Menu sky endpoint witnessed in live i686: timeofday collection, key.
+# The loader reads ambient/diffuse from attributes.bin; colours stay external.
+sky 399ed882 3dcfa673

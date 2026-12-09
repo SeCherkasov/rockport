@@ -1,0 +1,28 @@
+#pragma once
+
+#include <cstddef>
+
+namespace nfs::car {
+
+// The class whose vtable is at 0x008AB110, as its methods read it. Offsets are
+// from the bodies at 0x0068C2E0 (stores the table at +0x00); the size is not
+// known (no allocation site read).
+struct Class_008AB110 {
+    unsigned field_0;
+    unsigned field_4;
+    unsigned field_8;
+    unsigned field_c;
+    unsigned field_10;
+    unsigned field_14;
+    unsigned char field_18;
+};
+
+static_assert(offsetof(Class_008AB110, field_0) == 0x0);
+static_assert(offsetof(Class_008AB110, field_4) == 0x4);
+static_assert(offsetof(Class_008AB110, field_8) == 0x8);
+static_assert(offsetof(Class_008AB110, field_c) == 0xc);
+static_assert(offsetof(Class_008AB110, field_10) == 0x10);
+static_assert(offsetof(Class_008AB110, field_14) == 0x14);
+static_assert(offsetof(Class_008AB110, field_18) == 0x18);
+
+}  // namespace nfs::car

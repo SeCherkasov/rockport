@@ -1,0 +1,6 @@
+# NFSMW race catch-up table bindings, version 1. Binary32 words.
+# Bands: original 008A37D8. Scale descriptors: 008EB4D4 / 008EB4E8.
+# Descriptor count3/start0/span1/step2; samples 00890730+18 / +24.
+bands 00000000 3f000000 3f800000
+positive 3ea8f5c3 3f28f5c3 3f800000
+negative 3f800000 3f800000 3f28f5c3

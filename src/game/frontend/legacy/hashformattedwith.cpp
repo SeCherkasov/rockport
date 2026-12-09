@@ -1,0 +1,27 @@
+#include "core/hook.h"
+#include "core/original.h"
+#include "core/original_data/location.h"
+#include "game/frontend/original_data/objects.h"
+
+namespace nfs::str {
+
+unsigned HashFormatted(const char* format, ...);
+
+}  // namespace nfs::str
+
+namespace nfs::shape19 {
+
+// The format string is the whole difference between the copies.
+template <auto Text>
+unsigned NFS_STDCALL HashFormattedWith(unsigned value) {
+    return ::nfs::str::HashFormatted(reinterpret_cast<const char*>(Text.Address()), value);
+}
+
+}  // namespace nfs::shape19
+
+namespace {
+
+NFS_BIND_CODE(0x0057fdc0, nfs::shape19::HashFormattedWith<NFS_COPY_LOCATION(rdata_008A1068)>);
+NFS_DIAGNOSTIC_CODE(0x0057fdc0, nfs::shape19::HashFormattedWith<NFS_COPY_LOCATION(rdata_008A1068)>);
+
+}  // namespace

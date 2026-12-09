@@ -1,0 +1,10 @@
+# IVisualTreatment74B8B0: three inline looks and six wrapped effects.
+look normal 339f7d3d eec2271a
+look heated 339f7d3d 681bef75
+look cinematic 339f7d3d ee6074a3
+effect lead 6ab2d241 334f1e4d
+effect spare 6ab2d241 bfa7b6ac
+effect gate 6ab2d241 15746132
+effect trail 6ab2d241 30656612
+effect recovery 6ab2d241 90d06c71
+effect nitrous 6ab2d241 6b40eb80

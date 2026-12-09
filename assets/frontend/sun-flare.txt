@@ -1,0 +1,14 @@
+# SunResources 503790/4FD330 and RenderSunFlare 6D04E0.
+records GLOBAL/GlobalB.lzc
+initial MIDDAY
+select E3DEMO
+texture 0 47beb4b6
+texture 1 d4d26c59
+texture 2 1744b82d
+texture 3 ad3c5239
+texture 4 d4d80a65
+white WHITE16X16_NOALPHA
+# ASI1003244B resolves this replacement for flare slot zero.
+xbox-pack profiles/xbox360/XBOX360_SUPPLEMENTAL.TPK
+# Xenon TPK keys are authored values, not PC HashString(name).
+xbox-texture SUNCOMBINED 13b35706

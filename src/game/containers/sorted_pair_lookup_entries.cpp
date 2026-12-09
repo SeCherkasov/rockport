@@ -1,0 +1,34 @@
+#include "game/containers/sorted_pair_lookup.h"
+#include "core/hook.h"
+
+NFS_BIND_CODE(0x00456830, nfs::containers::SortedPairLookup::LowerBound);
+NFS_DIAGNOSTIC_CODE(0x00456830, nfs::containers::SortedPairLookup::LowerBound);
+NFS_BIND_CODE(0x005d3530, nfs::containers::SortedPairLookup::LowerBound);
+NFS_DIAGNOSTIC_CODE(0x005d3530, nfs::containers::SortedPairLookup::LowerBound);
+NFS_BIND_CODE(0x004575d0, nfs::containers::SortedPairLookup::FollowingValue);
+NFS_DIAGNOSTIC_CODE(0x004575d0, nfs::containers::SortedPairLookup::FollowingValue);
+NFS_BIND_CODE(0x00457620, nfs::containers::SortedPairLookup::FollowingIndex);
+NFS_DIAGNOSTIC_CODE(0x00457620, nfs::containers::SortedPairLookup::FollowingIndex);
+
+NFS_BIND_CODE(0x004c9990, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_DIAGNOSTIC_CODE(0x004c9990, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_BIND_CODE(0x004c99e0, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_DIAGNOSTIC_CODE(0x004c99e0, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_BIND_CODE(0x005084c0, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_DIAGNOSTIC_CODE(0x005084c0, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_BIND_CODE(0x005d49f0, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_DIAGNOSTIC_CODE(0x005d49f0, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_BIND_CODE(0x005d4a40, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_DIAGNOSTIC_CODE(0x005d4a40, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_BIND_CODE(0x005d4a90, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_DIAGNOSTIC_CODE(0x005d4a90, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_BIND_CODE(0x0067de10, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_DIAGNOSTIC_CODE(0x0067de10, nfs::containers::SortedPairLookup::LowerBoundTo);
+NFS_BIND_CODE(0x004c9940, nfs::containers::SortedPairLookup::UpperBoundTo);
+NFS_DIAGNOSTIC_CODE(0x004c9940, nfs::containers::SortedPairLookup::UpperBoundTo);
+NFS_BIND_CODE(0x00508510, nfs::containers::SortedPairLookup::UpperBoundTo);
+NFS_DIAGNOSTIC_CODE(0x00508510, nfs::containers::SortedPairLookup::UpperBoundTo);
+NFS_BIND_CODE(0x005d49a0, nfs::containers::SortedPairLookup::UpperBoundTo);
+NFS_DIAGNOSTIC_CODE(0x005d49a0, nfs::containers::SortedPairLookup::UpperBoundTo);
+NFS_BIND_CODE(0x0067ddc0, nfs::containers::SortedPairLookup::UpperBoundTo);
+NFS_DIAGNOSTIC_CODE(0x0067ddc0, nfs::containers::SortedPairLookup::UpperBoundTo);

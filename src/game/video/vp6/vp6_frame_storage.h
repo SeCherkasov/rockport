@@ -1,0 +1,120 @@
+#pragma once
+#include <cstddef>
+
+namespace nfs::video {
+struct Vp6ScalerStorage;
+// Borrowed prefix of the existing decoder allocation. This does not define
+// its complete allocation size or replace the decoder's other state views.
+struct __attribute__((may_alias)) Vp6FrameGeometry {
+    unsigned width;
+    unsigned height;
+    unsigned pitch;
+    int chromaPitch;
+};
+struct __attribute__((may_alias)) Vp6PlaneAllocation {
+    unsigned alignedAddress;
+    void* allocation;
+};
+struct __attribute__((may_alias)) Vp6QuantizerState {
+    unsigned quality;
+    unsigned requestedScale;
+    unsigned char unknown_08[0x30];
+    unsigned resetState;
+    unsigned qualityScales[64];
+    const unsigned* forwardOrder;
+    unsigned char inverseOrder[64];
+    unsigned short* lumaScales;
+    unsigned short* chromaScales;
+    void* lumaAllocation;
+    void* chromaAllocation;
+};
+struct __attribute__((may_alias)) Vp6FrameStorage {
+    void* frameScratchAllocation;
+    unsigned frameScratchAddress;
+    unsigned char unknown_08[0x104];
+    unsigned columnScratchAddresses[3];
+    void* columnScratchAllocations[3];
+    unsigned char unknown_124[0x18];
+    Vp6QuantizerState* quantizer;
+    unsigned char unknown_140[8];
+    unsigned rowScratchAddress;
+    void* rowScratchAllocation;
+    unsigned char unknown_150[0x54];
+    unsigned allocationMode;
+    unsigned pendingConfiguration;
+    unsigned unknown_1ac;
+    Vp6FrameGeometry geometry;
+    unsigned blockWidth;
+    unsigned blockHeight;
+    unsigned char unknown_1c8[0x24];
+    unsigned lumaBytes;
+    unsigned chromaBytes;
+    unsigned blockRows;
+    unsigned blockColumns;
+    unsigned frameBlockCount;
+    unsigned lumaBlockCount;
+    unsigned chromaBlockCount;
+    unsigned paddedLumaBytes;
+    unsigned paddedChromaBytes;
+    unsigned firstOffset;
+    unsigned secondOffset;
+    unsigned thirdOffset;
+    unsigned paddedFirstOffset;
+    unsigned paddedSecondOffset;
+    unsigned paddedThirdOffset;
+    unsigned macroblockCount;
+    unsigned macroblockRows;
+    unsigned macroblockColumns;
+    unsigned requestedWidth;
+    unsigned requestedHeight;
+    unsigned displayWidth;
+    unsigned displayHeight;
+    Vp6PlaneAllocation planes[3];
+    Vp6PlaneAllocation auxiliaryPlane;
+    unsigned displayAlignedAddress;
+    void* displayAllocation;
+    unsigned char unknown_26c[0x30];
+    Vp6ScalerStorage* scaler;
+    unsigned char unknown_2a0[0x40c];
+    unsigned neighborOffsets[12];
+    unsigned char unknown_6dc[0x14];
+    unsigned macroblockScratchAddresses[3];
+    void* macroblockScratchAllocations[3];
+};
+static_assert(offsetof(Vp6QuantizerState, resetState) == 0x38);
+static_assert(offsetof(Vp6QuantizerState, forwardOrder) == 0x13c);
+static_assert(offsetof(Vp6QuantizerState, inverseOrder) == 0x140);
+static_assert(offsetof(Vp6QuantizerState, lumaScales) == 0x180);
+static_assert(offsetof(Vp6QuantizerState, chromaScales) == 0x184);
+static_assert(offsetof(Vp6QuantizerState, lumaAllocation) == 0x188);
+static_assert(offsetof(Vp6QuantizerState, chromaAllocation) == 0x18c);
+static_assert(sizeof(Vp6QuantizerState) == 0x190);
+static_assert(sizeof(Vp6FrameGeometry) == 0x10);
+static_assert(sizeof(Vp6PlaneAllocation) == 8);
+static_assert(offsetof(Vp6FrameStorage, quantizer) == 0x13c);
+static_assert(offsetof(Vp6FrameStorage, allocationMode) == 0x1a4);
+static_assert(offsetof(Vp6FrameStorage, pendingConfiguration) == 0x1a8);
+static_assert(offsetof(Vp6FrameStorage, geometry) == 0x1b0);
+static_assert(offsetof(Vp6FrameStorage, blockWidth) == 0x1c0);
+static_assert(offsetof(Vp6FrameStorage, blockHeight) == 0x1c4);
+static_assert(offsetof(Vp6FrameStorage, lumaBytes) == 0x1ec);
+static_assert(offsetof(Vp6FrameStorage, blockColumns) == 0x1f8);
+static_assert(offsetof(Vp6FrameStorage, paddedLumaBytes) == 0x208);
+static_assert(offsetof(Vp6FrameStorage, firstOffset) == 0x210);
+static_assert(offsetof(Vp6FrameStorage, macroblockCount) == 0x228);
+static_assert(offsetof(Vp6FrameStorage, requestedWidth) == 0x234);
+static_assert(offsetof(Vp6FrameStorage, displayWidth) == 0x23c);
+static_assert(offsetof(Vp6FrameStorage, planes) == 0x244);
+static_assert(offsetof(Vp6FrameStorage, auxiliaryPlane) == 0x25c);
+static_assert(offsetof(Vp6FrameStorage, displayAlignedAddress) == 0x264);
+static_assert(offsetof(Vp6FrameStorage, scaler) == 0x29c);
+static_assert(offsetof(Vp6FrameStorage, neighborOffsets) == 0x6ac);
+static_assert(offsetof(Vp6FrameStorage, frameScratchAddress) == 4);
+static_assert(offsetof(Vp6FrameStorage, columnScratchAddresses) == 0x10c);
+static_assert(offsetof(Vp6FrameStorage, columnScratchAllocations) == 0x118);
+static_assert(offsetof(Vp6FrameStorage, rowScratchAddress) == 0x148);
+static_assert(offsetof(Vp6FrameStorage, rowScratchAllocation) == 0x14c);
+static_assert(offsetof(Vp6FrameStorage, macroblockScratchAddresses) == 0x6f0);
+static_assert(offsetof(Vp6FrameStorage, macroblockScratchAllocations) == 0x6fc);
+static_assert(sizeof(Vp6FrameStorage) == 0x708);
+} // namespace nfs::video

@@ -1,0 +1,3 @@
+# X360Stuff1003427F baseline RVM_MASK maps to this existing profile record.
+# XBOX360_SUPPLEMENTAL.json: RVM_MASK -> 0x2f44482f (shader-resource).
+mask profiles/xbox360/XBOX360_SUPPLEMENTAL.TPK 2f44482f

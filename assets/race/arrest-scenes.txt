@@ -1,0 +1,4 @@
+# CopyArrestLine44D770. Each row is the final copied name for rolls 0..7.
+# Heat is truncated, then compared unsigned. Levels 2/3 fall through to late.
+early ArrestM01 ArrestM16 ArrestF02 ArrestF18 ArrestM01b ArrestM16b ArrestF02b ArrestF18b
+late ArrestM06 ArrestM19 ArrestF06 ArrestF07 ArrestM06b ArrestM19b ArrestF06b ArrestF07b

@@ -1,0 +1,14 @@
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_PLATFORM windows+pe)
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_TOOL objdump)
+set(CMAKE_GET_RUNTIME_DEPENDENCIES_COMMAND "@CMAKE_OBJDUMP@")
+set(runtime_dirs "@nfs_runtime_dirs@")
+file(GET_RUNTIME_DEPENDENCIES
+    LIBRARIES "@CMAKE_CURRENT_BINARY_DIR@/rockport-modules-x64.dll"
+              "@CMAKE_CURRENT_BINARY_DIR@/rockport-game-x64.dll"
+    DIRECTORIES ${runtime_dirs}
+    PRE_INCLUDE_REGEXES "^lib(gcc|stdc[+][+]|winpthread).*\\.dll$"
+    PRE_EXCLUDE_REGEXES ".*"
+    RESOLVED_DEPENDENCIES_VAR dependencies)
+foreach(dependency IN LISTS dependencies)
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib" TYPE FILE FILES "${dependency}")
+endforeach()

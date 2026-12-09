@@ -1,0 +1,3 @@
+# EAXSound 4AE8F0: common codes 0..16 hex; FE codes 17..9F hex.
+common-bank SOUND/GLOBAL/FE_COMMON_MB.abk
+frontend-bank SOUND/FE/FE_MB.abk

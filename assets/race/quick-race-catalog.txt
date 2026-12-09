@@ -1,0 +1,8 @@
+# Original full-game catalog and Allowed_576A20 special content rules.
+attributes GLOBAL/gameplay.bin gpcore
+excluded 99.1.1
+collectors 21.1.1
+collectors 21.2.1
+collectors 21.2.2
+collectors 19.9.70
+burgerking 19.8.31

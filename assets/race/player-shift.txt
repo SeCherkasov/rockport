@@ -1,0 +1,7 @@
+# Shift policy words from retail896408/896418 and8EE6C0/C4.
+# gap index levelF32Bits lengthMs; down levelF32Bits lengthMs.
+gap 0 3f800000 0
+gap 1 3f800000 0
+gap 2 3f800000 0
+gap 3 3f800000 0
+down 42c80000 215

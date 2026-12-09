@@ -1,0 +1,26 @@
+# LoaderSoundStichs4C42F0; actual AEMS_StichCollision bank and PlayerCar MixMap.
+stitch-package GLOBAL/InGameB.bun
+stitch-bank SOUND/IG_GLOBAL/Stich_Collision_MB.abk
+mixmap SOUND/MIXMAPS/MAPOUTPUT.mxb
+# ApplyChannelFlag4B9080: eighteen authored routing words at008EE570.
+routing 0 ffffffff
+routing 1 0000003f
+routing 2 00000000
+routing 3 0000001c
+routing 4 000000be
+routing 5 000000bc
+routing 6 00000479
+routing 7 00000121
+routing 8 00000200
+routing 9 00000033
+routing 10 00000838
+routing 11 0000007f
+routing 12 00000001
+routing 13 0000007f
+routing 14 00000038
+routing 15 00001000
+routing 16 ffffffff
+routing 17 ffffffff
+
+# SFX_Common kind2/request8F0320: authored FX_Camera graph and sample selector.
+camera-bank SOUND/IG_GLOBAL/FX_Camera.abk

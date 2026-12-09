@@ -1,0 +1,180 @@
+#if !defined(__x86_64__)
+#include "core/original_data/shared/gameplay_numeric_constants.h"
+#include "core/hook.h"
+#include "core/original.h"
+#include "game/render/textures/white_texture_name.h"
+
+namespace nfs::render {
+
+// Keep raw publications and the native x87 load/status/rounding sequence.
+// No added floating operations may precede the first GetData reply. The native
+// aligned ePoly frame and raw outbound words also preserve the physical ABI.
+void NFS_THISCALL Probe_6d0350([[maybe_unused]] void* self,
+                             [[maybe_unused]] unsigned unused,
+                             [[maybe_unused]] unsigned first,
+                             [[maybe_unused]] unsigned second) {
+    asm volatile(
+        ".byte 0x55\n\t"  // 0x006D0350: push ebp
+        ".byte 0x8b,0xec\n\t"  // 0x006D0351: mov ebp, esp
+        ".byte 0x83,0xe4,0xf0\n\t"  // 0x006D0353: and esp, 0xfffffff0
+        ".byte 0x81,0xec,0xa4,0x00,0x00,0x00\n\t"  // 0x006D0356: sub esp, 0xa4
+        ".byte 0x53\n\t"  // 0x006D035C: push ebx
+        ".byte 0x56\n\t"  // 0x006D035D: push esi
+        ".byte 0x8b,0xf1\n\t"  // 0x006D035E: mov esi, ecx
+        ".byte 0x57\n\t"  // 0x006D0360: push edi
+        ".byte 0x8d,0x4c,0x24,0x10\n\t"  // 0x006D0361: lea ecx, [esp + 0x10]
+        ".byte 0xe8\n\t"  // 0x006D0365: call 0x6c0a30
+        ".long " NFS_ASM_CODE(7080496) " - . - 4\n\t"
+        ".byte 0x8a,0x8c,0x24,0xa0,0x00,0x00,0x00\n\t"  // 0x006D036A: mov cl, byte ptr [esp + 0xa0]
+        ".byte 0x8b,0x55,0x0c\n\t"  // 0x006D0371: mov edx, dword ptr [ebp + 0xc]
+        ".byte 0x80,0xc9,0x02\n\t"  // 0x006D0374: or cl, 2
+        ".byte 0x68,0x00,0x00,0x80,0x3f\n\t"  // 0x006D0377: push 0x3f800000
+        ".byte 0x88,0x8c,0x24,0xa4,0x00,0x00,0x00\n\t"  // 0x006D037C: mov byte ptr [esp + 0xa4], cl
+        ".byte 0x8b,0x4d,0x10\n\t"  // 0x006D0383: mov ecx, dword ptr [ebp + 0x10]
+        ".byte 0x51\n\t"  // 0x006D0386: push ecx
+        ".byte 0x52\n\t"  // 0x006D0387: push edx
+        ".byte 0x33,0xdb\n\t"  // 0x006D0388: xor ebx, ebx
+        ".byte 0x8d,0x46,0x34\n\t"  // 0x006D038A: lea eax, [esi + 0x34]
+        ".byte 0x68,0x00,0x00,0x00,0x42\n\t"  // 0x006D038D: push 0x42000000
+        ".byte 0x50\n\t"  // 0x006D0392: push eax
+        ".byte 0x89,0x18\n\t"  // 0x006D0393: mov dword ptr [eax], ebx
+        ".byte 0x8d,0x44,0x24,0x24\n\t"  // 0x006D0395: lea eax, [esp + 0x24]
+        ".byte 0x50\n\t"  // 0x006D0399: push eax
+        ".byte 0x8b,0xce\n\t"  // 0x006D039A: mov ecx, esi
+        ".byte 0x89,0x5e,0x50\n\t"  // 0x006D039C: mov dword ptr [esi + 0x50], ebx
+        ".byte 0xc7,0x46,0x40,0x00,0x00,0x00,0x42\n\t"  // 0x006D039F: mov dword ptr [esi + 0x40], 0x42000000
+        ".byte 0xc7,0x46,0x3c,0x00,0x00,0x80,0x3f\n\t"  // 0x006D03A6: mov dword ptr [esi + 0x3c], 0x3f800000
+        ".byte 0x89,0x5e,0x54\n\t"  // 0x006D03AD: mov dword ptr [esi + 0x54], ebx
+        ".byte 0x89,0x5e,0x44\n\t"  // 0x006D03B0: mov dword ptr [esi + 0x44], ebx
+        ".byte 0x89,0x5e,0x48\n\t"  // 0x006D03B3: mov dword ptr [esi + 0x48], ebx
+        ".byte 0xe8\n\t"  // 0x006D03B6: call 0x6c0160
+        ".long " NFS_ASM_CODE(7078240) " - . - 4\n\t"
+        ".byte 0x53\n\t"  // 0x006D03BB: push ebx
+        ".byte 0x6a,0x01\n\t"  // 0x006D03BC: push 1
+        ".byte 0x68\n\t"  // 0x006D03BE: push 0x8ae868
+        ".long %c[white_texture_name]\n\t"
+        ".byte 0xe8\n\t"  // 0x006D03C3: call 0x460bf0
+        ".long " NFS_ASM_CODE(4590576) " - . - 4\n\t"
+        ".byte 0x83,0xc4,0x04\n\t"  // 0x006D03C8: add esp, 4
+        ".byte 0x50\n\t"  // 0x006D03CB: push eax
+        ".byte 0xe8\n\t"  // 0x006D03CC: call 0x503400
+        ".long " NFS_ASM_CODE(5256192) " - . - 4\n\t"
+        ".byte 0x8b,0xf8\n\t"  // 0x006D03D1: mov edi, eax
+        ".byte 0x8a,0x46,0x10\n\t"  // 0x006D03D3: mov al, byte ptr [esi + 0x10]
+        ".byte 0x83,0xc4,0x0c\n\t"  // 0x006D03D6: add esp, 0xc
+        ".byte 0x3a,0xc3\n\t"  // 0x006D03D9: cmp al, bl
+        ".byte 0x74,0x72\n\t"  // 0x006D03DB: je 0x6d044f
+        ".byte 0x8b,0x46,0x14\n\t"  // 0x006D03DD: mov eax, dword ptr [esi + 0x14]
+        ".byte 0x83,0xc0,0x03\n\t"  // 0x006D03E0: add eax, 3
+        ".byte 0x25,0x03,0x00,0x00,0x80\n\t"  // 0x006D03E3: and eax, 0x80000003
+        ".byte 0x89,0x5c,0x24,0x0c\n\t"  // 0x006D03E8: mov dword ptr [esp + 0xc], ebx
+        ".byte 0x79,0x05\n\t"  // 0x006D03EC: jns 0x6d03f3
+        ".byte 0x48\n\t"  // 0x006D03EE: dec eax
+        ".byte 0x83,0xc8,0xfc\n\t"  // 0x006D03EF: or eax, 0xfffffffc
+        ".byte 0x40\n\t"  // 0x006D03F2: inc eax
+        ".byte 0x8b,0x44,0x86,0x24\n\t"  // 0x006D03F3: mov eax, dword ptr [esi + eax*4 + 0x24]
+        ".byte 0x8b,0x08\n\t"  // 0x006D03F7: mov ecx, dword ptr [eax]
+        ".byte 0x53\n\t"  // 0x006D03F9: push ebx
+        ".byte 0x6a,0x04\n\t"  // 0x006D03FA: push 4
+        ".byte 0x8d,0x54,0x24,0x14\n\t"  // 0x006D03FC: lea edx, [esp + 0x14]
+        ".byte 0x52\n\t"  // 0x006D0400: push edx
+        ".byte 0x50\n\t"  // 0x006D0401: push eax
+        ".byte 0xff,0x51,0x1c\n\t"  // 0x006D0402: call dword ptr [ecx + 0x1c]
+        ".byte 0xd9,0x46,0x40\n\t"  // 0x006D0405: fld dword ptr [esi + 0x40]
+        ".byte 0x8b,0x44,0x24,0x0c\n\t"  // 0x006D0408: mov eax, dword ptr [esp + 0xc]
+        ".byte 0xdb,0x44,0x24,0x0c\n\t"  // 0x006D040C: fild dword ptr [esp + 0xc]
+        ".byte 0x85,0xc0\n\t"  // 0x006D0410: test eax, eax
+        ".byte 0x7d,0x06\n\t"  // 0x006D0412: jge 0x6d041a
+        ".byte 0xd8,0x05\n\t"  // 0x006D0414: fadd dword ptr [0x891214]
+        ".long " NFS_ASM_AT(sharedUnsigned32WrapFloat, +0x0, 0x00891214) "\n\t"
+        ".byte 0xd9,0xc1\n\t"  // 0x006D041A: fld st(1)
+        ".byte 0xd8,0xca\n\t"  // 0x006D041C: fmul st(2)
+        ".byte 0xde,0xf9\n\t"  // 0x006D041E: fdivp st(1)
+        ".byte 0xdd,0xd9\n\t"  // 0x006D0420: fstp st(1)
+        ".byte 0xd8,0x15\n\t"  // 0x006D0422: fcom dword ptr [0x89096c]
+        ".long " NFS_ASM_AT(sharedUnitAndBaseInterface, +0x0, 0x0089096c) "\n\t"
+        ".byte 0xdf,0xe0\n\t"  // 0x006D0428: fnstsw ax
+        ".byte 0xf6,0xc4,0x41\n\t"  // 0x006D042A: test ah, 0x41
+        ".byte 0x75,0x08\n\t"  // 0x006D042D: jne 0x6d0437
+        ".byte 0xdd,0xd8\n\t"  // 0x006D042F: fstp st(0)
+        ".byte 0xd9,0x05\n\t"  // 0x006D0431: fld dword ptr [0x89096c]
+        ".long " NFS_ASM_AT(sharedUnitAndBaseInterface, +0x0, 0x0089096c) "\n\t"
+        ".byte 0xd9,0x05\n\t"  // 0x006D0437: fld dword ptr [0x89096c]
+        ".long " NFS_ASM_AT(sharedUnitAndBaseInterface, +0x0, 0x0089096c) "\n\t"
+        ".byte 0xd8,0x66,0x08\n\t"  // 0x006D043D: fsub dword ptr [esi + 8]
+        ".byte 0xd8,0x4e,0x18\n\t"  // 0x006D0440: fmul dword ptr [esi + 0x18]
+        ".byte 0xd9,0xc9\n\t"  // 0x006D0443: fxch st(1)
+        ".byte 0xd8,0x4e,0x08\n\t"  // 0x006D0445: fmul dword ptr [esi + 8]
+        ".byte 0xde,0xc1\n\t"  // 0x006D0448: faddp st(1)
+        ".byte 0xd9,0x5e,0x18\n\t"  // 0x006D044A: fstp dword ptr [esi + 0x18]
+        ".byte 0xeb,0x03\n\t"  // 0x006D044D: jmp 0x6d0452
+        ".byte 0x89,0x5e,0x18\n\t"  // 0x006D044F: mov dword ptr [esi + 0x18], ebx
+        ".byte 0x39,0x5e,0x04\n\t"  // 0x006D0452: cmp dword ptr [esi + 4], ebx
+        ".byte 0x74,0x76\n\t"  // 0x006D0455: je 0x6d04cd
+        ".byte 0x8b,0x4e,0x14\n\t"  // 0x006D0457: mov ecx, dword ptr [esi + 0x14]
+        ".byte 0x8d,0x44,0x8e,0x24\n\t"  // 0x006D045A: lea eax, [esi + ecx*4 + 0x24]
+        ".byte 0x8b,0x08\n\t"  // 0x006D045E: mov ecx, dword ptr [eax]
+        ".byte 0x3b,0xcb\n\t"  // 0x006D0460: cmp ecx, ebx
+        ".byte 0x74,0x69\n\t"  // 0x006D0462: je 0x6d04cd
+        ".byte 0x8b,0xc1\n\t"  // 0x006D0464: mov eax, ecx
+        ".byte 0x8b,0x10\n\t"  // 0x006D0466: mov edx, dword ptr [eax]
+        ".byte 0x6a,0x02\n\t"  // 0x006D0468: push 2
+        ".byte 0x50\n\t"  // 0x006D046A: push eax
+        ".byte 0xff,0x52,0x18\n\t"  // 0x006D046B: call dword ptr [edx + 0x18]
+        ".byte 0x8b,0x0d\n\t"  // 0x006D046E: mov ecx, dword ptr [0x93de9c]
+        ".long " NFS_ASM_AT(render_shader_texture_state, +0x40, 0x0093de9c) "\n\t"
+        ".byte 0x8b,0x41,0x48\n\t"  // 0x006D0474: mov eax, dword ptr [ecx + 0x48]
+        ".byte 0x8b,0x49,0x44\n\t"  // 0x006D0477: mov ecx, dword ptr [ecx + 0x44]
+        ".byte 0x8b,0x89,0x84,0x04,0x00,0x00\n\t"  // 0x006D047A: mov ecx, dword ptr [ecx + 0x484]
+        ".byte 0x8b,0x10\n\t"  // 0x006D0480: mov edx, dword ptr [eax]
+        ".byte 0x53\n\t"  // 0x006D0482: push ebx
+        ".byte 0x51\n\t"  // 0x006D0483: push ecx
+        ".byte 0x50\n\t"  // 0x006D0484: push eax
+        ".byte 0xff,0x52,0x68\n\t"  // 0x006D0485: call dword ptr [edx + 0x68]
+        ".byte 0xa1\n\t"  // 0x006D0488: mov eax, dword ptr [0x982bdc]
+        ".long " NFS_ASM_AT(bss_00982BDC, +0x0, 0x00982bdc) "\n\t"
+        ".byte 0x8b,0x10\n\t"  // 0x006D048D: mov edx, dword ptr [eax]
+        ".byte 0x6a,0x01\n\t"  // 0x006D048F: push 1
+        ".byte 0x6a,0x07\n\t"  // 0x006D0491: push 7
+        ".byte 0x50\n\t"  // 0x006D0493: push eax
+        ".byte 0xff,0x92,0xe4,0x00,0x00,0x00\n\t"  // 0x006D0494: call dword ptr [edx + 0xe4]
+        ".byte 0x53\n\t"  // 0x006D049A: push ebx
+        ".byte 0x8d,0x44,0x24,0x14\n\t"  // 0x006D049B: lea eax, [esp + 0x14]
+        ".byte 0x57\n\t"  // 0x006D049F: push edi
+        ".byte 0x50\n\t"  // 0x006D04A0: push eax
+        ".byte 0xe8\n\t"  // 0x006D04A1: call 0x6d1260
+        ".long " NFS_ASM_CODE(7148128) " - . - 4\n\t"
+        ".byte 0x8b,0x4e,0x14\n\t"  // 0x006D04A6: mov ecx, dword ptr [esi + 0x14]
+        ".byte 0x8b,0x44,0x8e,0x24\n\t"  // 0x006D04A9: mov eax, dword ptr [esi + ecx*4 + 0x24]
+        ".byte 0x8b,0x10\n\t"  // 0x006D04AD: mov edx, dword ptr [eax]
+        ".byte 0x83,0xc4,0x0c\n\t"  // 0x006D04AF: add esp, 0xc
+        ".byte 0x6a,0x01\n\t"  // 0x006D04B2: push 1
+        ".byte 0x50\n\t"  // 0x006D04B4: push eax
+        ".byte 0xff,0x52,0x18\n\t"  // 0x006D04B5: call dword ptr [edx + 0x18]
+        ".byte 0x8b,0x4e,0x14\n\t"  // 0x006D04B8: mov ecx, dword ptr [esi + 0x14]
+        ".byte 0x41\n\t"  // 0x006D04BB: inc ecx
+        ".byte 0x8b,0xc1\n\t"  // 0x006D04BC: mov eax, ecx
+        ".byte 0x83,0xf8,0x04\n\t"  // 0x006D04BE: cmp eax, 4
+        ".byte 0x89,0x4e,0x14\n\t"  // 0x006D04C1: mov dword ptr [esi + 0x14], ecx
+        ".byte 0x75,0x07\n\t"  // 0x006D04C4: jne 0x6d04cd
+        ".byte 0x89,0x5e,0x14\n\t"  // 0x006D04C6: mov dword ptr [esi + 0x14], ebx
+        ".byte 0xc6,0x46,0x10,0x01\n\t"  // 0x006D04C9: mov byte ptr [esi + 0x10], 1
+        ".byte 0x5f\n\t"  // 0x006D04CD: pop edi
+        ".byte 0x5e\n\t"  // 0x006D04CE: pop esi
+        ".byte 0x5b\n\t"  // 0x006D04CF: pop ebx
+        ".byte 0x8b,0xe5\n\t"  // 0x006D04D0: mov esp, ebp
+        ".byte 0x5d\n\t"  // 0x006D04D2: pop ebp
+        ".byte 0xc2,0x0c,0x00\n\t"  // 0x006D04D3: ret 0xc
+        :
+        : [white_texture_name] "i"(kWhiteTextureNameOperand)
+        : "eax", "ecx", "edx", "cc", "memory", "st", "st(1)", "st(2)",
+          "st(3)", "st(4)", "st(5)", "st(6)", "st(7)");
+    __builtin_unreachable();
+}
+
+}  // namespace nfs::render
+
+NFS_BIND_CODE(0x006d0350, nfs::render::Probe_6d0350);
+NFS_DIAGNOSTIC_CODE(0x006d0350, nfs::render::Probe_6d0350);
+
+#endif

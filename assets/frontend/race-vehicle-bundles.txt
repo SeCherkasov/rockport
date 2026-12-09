@@ -1,0 +1,6 @@
+# Shared part geometry and textures selected by the ride's part descriptors.
+# Pairs: geometry path, texture path. Loaded only for selected missing solids.
+CARS/WHEELS/GEOMETRY.BIN CARS/WHEELS/TEXTURES.BIN
+CARS/BRAKES/GEOMETRY.BIN CARS/BRAKES/TEXTURES.BIN
+CARS/SPOILER/GEOMETRY.BIN CARS/SPOILER/TEXTURES.BIN
+CARS/SPOILER_HATCH/GEOMETRY.BIN CARS/SPOILER_HATCH/TEXTURES.BIN

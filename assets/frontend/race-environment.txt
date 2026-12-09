@@ -1,0 +1,17 @@
+# ConstructTuning 770D70 handle order; all colours remain in attributes.bin.
+sky-source 399ed882 3dcfa673
+sky-source 399ed882 b902cfad
+sky-source 399ed882 59c373c3
+sky-source 399ed882 d835d0c8
+sky-source 399ed882 a01a3942
+sky-source 399ed882 0e1c797c
+sky-source 399ed882 94abdff0
+sky-source 399ed882 919b6689
+visual-treatment 1
+sky-model SKYDOME_XENON
+environment-model SKYDOME
+environment-model SKY_SPECULAR
+# SkyEnvironment::PublishTrackTextures 6C0CB0.
+sky-texture 0 SKY_NEXGEN_CAP_A
+sky-texture 1 SKY_NEXGEN_CLOUDS_B
+sky-texture 2 SKY_NEXGEN_CAP_B

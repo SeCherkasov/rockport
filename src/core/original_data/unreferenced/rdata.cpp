@@ -1,0 +1,487 @@
+// Read-only records retained for live consumers of the original data.
+
+#define NFS_COPY_DEFINITIONS
+#include "core/original_data/unreferenced/objects.h"
+
+namespace nfs::copy {
+
+NFS_COPY_RDATA(0x00892E78)
+const Rdata_00892E78 NFS_COPY_NAME(rdata_00892E78) = {
+    "AIVehicleRacecar: Glue PID", 0x00
+};
+
+NFS_COPY_RDATA(0x00897750)
+const Rdata_00897750 NFS_COPY_NAME(rdata_00897750) = {"Aud: EAX_HeliState", {}};
+
+NFS_COPY_RDATA(0x0089CA10)
+const Rdata_0089CA10 NFS_COPY_NAME(rdata_0089CA10) = {"CDragMenu", {}};
+
+NFS_COPY_RDATA(0x0089CA1C)
+const Rdata_0089CA1C NFS_COPY_NAME(rdata_0089CA1C) = "CSprintMenu";
+
+NFS_COPY_RDATA(0x0089CA28)
+const Rdata_0089CA28 NFS_COPY_NAME(rdata_0089CA28) = {"CCircuitMenu", {}};
+
+NFS_COPY_RDATA(0x0089CC10)
+const Rdata_0089CC10 NFS_COPY_NAME(rdata_0089CC10) = {"cFEng", {}};
+
+NFS_COPY_RDATA(0x0089CF04)
+const Rdata_0089CF04 NFS_COPY_NAME(rdata_0089CF04) = {"OMCredits", {}};
+
+NFS_COPY_RDATA(0x0089CF10)
+const Rdata_0089CF10 NFS_COPY_NAME(rdata_0089CF10) = {"OMEATrax", {}};
+
+NFS_COPY_RDATA(0x0089CF1C)
+const Rdata_0089CF1C NFS_COPY_NAME(rdata_0089CF1C) = {"OMOnline", {}};
+
+NFS_COPY_RDATA(0x0089CF28)
+const Rdata_0089CF28 NFS_COPY_NAME(rdata_0089CF28) = {"OMController", {}};
+
+NFS_COPY_RDATA(0x0089CF38)
+const Rdata_0089CF38 NFS_COPY_NAME(rdata_0089CF38) = {"OMPlayer", {}};
+
+NFS_COPY_RDATA(0x0089CF44)
+const Rdata_0089CF44 NFS_COPY_NAME(rdata_0089CF44) = {"OMGameplay", {}};
+
+NFS_COPY_RDATA(0x0089CF50)
+const Rdata_0089CF50 NFS_COPY_NAME(rdata_0089CF50) = "OMVideo";
+
+NFS_COPY_RDATA(0x0089CF58)
+const Rdata_0089CF58 NFS_COPY_NAME(rdata_0089CF58) = "OMAudio";
+
+NFS_COPY_RDATA(0x0089CF70)
+const Rdata_0089CF70 NFS_COPY_NAME(rdata_0089CF70) = {"AudioSettings", {}};
+
+NFS_COPY_RDATA(0x0089CF80)
+const Rdata_0089CF80 NFS_COPY_NAME(rdata_0089CF80) = "AOAudioMode";
+
+NFS_COPY_RDATA(0x0089CF8C)
+const Rdata_0089CF8C NFS_COPY_NAME(rdata_0089CF8C) = {"AOEATraxMusicMode", {}};
+
+NFS_COPY_RDATA(0x0089CFA0)
+const Rdata_0089CFA0 NFS_COPY_NAME(rdata_0089CFA0) = {
+    "AOInteractiveMusicVol", {}
+};
+
+NFS_COPY_RDATA(0x0089CFB8)
+const Rdata_0089CFB8 NFS_COPY_NAME(rdata_0089CFB8) = {"AOIGMusicVol", {}};
+
+NFS_COPY_RDATA(0x0089CFC8)
+const Rdata_0089CFC8 NFS_COPY_NAME(rdata_0089CFC8) = {"AOFEMusicVol", {}};
+
+NFS_COPY_RDATA(0x0089CFD8)
+const Rdata_0089CFD8 NFS_COPY_NAME(rdata_0089CFD8) = "AOSpeechVol";
+
+NFS_COPY_RDATA(0x0089CFE4)
+const Rdata_0089CFE4 NFS_COPY_NAME(rdata_0089CFE4) = {"AOCarVol", {}};
+
+NFS_COPY_RDATA(0x0089CFF0)
+const Rdata_0089CFF0 NFS_COPY_NAME(rdata_0089CFF0) = {"AOSFXMasterVol", {}};
+
+NFS_COPY_RDATA(0x0089D000)
+const Rdata_0089D000 NFS_COPY_NAME(rdata_0089D000) = {"DOVisualTreatment", {}};
+
+NFS_COPY_RDATA(0x0089D014)
+const Rdata_0089D014 NFS_COPY_NAME(rdata_0089D014) = {"DOOverBright", {}};
+
+NFS_COPY_RDATA(0x0089D024)
+const Rdata_0089D024 NFS_COPY_NAME(rdata_0089D024) = {"DORainEnable", {}};
+
+NFS_COPY_RDATA(0x0089D034)
+const Rdata_0089D034 NFS_COPY_NAME(rdata_0089D034) = {"DOCarReflectRate", {}};
+
+NFS_COPY_RDATA(0x0089D048)
+const Rdata_0089D048 NFS_COPY_NAME(rdata_0089D048) = {"DOCarReflectDetail", {}};
+
+NFS_COPY_RDATA(0x0089D05C)
+const Rdata_0089D05C NFS_COPY_NAME(rdata_0089D05C) = {"DOCarLOD", {}};
+
+NFS_COPY_RDATA(0x0089D068)
+const Rdata_0089D068 NFS_COPY_NAME(rdata_0089D068) = {"DOShadowDetail", {}};
+
+NFS_COPY_RDATA(0x0089D078)
+const Rdata_0089D078 NFS_COPY_NAME(rdata_0089D078) = "DORoadReflectDetail";
+
+NFS_COPY_RDATA(0x0089D08C)
+const Rdata_0089D08C NFS_COPY_NAME(rdata_0089D08C) = {"DOWorldLOD", {}};
+
+NFS_COPY_RDATA(0x0089D0A0)
+const Rdata_0089D0A0 NFS_COPY_NAME(rdata_0089D0A0) = {"DOTextureFiltering", {}};
+
+NFS_COPY_RDATA(0x0089D0B4)
+const Rdata_0089D0B4 NFS_COPY_NAME(rdata_0089D0B4) = {"DOFullScreenAA", {}};
+
+NFS_COPY_RDATA(0x0089D0C4)
+const Rdata_0089D0C4 NFS_COPY_NAME(rdata_0089D0C4) = {"VOScreenResolution", {}};
+
+NFS_COPY_RDATA(0x0089D0D8)
+const Rdata_0089D0D8 NFS_COPY_NAME(rdata_0089D0D8) = "VOLevelOfDetail";
+
+NFS_COPY_RDATA(0x0089D0E8)
+const Rdata_0089D0E8 NFS_COPY_NAME(rdata_0089D0E8) = {"GameplaySettings", {}};
+
+NFS_COPY_RDATA(0x0089D0FC)
+const Rdata_0089D0FC NFS_COPY_NAME(rdata_0089D0FC) = "GORacingMiniMap";
+
+NFS_COPY_RDATA(0x0089D10C)
+const Rdata_0089D10C NFS_COPY_NAME(rdata_0089D10C) = {"GOExploringMiniMap", {}};
+
+NFS_COPY_RDATA(0x0089D120)
+const Rdata_0089D120 NFS_COPY_NAME(rdata_0089D120) = {"GOSpeedoUnits", {}};
+
+NFS_COPY_RDATA(0x0089D130)
+const Rdata_0089D130 NFS_COPY_NAME(rdata_0089D130) = {"GORearview", {}};
+
+NFS_COPY_RDATA(0x0089D13C)
+const Rdata_0089D13C NFS_COPY_NAME(rdata_0089D13C) = {"GODamage", {}};
+
+NFS_COPY_RDATA(0x0089D148)
+const Rdata_0089D148 NFS_COPY_NAME(rdata_0089D148) = {"GOJumpCams", {}};
+
+NFS_COPY_RDATA(0x0089D154)
+const Rdata_0089D154 NFS_COPY_NAME(rdata_0089D154) = {"GOAutoSave", {}};
+
+NFS_COPY_RDATA(0x0089D160)
+const Rdata_0089D160 NFS_COPY_NAME(rdata_0089D160) = {"PlayerSettings", {}};
+
+NFS_COPY_RDATA(0x0089D170)
+const Rdata_0089D170 NFS_COPY_NAME(rdata_0089D170) = {"POLeaderBoard", {}};
+
+NFS_COPY_RDATA(0x0089D180)
+const Rdata_0089D180 NFS_COPY_NAME(rdata_0089D180) = "POScore";
+
+NFS_COPY_RDATA(0x0089D188)
+const Rdata_0089D188 NFS_COPY_NAME(rdata_0089D188) = "POSplitTime";
+
+NFS_COPY_RDATA(0x0089D194)
+const Rdata_0089D194 NFS_COPY_NAME(rdata_0089D194) = {"POPosition", {}};
+
+NFS_COPY_RDATA(0x0089D1A0)
+const Rdata_0089D1A0 NFS_COPY_NAME(rdata_0089D1A0) = {"POGauges", {}};
+
+NFS_COPY_RDATA(0x0089D1AC)
+const Rdata_0089D1AC NFS_COPY_NAME(rdata_0089D1AC) = {"PODriveCam", {}};
+
+NFS_COPY_RDATA(0x0089D1B8)
+const Rdata_0089D1B8 NFS_COPY_NAME(rdata_0089D1B8) = {"POTransmission", {}};
+
+NFS_COPY_RDATA(0x0089D1C8)
+const Rdata_0089D1C8 NFS_COPY_NAME(rdata_0089D1C8) = {"OnlineSettings", {}};
+
+NFS_COPY_RDATA(0x0089D1D8)
+const Rdata_0089D1D8 NFS_COPY_NAME(rdata_0089D1D8) = {
+    "OOBadConnectionWarning", {}
+};
+
+NFS_COPY_RDATA(0x0089D2A4)
+const Rdata_0089D2A4 NFS_COPY_NAME(rdata_0089D2A4) = {"pm_ResumeRace", {}};
+
+NFS_COPY_RDATA(0x0089D2B4)
+const Rdata_0089D2B4 NFS_COPY_NAME(rdata_0089D2B4) = {"pm_SwitchToTuning", {}};
+
+NFS_COPY_RDATA(0x0089D2C8)
+const Rdata_0089D2C8 NFS_COPY_NAME(rdata_0089D2C8) = {"pm_SwitchToOptions", {}};
+
+NFS_COPY_RDATA(0x0089D2DC)
+const Rdata_0089D2DC NFS_COPY_NAME(rdata_0089D2DC) = {"pm_ResumeFreeRoam", {}};
+
+NFS_COPY_RDATA(0x0089D2F0)
+const Rdata_0089D2F0 NFS_COPY_NAME(rdata_0089D2F0) = {"pm_QuitQuickRace", {}};
+
+NFS_COPY_RDATA(0x0089D304)
+const Rdata_0089D304 NFS_COPY_NAME(rdata_0089D304) = "pm_QuitMainMenu";
+
+NFS_COPY_RDATA(0x0089D314)
+const Rdata_0089D314 NFS_COPY_NAME(rdata_0089D314) = {
+    "pm_QuitRaceToFreeRoam", {}
+};
+
+NFS_COPY_RDATA(0x0089D32C)
+const Rdata_0089D32C NFS_COPY_NAME(rdata_0089D32C) = {"pm_RestartRace", {}};
+
+NFS_COPY_RDATA(0x0089D908)
+const Rdata_0089D908 NFS_COPY_NAME(rdata_0089D908) = "MapItem";
+
+NFS_COPY_RDATA(0x0089D9DC)
+const Rdata_0089D9DC NFS_COPY_NAME(rdata_0089D9DC) = {"CSave", {}};
+
+NFS_COPY_RDATA(0x0089D9E4)
+const Rdata_0089D9E4 NFS_COPY_NAME(rdata_0089D9E4) = {"CRapSheet", {}};
+
+NFS_COPY_RDATA(0x0089D9F0)
+const Rdata_0089D9F0 NFS_COPY_NAME(rdata_0089D9F0) = {"CCarSelect", {}};
+
+NFS_COPY_RDATA(0x0089D9FC)
+const Rdata_0089D9FC NFS_COPY_NAME(rdata_0089D9FC) = {"CTop15", {}};
+
+NFS_COPY_RDATA(0x0089DA04)
+const Rdata_0089DA04 NFS_COPY_NAME(rdata_0089DA04) = "CResumeFreeRoam";
+
+NFS_COPY_RDATA(0x0089DA58)
+const Rdata_0089DA58 NFS_COPY_NAME(rdata_0089DA58) = "CLoadCareer";
+
+NFS_COPY_RDATA(0x0089DA64)
+const Rdata_0089DA64 NFS_COPY_NAME(rdata_0089DA64) = "CStartNewCareer";
+
+NFS_COPY_RDATA(0x0089DA74)
+const Rdata_0089DA74 NFS_COPY_NAME(rdata_0089DA74) = {"CResumeCareer", {}};
+
+NFS_COPY_RDATA(0x0089DF0C)
+const Rdata_0089DF0C NFS_COPY_NAME(rdata_0089DF0C) = "MMOnlineTOS";
+
+NFS_COPY_RDATA(0x0089DF18)
+const Rdata_0089DF18 NFS_COPY_NAME(rdata_0089DF18) = {"MMOnlineNews", {}};
+
+NFS_COPY_RDATA(0x0089DF28)
+const Rdata_0089DF28 NFS_COPY_NAME(rdata_0089DF28) = {
+    "MMOnlineRankingSubMenu", {}
+};
+
+NFS_COPY_RDATA(0x0089DF40)
+const Rdata_0089DF40 NFS_COPY_NAME(rdata_0089DF40) = {"MMOnlineSelectCar", {}};
+
+NFS_COPY_RDATA(0x0089DF54)
+const Rdata_0089DF54 NFS_COPY_NAME(rdata_0089DF54) = {"MMOnlineCreateGame", {}};
+
+NFS_COPY_RDATA(0x0089DF68)
+const Rdata_0089DF68 NFS_COPY_NAME(rdata_0089DF68) = {"MMOnlineOptiMatch", {}};
+
+NFS_COPY_RDATA(0x0089DF7C)
+const Rdata_0089DF7C NFS_COPY_NAME(rdata_0089DF7C) = {"MMOnlineQuickRace", {}};
+
+NFS_COPY_RDATA(0x0089E040)
+const Rdata_0089E040 NFS_COPY_NAME(rdata_0089E040) =
+    "MMOnlineRankingsLeaderboard";
+
+NFS_COPY_RDATA(0x0089E05C)
+const Rdata_0089E05C NFS_COPY_NAME(rdata_0089E05C) = "MMOnlineRankingPersonal";
+
+NFS_COPY_RDATA(0x0089E074)
+const Rdata_0089E074 NFS_COPY_NAME(rdata_0089E074) = "MMOnlineRanking";
+
+NFS_COPY_RDATA(0x0089E0D0)
+const Rdata_0089E0D0 NFS_COPY_NAME(rdata_0089E0D0) = {
+    "OL_PerformanceMatchingWidget", {}
+};
+
+NFS_COPY_RDATA(0x0089E0F0)
+const Rdata_0089E0F0 NFS_COPY_NAME(rdata_0089E0F0) =
+    "OL_CollisionDetectionWidget";
+
+NFS_COPY_RDATA(0x0089E10C)
+const Rdata_0089E10C NFS_COPY_NAME(rdata_0089E10C) = {"OL_GameModeWidget", {}};
+
+NFS_COPY_RDATA(0x0089E120)
+const Rdata_0089E120 NFS_COPY_NAME(rdata_0089E120) = "OL_RankedGameWidget";
+
+NFS_COPY_RDATA(0x0089E4C0)
+const Rdata_0089E4C0 NFS_COPY_NAME(rdata_0089E4C0) = {"MainProfileManager", {}};
+
+NFS_COPY_RDATA(0x0089E4D4)
+const Rdata_0089E4D4 NFS_COPY_NAME(rdata_0089E4D4) = {"MainOnline", {}};
+
+NFS_COPY_RDATA(0x0089E4E0)
+const Rdata_0089E4E0 NFS_COPY_NAME(rdata_0089E4E0) = "MainLAN";
+
+NFS_COPY_RDATA(0x0089E4E8)
+const Rdata_0089E4E8 NFS_COPY_NAME(rdata_0089E4E8) = {"MainCareer", {}};
+
+NFS_COPY_RDATA(0x0089E4F4)
+const Rdata_0089E4F4 NFS_COPY_NAME(rdata_0089E4F4) = "MainOptions";
+
+NFS_COPY_RDATA(0x0089E500)
+const Rdata_0089E500 NFS_COPY_NAME(rdata_0089E500) = {"MainCustomize", {}};
+
+NFS_COPY_RDATA(0x0089E510)
+const Rdata_0089E510 NFS_COPY_NAME(rdata_0089E510) = {"MainQuickRace", {}};
+
+NFS_COPY_RDATA(0x0089E7DC)
+const Rdata_0089E7DC NFS_COPY_NAME(rdata_0089E7DC) = {"OL_CU_InformEA", {}};
+
+NFS_COPY_RDATA(0x008A07C0)
+const Rdata_008A07C0 NFS_COPY_NAME(rdata_008A07C0) = {"UIQRModeSelect", {}};
+
+NFS_COPY_RDATA(0x008A07F0)
+const Rdata_008A07F0 NFS_COPY_NAME(rdata_008A07F0) = {"UIOptionsMain", {}};
+
+NFS_COPY_RDATA(0x008A0B50)
+const Rdata_008A0B50 NFS_COPY_NAME(rdata_008A0B50) = {"UIOnlineMainMenu", {}};
+
+NFS_COPY_RDATA(0x008A0B64)
+const Rdata_008A0B64 NFS_COPY_NAME(rdata_008A0B64) = {"StatsMainMenu", {}};
+
+NFS_COPY_RDATA(0x008A1C58)
+const Rdata_008A1C58 NFS_COPY_NAME(rdata_008A1C58) = {
+    "PostPursuitInfractionsScreen", {}
+};
+
+NFS_COPY_RDATA(0x008A1CEC)
+const Rdata_008A1CEC NFS_COPY_NAME(rdata_008A1CEC) = {"TollboothStat", {}};
+
+NFS_COPY_RDATA(0x008A1CFC)
+const Rdata_008A1CFC NFS_COPY_NAME(rdata_008A1CFC) = {"SpeedStat", {}};
+
+NFS_COPY_RDATA(0x008A1D08)
+const Rdata_008A1D08 NFS_COPY_NAME(rdata_008A1D08) = "LapStat";
+
+NFS_COPY_RDATA(0x008A1D10)
+const Rdata_008A1D10 NFS_COPY_NAME(rdata_008A1D10) = {"StageStat", {}};
+
+NFS_COPY_RDATA(0x008A26CC)
+const Rdata_008A26CC NFS_COPY_NAME(rdata_008A26CC) = "PursuitResultsDatum";
+
+NFS_COPY_RDATA(0x008A27CC)
+const Rdata_008A27CC NFS_COPY_NAME(rdata_008A27CC) = {"Hud_GetAwayMeter", {}};
+
+NFS_COPY_RDATA(0x008A27E0)
+const Rdata_008A27E0 NFS_COPY_NAME(rdata_008A27E0) = {
+    "Hud_SpeedBreakerMeter", {}
+};
+
+NFS_COPY_RDATA(0x008A27F8)
+const Rdata_008A27F8 NFS_COPY_NAME(rdata_008A27F8) = {"Hud_ShiftUpdater", {}};
+
+NFS_COPY_RDATA(0x008A280C)
+const Rdata_008A280C NFS_COPY_NAME(rdata_008A280C) = {"Hud_DragTachometer", {}};
+
+NFS_COPY_RDATA(0x008A2820)
+const Rdata_008A2820 NFS_COPY_NAME(rdata_008A2820) = "Hud_EngineTempGauge";
+
+NFS_COPY_RDATA(0x008A2834)
+const Rdata_008A2834 NFS_COPY_NAME(rdata_008A2834) = "Hud_Minimap";
+
+NFS_COPY_RDATA(0x008A2840)
+const Rdata_008A2840 NFS_COPY_NAME(rdata_008A2840) = {"Hud_RadarDetector", {}};
+
+NFS_COPY_RDATA(0x008A2854)
+const Rdata_008A2854 NFS_COPY_NAME(rdata_008A2854) = "Hud_Infractions";
+
+NFS_COPY_RDATA(0x008A2864)
+const Rdata_008A2864 NFS_COPY_NAME(rdata_008A2864) = "Hud_MenuZoneTrigger";
+
+NFS_COPY_RDATA(0x008A2878)
+const Rdata_008A2878 NFS_COPY_NAME(rdata_008A2878) = "Hud_BustedMeter";
+
+NFS_COPY_RDATA(0x008A2888)
+const Rdata_008A2888 NFS_COPY_NAME(rdata_008A2888) = {"Hud_MilestoneBoard", {}};
+
+NFS_COPY_RDATA(0x008A289C)
+const Rdata_008A289C NFS_COPY_NAME(rdata_008A289C) = {"Hud_PursuitBoard", {}};
+
+NFS_COPY_RDATA(0x008A28B0)
+const Rdata_008A28B0 NFS_COPY_NAME(rdata_008A28B0) = "Hud_CostToState";
+
+NFS_COPY_RDATA(0x008A28C0)
+const Rdata_008A28C0 NFS_COPY_NAME(rdata_008A28C0) = {"Hud_HeatMeter", {}};
+
+NFS_COPY_RDATA(0x008A28D0)
+const Rdata_008A28D0 NFS_COPY_NAME(rdata_008A28D0) = {"Hud_Reputation", {}};
+
+NFS_COPY_RDATA(0x008A28E0)
+const Rdata_008A28E0 NFS_COPY_NAME(rdata_008A28E0) = {"Hud_Tachometer", {}};
+
+NFS_COPY_RDATA(0x008A28F0)
+const Rdata_008A28F0 NFS_COPY_NAME(rdata_008A28F0) = {"Hud_TimeExtension", {}};
+
+NFS_COPY_RDATA(0x008A2904)
+const Rdata_008A2904 NFS_COPY_NAME(rdata_008A2904) = {"Hud_Coundown", {}};
+
+NFS_COPY_RDATA(0x008A2914)
+const Rdata_008A2914 NFS_COPY_NAME(rdata_008A2914) = {"Hud_WrongWIndi", {}};
+
+NFS_COPY_RDATA(0x008A2924)
+const Rdata_008A2924 NFS_COPY_NAME(rdata_008A2924) = {"Hud_TurboMeter", {}};
+
+NFS_COPY_RDATA(0x008A2934)
+const Rdata_008A2934 NFS_COPY_NAME(rdata_008A2934) = {"Hud_GenericMessage", {}};
+
+NFS_COPY_RDATA(0x008A2948)
+const Rdata_008A2948 NFS_COPY_NAME(rdata_008A2948) = "Hud_RaceOverMessage";
+
+NFS_COPY_RDATA(0x008A295C)
+const Rdata_008A295C NFS_COPY_NAME(rdata_008A295C) = {"Hud_NitrousGauge", {}};
+
+NFS_COPY_RDATA(0x008A2970)
+const Rdata_008A2970 NFS_COPY_NAME(rdata_008A2970) = "Hud_LeaderBoard";
+
+NFS_COPY_RDATA(0x008A2980)
+const Rdata_008A2980 NFS_COPY_NAME(rdata_008A2980) = "Hud_RaceInformation";
+
+NFS_COPY_RDATA(0x008A2994)
+const Rdata_008A2994 NFS_COPY_NAME(rdata_008A2994) = "Hud_Speedometer";
+
+NFS_COPY_RDATA(0x008A8680)
+const Rdata_008A8680 NFS_COPY_NAME(rdata_008A8680) = {
+    "CARS\\WHEELS\\TEXTURES.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008A86B0)
+const Rdata_008A86B0 NFS_COPY_NAME(rdata_008A86B0) = {
+    "CARS\\BRAKES\\TEXTURES.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008A86CC)
+const Rdata_008A86CC NFS_COPY_NAME(rdata_008A86CC) = {
+    "CARS\\BRAKES\\GEOMETRY.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008A86E8)
+const Rdata_008A86E8 NFS_COPY_NAME(rdata_008A86E8) = {
+    "CARS\\ROOF\\GEOMETRY.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008A8700)
+const Rdata_008A8700 NFS_COPY_NAME(rdata_008A8700) = {
+    "CARS\\SPOILER_PORSCHES\\GEOMETRY.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008A8724)
+const Rdata_008A8724 NFS_COPY_NAME(rdata_008A8724) =
+    "CARS\\SPOILER_HATCH\\GEOMETRY.BIN";
+
+NFS_COPY_RDATA(0x008A8744)
+const Rdata_008A8744 NFS_COPY_NAME(rdata_008A8744) = {
+    "CARS\\SPOILER_CARRERA\\GEOMETRY.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008A8768)
+const Rdata_008A8768 NFS_COPY_NAME(rdata_008A8768) = {
+    "CARS\\SPOILER\\GEOMETRY.BIN", {}
+};
+
+NFS_COPY_RDATA(0x008A8784)
+const Rdata_008A8784 NFS_COPY_NAME(rdata_008A8784) = {
+    "CARS\\WHEELS\\GEOMETRY.BIN", {}, 0x00000003u
+};
+
+NFS_COPY_RDATA(0x008B2B40)
+const Rdata_008B2B40 NFS_COPY_NAME(rdata_008B2B40) = {
+    "VisibleSectionOverlay", {}
+};
+
+NFS_COPY_RDATA(0x008B5DB0)
+const Rdata_008B5DB0 NFS_COPY_NAME(rdata_008B5DB0) = "CollisionObjectList";
+
+NFS_COPY_RDATA(0x008B5DC4)
+const Rdata_008B5DC4 NFS_COPY_NAME(rdata_008B5DC4) = {
+    "CollisionInstanceList", {}
+};
+
+NFS_COPY_RDATA(0x008B5DDC)
+const Rdata_008B5DDC NFS_COPY_NAME(rdata_008B5DDC) = {"WCollisionAssets", {}};
+
+NFS_COPY_RDATA(0x008B69C4)
+const Rdata_008B69C4 NFS_COPY_NAME(rdata_008B69C4) = {"UIOnlineNews", {}};
+
+NFS_COPY_RDATA(0x008B69EC)
+const Rdata_008B69EC NFS_COPY_NAME(rdata_008B69EC) = {
+    "CUIWebOfferForeignReg", {}
+};
+
+NFS_COPY_RDATA(0x008BD0A0)
+const Rdata_008BD0A0 NFS_COPY_NAME(rdata_008BD0A0) = {"LC_CTYPE", {}};
+
+NFS_COPY_RDATA(0x008BD0AC)
+const Rdata_008BD0AC NFS_COPY_NAME(rdata_008BD0AC) = {"LC_COLLATE", 0x00};
+
+}  // namespace nfs::copy

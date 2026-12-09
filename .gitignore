@@ -1,0 +1,40 @@
+# --- Оригинальная игра: НИКОГДА не коммитим ---
+# Ресурсы и speed.exe принадлежат EA. Пользователь копирует их сам.
+# Привязаны к корню намеренно. Без ведущей косой черты `game/` совпадает с
+# каталогом с таким именем на любой глубине — и глушит `src/game/`, то есть
+# весь восстановленный код разом. Проверять после каждой правки этого файла:
+#   git status --short src/game | wc -l
+/full_game/
+/game/
+/dist/
+*.exe
+*.dll
+*.asi
+*.BUN
+*.bun
+*.bin
+*.lzc
+*.vp6
+*.tpk
+!/assets/profiles/xbox360/environment.bin
+!/assets/profiles/xbox360/lightmaterials.bin
+!/assets/profiles/xbox360/TexWizardX360/textures.bin
+
+# --- Артефакты анализа (генерируются из speed.exe) ---
+build/
+*.asm
+*.sqlite
+*.sqlite-journal
+__pycache__/
+*.pyc
+.venv/
+
+# Черновики круга: дампы дизассемблера, списки форм, журналы проверок.
+# Живут ровно один круг и в историю не идут.
+/scratchpad/
+
+# --- IDE ---
+.vscode/
+.idea/
+compile_commands.json
+nfsmw_decomp.log

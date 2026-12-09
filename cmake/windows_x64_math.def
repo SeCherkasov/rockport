@@ -1,0 +1,21 @@
+LIBRARY ucrtbase.dll
+EXPORTS
+    __stdio_common_vsprintf
+    atan2
+    atan2f
+    cos
+    cosf
+    exp
+    expf
+    expm1
+    expm1f
+    fmod
+    fmodf
+    log
+    logf
+    nearbyint
+    nearbyintf
+    sin
+    sinf
+    sqrt
+    sqrtf

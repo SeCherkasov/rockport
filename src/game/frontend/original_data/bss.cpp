@@ -1,0 +1,832 @@
+#define NFS_COPY_DEFINITIONS
+#include "game/frontend/original_data/window_and_text_slots.h"
+#include "game/frontend/original_data/frontend_preset_car_ring.h"
+#include "game/frontend/garage/state_storage.h"
+#include "game/frontend/engine/frontend_presentation_storage.h"
+#include "game/frontend/map/world_icon_latch.h"
+#include "game/frontend/input/joy_input.h"
+#include "game/frontend/engine/frontend_controller_slot.h"
+#include "game/frontend/screens/modal_presentation_state.h"
+#include "game/frontend/race/pursuit_data.h"
+// Zero-filled .data: frontend.
+//
+// The original's zero-filled tail of .data, one definition per object of the `make
+// globals` map, at the place the linker gives it: every object is in its
+// own subsection `.obss$0x<address>`, which cmake/win32_layout.ld
+// concatenates sorted by name, that is by the original's address, each
+// aligned to four as the original laid them out. The symbol is the
+// object's label: `nfs_data_N` resolves to it (tools/nfsre/datanames.py),
+// and `make datasrc` compares the built executable with the original image
+// object by object, a pointer by what it points at. `field_XX` has a type
+// the original's own reads prove (tools/nfsre/datatypes.py); `unk_XX` is a
+// word or byte nothing proves a type for. Only the self-boot executable
+// builds this file: the ASI module reads the same bytes inside speed.exe.
+
+#include "game/frontend/legacy/window_paint_storage.h"
+#include "core/original_data/shared/objects.h"
+#include "game/frontend/original_data/objects.h"
+
+#include "game/frontend/database/frontend_database_storage.h"
+#include "game/frontend/online/online_contact_ui_state.h"
+#include "game/frontend/race/challenge_selection.h"
+#include "game/frontend/save/memory_card_publication.h"
+
+namespace nfs::copy {
+
+NFS_COPY_BSS(0x00982BEC)
+constinit uint32_t NFS_COPY_NAME(frontendWindowActive) = {};
+NFS_COPY_ALIAS(bss_00982BEC, frontendWindowActive, 0);
+
+NFS_COPY_BSS(0x009BDD60)
+constinit WideTextCopyBuffer NFS_COPY_NAME(wideTextCopyBuffer) = {};
+
+}  // namespace nfs::copy
+
+namespace nfs::copy {
+
+NFS_COPY_BSS(0x009B2BF4)
+constinit FrontendPresetCarRing NFS_COPY_NAME(frontendPresetCarRing) = {};
+NFS_COPY_ALIAS(bss_009B2BF4, frontendPresetCarRing, 0);
+
+}  // namespace nfs::copy
+
+namespace nfs::frontend {
+
+NFS_COPY_BSS(0x00988578)
+constinit WindowPaintStorage NFS_COPY_NAME(windowPaintStorage) = {};
+NFS_COPY_ALIAS(bss_00988578, windowPaintStorage, 0);
+
+}  // namespace nfs::frontend
+
+namespace nfs::frontend {
+
+NFS_COPY_BSS(0x0091CA4C)
+constinit void* NFS_COPY_NAME(latchedWorldIcon) = nullptr;
+NFS_COPY_ALIAS(bss_0091CA4C, latchedWorldIcon, 0x00);
+
+NFS_COPY_BSS(0x0091CA58)
+constinit PendingInGameDialogRequestStorage NFS_COPY_NAME(pendingInGameDialogRequest) = {};
+NFS_COPY_ALIAS(bss_0091CA58, pendingInGameDialogRequest, 0x00);
+
+NFS_COPY_BSS(0x0091CADC)
+constinit FEController* NFS_COPY_NAME(publishedFrontendController) = nullptr;
+NFS_COPY_ALIAS(bss_0091CADC, publishedFrontendController, 0);
+
+namespace detail {
+
+NFS_COPY_BSS(0x0091CA8C)
+constinit int NFS_COPY_NAME(onlineContactInvitationMode) = {};
+NFS_COPY_ALIAS(bss_0091CA8C, onlineContactInvitationMode, 0);
+
+NFS_COPY_BSS(0x0091CA90)
+constinit OnlineContactRefreshStorage NFS_COPY_NAME(onlineContactRefreshStorage) = {};
+NFS_COPY_ALIAS(bss_0091CA90, onlineContactRefreshStorage, 0);
+
+}  // namespace detail
+
+NFS_COPY_BSS(0x0091CF90)
+constinit FrontendDatabaseStorage NFS_COPY_NAME(frontendDatabaseStorage){};
+NFS_COPY_ALIAS(group_0091CF90, frontendDatabaseStorage, 0);
+NFS_COPY_ALIAS(bss_0091CF90, frontendDatabaseStorage, 0);
+NFS_COPY_ALIAS(bss_0091CF95, frontendDatabaseStorage, 5);
+
+NFS_COPY_BSS(0x0091CA60)
+constinit void* NFS_COPY_NAME(activeInGameDialog) = nullptr;
+NFS_COPY_ALIAS(bss_0091CA60, activeInGameDialog, 0x00);
+
+NFS_COPY_BSS(0x0091CAE4)
+constinit unsigned NFS_COPY_NAME(modalPackageDepth) = {};
+NFS_COPY_ALIAS(bss_0091CAE4, modalPackageDepth, 0x00);
+
+NFS_COPY_BSS(0x0091D3D8)
+constinit PursuitData NFS_COPY_NAME(pursuitData) = {};
+NFS_COPY_ALIAS(bss_0091D3D8, pursuitData, 0x00);
+
+NFS_COPY_BSS(0x0091CAD0)
+constinit JoyInput* NFS_COPY_NAME(currentJoyInput) = {};
+NFS_COPY_ALIAS(bss_0091CAD0, currentJoyInput, 0x00);
+
+NFS_COPY_BSS(0x0091CB20)
+constinit MemoryCardPublication NFS_COPY_NAME(memoryCardPublication) = {};
+NFS_COPY_ALIAS(bss_0091CB20, memoryCardPublication, 0x00);
+}  // namespace nfs::frontend
+
+namespace nfs::frontend::challenge_selection {
+NFS_COPY_BSS(0x009B9E7C)
+race::RaceParameters* volatile pendingEvent = nullptr;
+NFS_COPY_ALIAS(bss_009B9E7C, challenge_pending_event, 0);
+} // namespace nfs::frontend::challenge_selection
+
+namespace nfs::copy {
+
+NFS_COPY_BSS(0x009B9EC0)
+constinit CarCustomizationStorage NFS_COPY_NAME(carCustomizationStorage) = {};
+NFS_COPY_ALIAS(bss_009B9EC0, carCustomizationStorage, 0);
+
+NFS_COPY_BSS(0x009B9E64)
+constinit PublishedGarageRideFlag NFS_COPY_NAME(publishedGarageRideFlag) = {};
+NFS_COPY_ALIAS(bss_009B9E64, publishedGarageRideFlag, 0);
+
+NFS_COPY_BSS(0x0091CF04)
+constinit float NFS_COPY_NAME(minimapArrowOffsetX) = {};
+NFS_COPY_ALIAS(bss_0091CF04, minimapArrowOffsetX, 0);
+
+NFS_COPY_BSS(0x0091CF38)
+constinit float NFS_COPY_NAME(photoTrapSpeed) = {};
+NFS_COPY_ALIAS(bss_0091CF38, photoTrapSpeed, 0);
+
+NFS_COPY_BSS(0x0091CF3C)
+constinit float NFS_COPY_NAME(photoTrapBounty) = {};
+NFS_COPY_ALIAS(bss_0091CF3C, photoTrapBounty, 0);
+
+NFS_COPY_BSS(0x0091CF58)
+constinit FrontendLoadingAdvanceFlag NFS_COPY_NAME(loadingScreenAdvanceFlag) = {};
+NFS_COPY_ALIAS(bss_0091CF58, loadingScreenAdvanceFlag, 0);
+
+NFS_COPY_BSS(0x0091C1A8)
+NfsPtr NFS_COPY_NAME(bss_0091C1A8) = {};
+
+NFS_COPY_BSS(0x0091C1AC)
+Bss_0091C1AC NFS_COPY_NAME(bss_0091C1AC) = {};
+
+NFS_COPY_BSS(0x0091C22C)
+Bss_0091C22C NFS_COPY_NAME(bss_0091C22C) = {};
+
+NFS_COPY_BSS(0x0091C24C)
+Bss_0091C24C NFS_COPY_NAME(bss_0091C24C) = {};
+
+NFS_COPY_BSS(0x0091C270)
+Bss_0091C270 NFS_COPY_NAME(bss_0091C270) = {};
+
+NFS_COPY_BSS(0x0091C2B0)
+Bss_0091C2B0 NFS_COPY_NAME(bss_0091C2B0) = {};
+
+NFS_COPY_BSS(0x0091C2B8)
+Bss_0091C2B8 NFS_COPY_NAME(bss_0091C2B8) = {};
+
+NFS_COPY_BSS(0x0091C2F8)
+Bss_0091C2F8 NFS_COPY_NAME(bss_0091C2F8) = {};
+
+NFS_COPY_BSS(0x0091C300)
+Bss_0091C300 NFS_COPY_NAME(bss_0091C300) = {};
+
+NFS_COPY_BSS(0x0091C9C0)
+Bss_0091C9C0 NFS_COPY_NAME(bss_0091C9C0) = {};
+
+NFS_COPY_BSS(0x0091CA00)
+Bss_0091CA00 NFS_COPY_NAME(bss_0091CA00) = {};
+
+NFS_COPY_BSS(0x0091CA20)
+NfsPtr NFS_COPY_NAME(bss_0091CA20) = {};
+
+NFS_COPY_BSS(0x0091CA24)
+uint32_t NFS_COPY_NAME(bss_0091CA24) = {};
+
+NFS_COPY_BSS(0x0091CA28)
+Bss_0091CA28 NFS_COPY_NAME(bss_0091CA28) = {};
+
+NFS_COPY_BSS(0x0091CA2C)
+uint32_t NFS_COPY_NAME(bss_0091CA2C) = {};
+
+NFS_COPY_BSS(0x0091CA30)
+NfsPtr NFS_COPY_NAME(bss_0091CA30) = {};
+
+NFS_COPY_BSS(0x0091CA34)
+Group_0091CA34 NFS_COPY_NAME(group_0091CA34) = {};
+NFS_COPY_ALIAS(bss_0091CA34, group_0091CA34, 0);
+NFS_COPY_ALIAS(bss_0091CA35, group_0091CA34, 1);
+
+NFS_COPY_BSS(0x0091CA38)
+uint32_t NFS_COPY_NAME(bss_0091CA38) = {};
+
+NFS_COPY_BSS(0x0091CA3C)
+uint32_t NFS_COPY_NAME(bss_0091CA3C) = {};
+
+NFS_COPY_BSS(0x0091CA40)
+NfsPtr NFS_COPY_NAME(bss_0091CA40) = {};
+
+NFS_COPY_BSS(0x0091CA44)
+NfsPtr NFS_COPY_NAME(bss_0091CA44) = {};
+
+NFS_COPY_BSS(0x0091CA48)
+NfsPtr NFS_COPY_NAME(bss_0091CA48) = {};
+
+NFS_COPY_BSS(0x0091CA50)
+NfsPtr NFS_COPY_NAME(bss_0091CA50) = {};
+
+NFS_COPY_BSS(0x0091CA54)
+uint32_t NFS_COPY_NAME(bss_0091CA54) = {};
+
+NFS_COPY_BSS(0x0091CA5C)
+uint32_t NFS_COPY_NAME(bss_0091CA5C) = {};
+
+NFS_COPY_BSS(0x0091CA64)
+Group_0091CA64 NFS_COPY_NAME(group_0091CA64) = {};
+NFS_COPY_ALIAS(bss_0091CA64, group_0091CA64, 0);
+NFS_COPY_ALIAS(bss_0091CA65, group_0091CA64, 1);
+
+NFS_COPY_BSS(0x0091CA68)
+NfsPtr NFS_COPY_NAME(bss_0091CA68) = {};
+
+NFS_COPY_BSS(0x0091CA6C)
+Group_0091CA6C NFS_COPY_NAME(group_0091CA6C) = {};
+NFS_COPY_ALIAS(bss_0091CA6C, group_0091CA6C, 0);
+NFS_COPY_ALIAS(bss_0091CA6D, group_0091CA6C, 1);
+NFS_COPY_ALIAS(bss_0091CA6E, group_0091CA6C, 2);
+NFS_COPY_ALIAS(bss_0091CA6F, group_0091CA6C, 3);
+
+NFS_COPY_BSS(0x0091CA70)
+Group_0091CA70 NFS_COPY_NAME(group_0091CA70) = {};
+NFS_COPY_ALIAS(bss_0091CA70, group_0091CA70, 0);
+NFS_COPY_ALIAS(bss_0091CA71, group_0091CA70, 1);
+
+NFS_COPY_BSS(0x0091CA74)
+NfsPtr NFS_COPY_NAME(bss_0091CA74) = {};
+
+NFS_COPY_BSS(0x0091CA78)
+NfsPtr NFS_COPY_NAME(bss_0091CA78) = {};
+
+NFS_COPY_BSS(0x0091CA7C)
+Bss_0091CA7C NFS_COPY_NAME(bss_0091CA7C) = {};
+
+NFS_COPY_BSS(0x0091CA80)
+NfsPtr NFS_COPY_NAME(bss_0091CA80) = {};
+
+NFS_COPY_BSS(0x0091CA84)
+Group_0091CA84 NFS_COPY_NAME(group_0091CA84) = {};
+NFS_COPY_ALIAS(bss_0091CA84, group_0091CA84, 0);
+NFS_COPY_ALIAS(bss_0091CA85, group_0091CA84, 1);
+NFS_COPY_ALIAS(bss_0091CA86, group_0091CA84, 2);
+NFS_COPY_ALIAS(bss_0091CA87, group_0091CA84, 3);
+
+NFS_COPY_BSS(0x0091CA88)
+Bss_0091CA88 NFS_COPY_NAME(bss_0091CA88) = {};
+
+NFS_COPY_BSS(0x0091CA98)
+uint32_t NFS_COPY_NAME(bss_0091CA98) = {};
+
+NFS_COPY_BSS(0x0091CA9C)
+Bss_0091CA9C NFS_COPY_NAME(bss_0091CA9C) = {};
+
+NFS_COPY_BSS(0x0091CAA0)
+uint32_t NFS_COPY_NAME(bss_0091CAA0) = {};
+
+NFS_COPY_BSS(0x0091CAA4)
+uint32_t NFS_COPY_NAME(bss_0091CAA4) = {};
+
+NFS_COPY_BSS(0x0091CAA8)
+uint32_t NFS_COPY_NAME(bss_0091CAA8) = {};
+
+NFS_COPY_BSS(0x0091CAAC)
+Bss_0091CAAC NFS_COPY_NAME(bss_0091CAAC) = {};
+
+NFS_COPY_BSS(0x0091CACC)
+NfsPtr NFS_COPY_NAME(bss_0091CACC) = {};
+
+NFS_COPY_BSS(0x0091CAD4)
+NfsPtr NFS_COPY_NAME(bss_0091CAD4) = {};
+
+NFS_COPY_BSS(0x0091CAD8)
+NfsPtr NFS_COPY_NAME(bss_0091CAD8) = {};
+
+NFS_COPY_BSS(0x0091CAE0)
+NfsPtr NFS_COPY_NAME(bss_0091CAE0) = {};
+
+NFS_COPY_BSS(0x0091CAE8)
+Bss_0091CAE8 NFS_COPY_NAME(bss_0091CAE8) = {};
+
+NFS_COPY_BSS(0x0091CB08)
+uint32_t NFS_COPY_NAME(bss_0091CB08) = {};
+
+NFS_COPY_BSS(0x0091CB0C)
+Bss_0091CB0C NFS_COPY_NAME(bss_0091CB0C) = {};
+
+NFS_COPY_BSS(0x0091CB18)
+NfsPtr NFS_COPY_NAME(bss_0091CB18) = {};
+
+NFS_COPY_BSS(0x0091CB1C)
+NfsPtr NFS_COPY_NAME(bss_0091CB1C) = {};
+
+NFS_COPY_BSS(0x0091CBA4)
+Bss_0091CBA4 NFS_COPY_NAME(bss_0091CBA4) = {};
+
+NFS_COPY_BSS(0x0091CBE0)
+Bss_0091CBE0 NFS_COPY_NAME(bss_0091CBE0) = {};
+
+NFS_COPY_BSS(0x0091CC14)
+Bss_0091CC14 NFS_COPY_NAME(bss_0091CC14) = {};
+
+NFS_COPY_BSS(0x0091CC24)
+uint32_t NFS_COPY_NAME(bss_0091CC24) = {};
+
+NFS_COPY_BSS(0x0091CC28)
+Bss_0091CC28 NFS_COPY_NAME(bss_0091CC28) = {};
+
+NFS_COPY_BSS(0x0091CC38)
+Bss_0091CC38 NFS_COPY_NAME(bss_0091CC38) = {};
+
+NFS_COPY_BSS(0x0091CC5C)
+Bss_0091CC5C NFS_COPY_NAME(bss_0091CC5C) = {};
+
+NFS_COPY_BSS(0x0091CC80)
+uint32_t NFS_COPY_NAME(bss_0091CC80) = {};
+
+NFS_COPY_BSS(0x0091CCA8)
+uint32_t NFS_COPY_NAME(bss_0091CCA8) = {};
+
+NFS_COPY_BSS(0x0091CCAC)
+uint32_t NFS_COPY_NAME(bss_0091CCAC) = {};
+
+NFS_COPY_BSS(0x0091CCB0)
+uint32_t NFS_COPY_NAME(bss_0091CCB0) = {};
+
+NFS_COPY_BSS(0x0091CCB4)
+uint32_t NFS_COPY_NAME(bss_0091CCB4) = {};
+
+NFS_COPY_BSS(0x0091CCB8)
+uint32_t NFS_COPY_NAME(bss_0091CCB8) = {};
+
+NFS_COPY_BSS(0x0091CCBC)
+uint32_t NFS_COPY_NAME(bss_0091CCBC) = {};
+
+NFS_COPY_BSS(0x0091CF00)
+Bss_0091CF00 NFS_COPY_NAME(bss_0091CF00) = {};
+
+NFS_COPY_BSS(0x0091CF08)
+constinit float NFS_COPY_NAME(minimapArrowOffsetY) = {};
+NFS_COPY_ALIAS(bss_0091CF08, minimapArrowOffsetY, 0);
+
+NFS_COPY_BSS(0x0091CF2C)
+NfsPtr NFS_COPY_NAME(bss_0091CF2C) = {};
+
+NFS_COPY_BSS(0x0091CF30)
+uint32_t NFS_COPY_NAME(bss_0091CF30) = {};
+
+NFS_COPY_BSS(0x0091CF34)
+uint32_t NFS_COPY_NAME(bss_0091CF34) = {};
+
+NFS_COPY_BSS(0x0091CF40)
+Group_0091CF40 NFS_COPY_NAME(group_0091CF40) = {};
+NFS_COPY_ALIAS(bss_0091CF40, group_0091CF40, 0);
+NFS_COPY_ALIAS(bss_0091CF41, group_0091CF40, 1);
+
+NFS_COPY_BSS(0x0091CF44)
+uint32_t NFS_COPY_NAME(bss_0091CF44) = {};
+
+NFS_COPY_BSS(0x0091CF48)
+NfsPtr NFS_COPY_NAME(bss_0091CF48) = {};
+
+NFS_COPY_BSS(0x0091CF4C)
+float NFS_COPY_NAME(bss_0091CF4C) = {};
+
+NFS_COPY_BSS(0x0091CF50)
+Bss_0091CF50 NFS_COPY_NAME(bss_0091CF50) = {};
+
+NFS_COPY_BSS(0x0091CF54)
+NfsPtr NFS_COPY_NAME(bss_0091CF54) = {};
+
+NFS_COPY_BSS(0x0091CF5C)
+Bss_0091CF5C NFS_COPY_NAME(bss_0091CF5C) = {};
+
+NFS_COPY_BSS(0x0091CF64)
+NfsPtr NFS_COPY_NAME(bss_0091CF64) = {};
+
+NFS_COPY_BSS(0x0091CF6C)
+NfsPtr NFS_COPY_NAME(bss_0091CF6C) = {};
+
+NFS_COPY_BSS(0x0091CF70)
+uint32_t NFS_COPY_NAME(bss_0091CF70) = {};
+
+NFS_COPY_BSS(0x0091CF74)
+NfsPtr NFS_COPY_NAME(bss_0091CF74) = {};
+
+NFS_COPY_BSS(0x0091CF78)
+uint32_t NFS_COPY_NAME(bss_0091CF78) = {};
+
+NFS_COPY_BSS(0x0091CF7C)
+uint32_t NFS_COPY_NAME(bss_0091CF7C) = {};
+
+NFS_COPY_BSS(0x0091CF80)
+uint32_t NFS_COPY_NAME(bss_0091CF80) = {};
+
+NFS_COPY_BSS(0x0091CF84)
+NfsPtr NFS_COPY_NAME(bss_0091CF84) = {};
+
+NFS_COPY_BSS(0x0091CF88)
+Bss_0091CF88 NFS_COPY_NAME(bss_0091CF88) = {};
+
+NFS_COPY_BSS(0x0091CF98)
+uint32_t NFS_COPY_NAME(bss_0091CF98) = {};
+
+NFS_COPY_BSS(0x0091CF9C)
+NfsPtr NFS_COPY_NAME(bss_0091CF9C) = {};
+
+NFS_COPY_BSS(0x0091CFA0)
+NfsPtr NFS_COPY_NAME(bss_0091CFA0) = {};
+
+NFS_COPY_BSS(0x0091CFA4)
+NfsPtr NFS_COPY_NAME(bss_0091CFA4) = {};
+
+NFS_COPY_BSS(0x0091CFA8)
+NfsPtr NFS_COPY_NAME(bss_0091CFA8) = {};
+
+NFS_COPY_BSS(0x0091CFAC)
+NfsPtr NFS_COPY_NAME(bss_0091CFAC) = {};
+
+NFS_COPY_BSS(0x0091CFB0)
+uint32_t NFS_COPY_NAME(bss_0091CFB0) = {};
+
+NFS_COPY_BSS(0x0091CFB4)
+uint32_t NFS_COPY_NAME(bss_0091CFB4) = {};
+
+NFS_COPY_BSS(0x0091CFB8)
+Group_0091CFB8 NFS_COPY_NAME(group_0091CFB8) = {};
+NFS_COPY_ALIAS(bss_0091CFB8, group_0091CFB8, 0);
+NFS_COPY_ALIAS(bss_0091CFB9, group_0091CFB8, 1);
+
+NFS_COPY_BSS(0x0091D218)
+uint32_t NFS_COPY_NAME(bss_0091D218) = {};
+
+NFS_COPY_BSS(0x0091D21C)
+NfsPtr NFS_COPY_NAME(bss_0091D21C) = {};
+
+NFS_COPY_BSS(0x0091D220)
+Bss_0091D220 NFS_COPY_NAME(bss_0091D220) = {};
+
+NFS_COPY_BSS(0x0091D260)
+Group_0091D260 NFS_COPY_NAME(group_0091D260) = {};
+NFS_COPY_ALIAS(bss_0091D260, group_0091D260, 0);
+NFS_COPY_ALIAS(bss_0091D261, group_0091D260, 1);
+
+NFS_COPY_BSS(0x0091D264)
+Bss_0091D264 NFS_COPY_NAME(bss_0091D264) = {};
+
+NFS_COPY_BSS(0x0091D268)
+NfsPtr NFS_COPY_NAME(bss_0091D268) = {};
+
+NFS_COPY_BSS(0x0091D26C)
+Bss_0091D26C NFS_COPY_NAME(bss_0091D26C) = {};
+
+NFS_COPY_BSS(0x0091D3CC)
+uint32_t NFS_COPY_NAME(bss_0091D3CC) = {};
+
+NFS_COPY_BSS(0x0091D3D0)
+Group_0091D3D0 NFS_COPY_NAME(group_0091D3D0) = {};
+NFS_COPY_ALIAS(bss_0091D3D0, group_0091D3D0, 0);
+NFS_COPY_ALIAS(bss_0091D3D1, group_0091D3D0, 1);
+NFS_COPY_ALIAS(bss_0091D3D2, group_0091D3D0, 2);
+
+NFS_COPY_BSS(0x0091D3D4)
+uint32_t NFS_COPY_NAME(bss_0091D3D4) = {};
+
+NFS_COPY_BSS(0x0091D484)
+Bss_0091D484 NFS_COPY_NAME(bss_0091D484) = {};
+
+NFS_COPY_BSS(0x0091D4A8)
+Bss_0091D4A8 NFS_COPY_NAME(bss_0091D4A8) = {};
+
+NFS_COPY_BSS(0x0091D8D0)
+uint32_t NFS_COPY_NAME(bss_0091D8D0) = {};
+
+NFS_COPY_BSS(0x0091D8D8)
+Bss_0091D8D8 NFS_COPY_NAME(bss_0091D8D8) = {};
+
+NFS_COPY_BSS(0x0091D8EC)
+Bss_0091D8EC NFS_COPY_NAME(bss_0091D8EC) = {};
+
+NFS_COPY_BSS(0x0091D8FC)
+uint32_t NFS_COPY_NAME(bss_0091D8FC) = {};
+
+NFS_COPY_BSS(0x0091D904)
+Bss_0091D904 NFS_COPY_NAME(bss_0091D904) = {};
+
+NFS_COPY_BSS(0x0091D90C)
+float NFS_COPY_NAME(bss_0091D90C) = {};
+
+NFS_COPY_BSS(0x0091D910)
+uint32_t NFS_COPY_NAME(bss_0091D910) = {};
+
+NFS_COPY_BSS(0x0091D914)
+Bss_0091D914 NFS_COPY_NAME(bss_0091D914) = {};
+
+NFS_COPY_BSS(0x0091DCF4)
+uint32_t NFS_COPY_NAME(bss_0091DCF4) = {};
+
+NFS_COPY_BSS(0x0091DCF8)
+uint32_t NFS_COPY_NAME(bss_0091DCF8) = {};
+
+NFS_COPY_BSS(0x0091DCFC)
+NfsPtr NFS_COPY_NAME(bss_0091DCFC) = {};
+
+NFS_COPY_BSS(0x0091DD00)
+uint32_t NFS_COPY_NAME(bss_0091DD00) = {};
+
+NFS_COPY_BSS(0x0091DD04)
+NfsPtr NFS_COPY_NAME(bss_0091DD04) = {};
+
+NFS_COPY_BSS(0x0091DD08)
+NfsPtr NFS_COPY_NAME(bss_0091DD08) = {};
+
+NFS_COPY_BSS(0x0091DD0C)
+Bss_0091DD0C NFS_COPY_NAME(bss_0091DD0C) = {};
+
+NFS_COPY_BSS(0x0091DD1C)
+Bss_0091DD1C NFS_COPY_NAME(bss_0091DD1C) = {};
+
+NFS_COPY_BSS(0x0091DD2C)
+Bss_0091DD2C NFS_COPY_NAME(bss_0091DD2C) = {};
+
+NFS_COPY_BSS(0x0091DD3C)
+Bss_0091DD3C NFS_COPY_NAME(bss_0091DD3C) = {};
+
+NFS_COPY_BSS(0x009257F8)
+uint32_t NFS_COPY_NAME(bss_009257F8) = {};
+
+NFS_COPY_BSS(0x0092609C)
+Bss_0092609C NFS_COPY_NAME(bss_0092609C) = {};
+
+NFS_COPY_BSS(0x009260B8)
+Bss_009260B8 NFS_COPY_NAME(bss_009260B8) = {};
+
+NFS_COPY_BSS(0x0092612C)
+Bss_0092612C NFS_COPY_NAME(bss_0092612C) = {};
+
+NFS_COPY_BSS(0x0093DBF0)
+uint32_t NFS_COPY_NAME(bss_0093DBF0) = {};
+
+NFS_COPY_BSS(0x0093DBF4)
+uint32_t NFS_COPY_NAME(bss_0093DBF4) = {};
+
+NFS_COPY_BSS(0x0093DBF8)
+uint32_t NFS_COPY_NAME(bss_0093DBF8) = {};
+
+NFS_COPY_BSS(0x0093DBFC)
+uint32_t NFS_COPY_NAME(bss_0093DBFC) = {};
+
+NFS_COPY_BSS(0x0093DC00)
+Bss_0093DC00 NFS_COPY_NAME(bss_0093DC00) = {};
+
+NFS_COPY_BSS(0x0093DD0C)
+Bss_0093DD0C NFS_COPY_NAME(bss_0093DD0C) = {};
+
+NFS_COPY_BSS(0x0093DE10)
+uint32_t NFS_COPY_NAME(bss_0093DE10) = {};
+
+NFS_COPY_BSS(0x0093DE14)
+uint32_t NFS_COPY_NAME(bss_0093DE14) = {};
+
+NFS_COPY_BSS(0x0093DE18)
+uint32_t NFS_COPY_NAME(bss_0093DE18) = {};
+
+NFS_COPY_BSS(0x0093DE1C)
+uint32_t NFS_COPY_NAME(bss_0093DE1C) = {};
+
+NFS_COPY_BSS(0x00982974)
+Group_00982974 NFS_COPY_NAME(group_00982974) = {};
+NFS_COPY_ALIAS(bss_00982974, group_00982974, 0);
+NFS_COPY_ALIAS(bss_00982988, group_00982974, 20);
+
+NFS_COPY_BSS(0x00982A00)
+uint32_t NFS_COPY_NAME(bss_00982A00) = {};
+
+NFS_COPY_BSS(0x00982A04)
+uint32_t NFS_COPY_NAME(bss_00982A04) = {};
+
+NFS_COPY_BSS(0x00982A08)
+uint32_t NFS_COPY_NAME(bss_00982A08) = {};
+
+NFS_COPY_BSS(0x00982A0C)
+uint32_t NFS_COPY_NAME(bss_00982A0C) = {};
+
+NFS_COPY_BSS(0x00982A10)
+uint32_t NFS_COPY_NAME(bss_00982A10) = {};
+
+NFS_COPY_BSS(0x00982C30)
+Group_00982C30 NFS_COPY_NAME(group_00982C30) = {};
+NFS_COPY_ALIAS(bss_00982C30, group_00982C30, 0);
+NFS_COPY_ALIAS(bss_00982C31, group_00982C30, 1);
+
+NFS_COPY_BSS(0x00982C48)
+Bss_00982C48 NFS_COPY_NAME(bss_00982C48) = {};
+
+NFS_COPY_BSS(0x00982C50)
+Group_00982C50 NFS_COPY_NAME(group_00982C50) = {};
+NFS_COPY_ALIAS(bss_00982C50, group_00982C50, 0);
+NFS_COPY_ALIAS(bss_00982C51, group_00982C50, 1);
+
+NFS_COPY_BSS(0x00982C98)
+float NFS_COPY_NAME(bss_00982C98) = {};
+
+NFS_COPY_BSS(0x00982C9C)
+float NFS_COPY_NAME(bss_00982C9C) = {};
+
+NFS_COPY_BSS(0x00982CCC)
+uint32_t NFS_COPY_NAME(bss_00982CCC) = {};
+
+NFS_COPY_BSS(0x00982D20)
+uint32_t NFS_COPY_NAME(bss_00982D20) = {};
+
+NFS_COPY_BSS(0x009883C8)
+uint32_t NFS_COPY_NAME(bss_009883C8) = {};
+
+NFS_COPY_BSS(0x009883CC)
+uint32_t NFS_COPY_NAME(bss_009883CC) = {};
+
+NFS_COPY_BSS(0x009883D0)
+uint32_t NFS_COPY_NAME(bss_009883D0) = {};
+
+NFS_COPY_BSS(0x009883D4)
+uint32_t NFS_COPY_NAME(bss_009883D4) = {};
+
+NFS_COPY_BSS(0x009883D8)
+uint32_t NFS_COPY_NAME(bss_009883D8) = {};
+
+NFS_COPY_BSS(0x009883DC)
+uint32_t NFS_COPY_NAME(bss_009883DC) = {};
+
+NFS_COPY_BSS(0x009883E0)
+uint32_t NFS_COPY_NAME(bss_009883E0) = {};
+
+NFS_COPY_BSS(0x009883E4)
+uint32_t NFS_COPY_NAME(bss_009883E4) = {};
+
+NFS_COPY_BSS(0x009883E8)
+uint32_t NFS_COPY_NAME(bss_009883E8) = {};
+
+NFS_COPY_BSS(0x009883EC)
+uint32_t NFS_COPY_NAME(bss_009883EC) = {};
+
+NFS_COPY_BSS(0x009883F0)
+uint32_t NFS_COPY_NAME(bss_009883F0) = {};
+
+NFS_COPY_BSS(0x009883F4)
+uint32_t NFS_COPY_NAME(bss_009883F4) = {};
+
+NFS_COPY_BSS(0x009883F8)
+uint32_t NFS_COPY_NAME(bss_009883F8) = {};
+
+NFS_COPY_BSS(0x009883FC)
+uint32_t NFS_COPY_NAME(bss_009883FC) = {};
+
+NFS_COPY_BSS(0x00988400)
+uint32_t NFS_COPY_NAME(bss_00988400) = {};
+
+NFS_COPY_BSS(0x00988404)
+uint32_t NFS_COPY_NAME(bss_00988404) = {};
+
+NFS_COPY_BSS(0x00988408)
+uint32_t NFS_COPY_NAME(bss_00988408) = {};
+
+NFS_COPY_BSS(0x0098840C)
+uint32_t NFS_COPY_NAME(bss_0098840C) = {};
+
+NFS_COPY_BSS(0x00988410)
+uint32_t NFS_COPY_NAME(bss_00988410) = {};
+
+NFS_COPY_BSS(0x00988414)
+uint32_t NFS_COPY_NAME(bss_00988414) = {};
+
+NFS_COPY_BSS(0x00988418)
+uint32_t NFS_COPY_NAME(bss_00988418) = {};
+
+NFS_COPY_BSS(0x0098841C)
+uint32_t NFS_COPY_NAME(bss_0098841C) = {};
+
+NFS_COPY_BSS(0x00988420)
+uint32_t NFS_COPY_NAME(bss_00988420) = {};
+
+NFS_COPY_BSS(0x00988424)
+uint32_t NFS_COPY_NAME(bss_00988424) = {};
+
+NFS_COPY_BSS(0x00988428)
+uint32_t NFS_COPY_NAME(bss_00988428) = {};
+
+NFS_COPY_BSS(0x0098842C)
+uint32_t NFS_COPY_NAME(bss_0098842C) = {};
+
+NFS_COPY_BSS(0x00988430)
+uint32_t NFS_COPY_NAME(bss_00988430) = {};
+
+NFS_COPY_BSS(0x00988434)
+uint32_t NFS_COPY_NAME(bss_00988434) = {};
+
+NFS_COPY_BSS(0x00988438)
+uint32_t NFS_COPY_NAME(bss_00988438) = {};
+
+NFS_COPY_BSS(0x009B0A84)
+Bss_009B0A84 NFS_COPY_NAME(bss_009B0A84) = {};
+
+NFS_COPY_BSS(0x009B4C08)
+Bss_009B4C08 NFS_COPY_NAME(bss_009B4C08) = {};
+
+NFS_COPY_BSS(0x009B5580)
+uint32_t NFS_COPY_NAME(bss_009B5580) = {};
+
+NFS_COPY_BSS(0x009B92B0)
+Bss_009B92B0 NFS_COPY_NAME(bss_009B92B0) = {};
+
+NFS_COPY_BSS(0x009B93E0)
+uint32_t NFS_COPY_NAME(bss_009B93E0) = {};
+
+NFS_COPY_BSS(0x009B9418)
+Bss_009B9418 NFS_COPY_NAME(bss_009B9418) = {};
+NFS_COPY_ALIAS(bss_009B941C, bss_009B9418, 4);
+NFS_COPY_ALIAS(bss_009B9420, bss_009B9418, 8);
+NFS_COPY_ALIAS(bss_009B9424, bss_009B9418, 12);
+NFS_COPY_ALIAS(bss_009B9428, bss_009B9418, 16);
+NFS_COPY_ALIAS(bss_009B942C, bss_009B9418, 20);
+NFS_COPY_ALIAS(bss_009B9430, bss_009B9418, 24);
+NFS_COPY_ALIAS(bss_009B9434, bss_009B9418, 28);
+
+NFS_COPY_BSS(0x009B9438)
+Bss_009B9438 NFS_COPY_NAME(bss_009B9438) = {};
+
+NFS_COPY_BSS(0x009B9E3C)
+Bss_009B9E3C NFS_COPY_NAME(bss_009B9E3C) = {};
+
+NFS_COPY_BSS(0x009B9E48)
+Bss_009B9E48 NFS_COPY_NAME(bss_009B9E48) = {};
+
+NFS_COPY_BSS(0x009B9E58)
+uint32_t NFS_COPY_NAME(bss_009B9E58) = {};
+
+NFS_COPY_BSS(0x009B9E5C)
+Group_009B9E5C NFS_COPY_NAME(group_009B9E5C) = {};
+NFS_COPY_ALIAS(bss_009B9E5C, group_009B9E5C, 0);
+NFS_COPY_ALIAS(bss_009B9E5D, group_009B9E5C, 1);
+
+NFS_COPY_BSS(0x009B9E60)
+uint32_t NFS_COPY_NAME(bss_009B9E60) = {};
+
+NFS_COPY_BSS(0x009B9E68)
+uint32_t NFS_COPY_NAME(bss_009B9E68) = {};
+
+NFS_COPY_BSS(0x009B9E70)
+uint32_t NFS_COPY_NAME(bss_009B9E70) = {};
+
+NFS_COPY_BSS(0x009B9E74)
+Bss_009B9E74 NFS_COPY_NAME(bss_009B9E74) = {};
+
+NFS_COPY_BSS(0x009B9E78)
+Group_009B9E78 NFS_COPY_NAME(group_009B9E78) = {};
+NFS_COPY_ALIAS(bss_009B9E78, group_009B9E78, 0);
+NFS_COPY_ALIAS(bss_009B9E79, group_009B9E78, 1);
+NFS_COPY_ALIAS(bss_009B9E7A, group_009B9E78, 2);
+NFS_COPY_ALIAS(bss_009B9E7B, group_009B9E78, 3);
+
+NFS_COPY_BSS(0x009B9E80)
+uint32_t NFS_COPY_NAME(bss_009B9E80) = {};
+
+NFS_COPY_BSS(0x009B9E84)
+uint32_t NFS_COPY_NAME(bss_009B9E84) = {};
+
+NFS_COPY_BSS(0x009B9E88)
+uint32_t NFS_COPY_NAME(bss_009B9E88) = {};
+
+NFS_COPY_BSS(0x009B9E8C)
+Group_009B9E8C NFS_COPY_NAME(group_009B9E8C) = {};
+NFS_COPY_ALIAS(bss_009B9E8C, group_009B9E8C, 0);
+NFS_COPY_ALIAS(bss_009B9E8D, group_009B9E8C, 1);
+
+NFS_COPY_BSS(0x009B9EB0)
+Group_009B9EB0 NFS_COPY_NAME(group_009B9EB0) = {};
+NFS_COPY_ALIAS(bss_009B9EB0, group_009B9EB0, 0);
+NFS_COPY_ALIAS(bss_009B9EB1, group_009B9EB0, 1);
+
+NFS_COPY_BSS(0x009B9EB8)
+Bss_009B9EB8 NFS_COPY_NAME(bss_009B9EB8) = {};
+
+NFS_COPY_BSS(0x009BA088)
+Bss_009BA088 NFS_COPY_NAME(bss_009BA088) = {};
+
+NFS_COPY_BSS(0x009BA398)
+float NFS_COPY_NAME(bss_009BA398) = {};
+
+NFS_COPY_BSS(0x009BA39C)
+float NFS_COPY_NAME(bss_009BA39C) = {};
+
+NFS_COPY_BSS(0x009BA3A0)
+Bss_009BA3A0 NFS_COPY_NAME(bss_009BA3A0) = {};
+
+NFS_COPY_BSS(0x009BA9D0)
+Bss_009BA9D0 NFS_COPY_NAME(bss_009BA9D0) = {};
+
+static_assert(sizeof(Group_00926124) == 0x8);
+NFS_COPY_BSS(0x00926124)
+constinit Group_00926124 NFS_COPY_NAME(group_00926124) = {};
+NFS_COPY_ALIAS(bss_00926125, group_00926124, 1);
+NFS_COPY_ALIAS(bss_00926126, group_00926124, 2);
+NFS_COPY_ALIAS(bss_00926127, group_00926124, 3);
+NFS_COPY_ALIAS(bss_00926129, group_00926124, 5);
+
+static_assert(sizeof(Bss_00926134) == 0xc);
+NFS_COPY_BSS(0x00926134)
+constinit Bss_00926134 NFS_COPY_NAME(bss_00926134) = {};
+
+NFS_COPY_BSS(0x00926140)
+constinit uint32_t NFS_COPY_NAME(bss_00926140) = {};
+
+NFS_COPY_BSS(0x00982D24)
+constinit uint32_t NFS_COPY_NAME(bss_00982D24) = {};
+
+}  // namespace nfs::copy

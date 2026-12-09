@@ -1,0 +1,1148 @@
+#define NFS_COPY_DEFINITIONS
+#include "game/render/original_data/render_historical_records.h"
+#include "game/render/original_data/split_scalar_operands.h"
+#include "game/render/scene/default_alpha_material.h"
+#include "game/render/capture/targa_file_constants.h"
+// .rdata: render.
+//
+// The original's .rdata, one definition per object of the `make
+// globals` map, at the place the linker gives it: every object is in its
+// own subsection `.ordata$0x<address>`, which cmake/win32_layout.ld
+// concatenates sorted by name, that is by the original's address, each
+// aligned to four as the original laid them out. The symbol is the
+// object's label: `nfs_data_N` resolves to it (tools/nfsre/datanames.py),
+// and `make datasrc` compares the built executable with the original image
+// object by object, a pointer by what it points at. `field_XX` has a type
+// the original's own reads prove (tools/nfsre/datatypes.py); `unk_XX` is a
+// word or byte nothing proves a type for. Only the self-boot executable
+// builds this file: the ASI module reads the same bytes inside speed.exe.
+
+#include "game/render/original_data/objects.h"
+#include "core/original_data/shared/objects.h"
+
+namespace nfs::render {
+
+NFS_COPY_RDATA(0x008AE8F8)
+constinit const TargaFileConstants NFS_COPY_NAME(targaFileConstants) = {
+    640.0f,
+    {0x45555254u, 0x49534956u, 0x582d4e4fu, 0x454c4946u},  // TRUEVISION-XFILE
+    0u,
+    "wb",
+};
+NFS_COPY_ALIAS(rdata_008AE8F8, targaFileConstants, 0x00);
+
+}  // namespace nfs::render
+
+namespace nfs::copy {
+
+NFS_COPY_CODE(7193536);
+using MeshBufferDispatchStorage = NfsCodePtr[1];
+NFS_COPY_RDATA(0x008AFB74)
+const MeshBufferDispatchStorage NFS_COPY_NAME(meshBufferDispatch) = {&nfs_code_7193536};
+
+using FixedNoEnvironmentCarTechniqueStorage = char[20];
+NFS_COPY_RDATA(0x008AFB60)
+const FixedNoEnvironmentCarTechniqueStorage NFS_COPY_NAME(fixedNoEnvironmentCarTechnique) = "car_no_env_fixed";
+
+using LightMaterialPlatformInfoPoolNameStorage = char[32];
+NFS_COPY_RDATA(0x008AE834)
+const LightMaterialPlatformInfoPoolNameStorage NFS_COPY_NAME(lightMaterialPlatformInfoPoolName) = "eLightMaterialPlatInfoSlotPool";
+
+NFS_COPY_RDATA(0x008B00C0)
+const Rdata_008B00C0 NFS_COPY_NAME(defaultAlphaMaterial) = {
+    0.00048828125f, "DEFAULTALPHA", {}
+};
+NFS_COPY_ALIAS(rdata_008B00C0, defaultAlphaMaterial, 0);
+
+NFS_COPY_CODE(7098704);
+NFS_COPY_CODE(7098720);
+NFS_COPY_CODE(7098768);
+NFS_COPY_CODE(7098944);
+NFS_COPY_CODE(7099056);
+NFS_COPY_CODE(7099072);
+NFS_COPY_CODE(7099120);
+NFS_COPY_CODE(7099168);
+NFS_COPY_CODE(7099216);
+NFS_COPY_CODE(7099232);
+NFS_COPY_CODE(7100368);
+NFS_COPY_CODE(7100592);
+NFS_COPY_CODE(7101280);
+NFS_COPY_CODE(7101296);
+NFS_COPY_CODE(7101312);
+NFS_COPY_CODE(7101552);
+NFS_COPY_CODE(7101568);
+NFS_COPY_CODE(7101584);
+NFS_COPY_CODE(7101680);
+NFS_COPY_CODE(7101696);
+NFS_COPY_CODE(7101712);
+NFS_COPY_CODE(7102704);
+NFS_COPY_CODE(7104032);
+NFS_COPY_CODE(7104048);
+NFS_COPY_CODE(7104272);
+NFS_COPY_CODE(7166896);
+NFS_COPY_CODE(7169152);
+NFS_COPY_CODE(7169264);
+NFS_COPY_CODE(7169376);
+NFS_COPY_CODE(7169488);
+NFS_COPY_CODE(7169600);
+NFS_COPY_CODE(7169712);
+NFS_COPY_CODE(7169824);
+NFS_COPY_CODE(7169936);
+NFS_COPY_CODE(7170048);
+NFS_COPY_CODE(7170160);
+NFS_COPY_CODE(7170272);
+NFS_COPY_CODE(7170384);
+NFS_COPY_CODE(7170496);
+NFS_COPY_CODE(7170608);
+NFS_COPY_CODE(7170720);
+NFS_COPY_CODE(7172592);
+NFS_COPY_CODE(7173120);
+NFS_COPY_CODE(8147456);
+
+NFS_COPY_RDATA(0x00897A40)
+const Rdata_00897A40 NFS_COPY_NAME(rdata_00897A40) = {4.0, "eMM_TRAFFIC"};
+
+NFS_COPY_RDATA(0x00899C60)
+const float NFS_COPY_NAME(rdata_00899C60) = 32000.0f;
+
+NFS_COPY_RDATA(0x00899C64)
+const Rdata_00899C64 NFS_COPY_NAME(rdata_00899C64) = {
+    40000.0f, {0x46fa0000u, 0x471c4000u}
+};
+
+NFS_COPY_RDATA(0x00899C70)
+const float NFS_COPY_NAME(rdata_00899C70) = 3900.0f;
+
+NFS_COPY_RDATA(0x00899C74)
+const Rdata_00899C74 NFS_COPY_NAME(rdata_00899C74) = {
+    4000.0f, {0x40800000u, 0x42b40000u, 0x00000000u, 0x3f800000u}
+};
+
+NFS_COPY_RDATA(0x00899C88)
+const float NFS_COPY_NAME(rdata_00899C88) = 10.0f;
+
+NFS_COPY_RDATA(0x00899C8C)
+const float NFS_COPY_NAME(rdata_00899C8C) = 4.0f;
+
+NFS_COPY_RDATA(0x00899D84)
+const Rdata_00899D84 NFS_COPY_NAME(rdata_00899D84) = {"SUNSET", {}};
+
+NFS_COPY_RDATA(0x00899D8C)
+const Rdata_00899D8C NFS_COPY_NAME(rdata_00899D8C) = {"MIDDAY", {}};
+
+NFS_COPY_RDATA(0x00899D94)
+const Rdata_00899D94 NFS_COPY_NAME(rdata_00899D94) = {"ParticleSlotPool", {}};
+
+NFS_COPY_RDATA(0x00899DA8)
+const Rdata_00899DA8 NFS_COPY_NAME(rdata_00899DA8) = "EmitterSlotPool";
+
+NFS_COPY_RDATA(0x00899DB8)
+const Rdata_00899DB8 NFS_COPY_NAME(rdata_00899DB8) = {
+    "EmitterGroupSlotPool", {}
+};
+
+NFS_COPY_RDATA(0x008ADFDC)
+const float NFS_COPY_NAME(rdata_008ADFDC) = 0.04f;
+
+NFS_COPY_RDATA(0x008AE0EC)
+const Rdata_008AE0EC NFS_COPY_NAME(rdata_008AE0EC) = {
+    "IDI_WORLDNORMALMAPNOFOG_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE108)
+const Rdata_008AE108 NFS_COPY_NAME(rdata_008AE108) = {
+    "fx\\worldnormalmapnofog.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE124)
+const Rdata_008AE124 NFS_COPY_NAME(rdata_008AE124) = {"NormalMapNoFog", {}};
+
+NFS_COPY_RDATA(0x008AE134)
+const Rdata_008AE134 NFS_COPY_NAME(rdata_008AE134) = {
+    "IDI_SHADOW_MAP_MESH_DEPTH_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE154)
+const Rdata_008AE154 NFS_COPY_NAME(rdata_008AE154) = {
+    "fx\\shadow_map_mesh_depth.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE174)
+const Rdata_008AE174 NFS_COPY_NAME(rdata_008AE174) = {
+    "shadow_map_mesh_depth", {}
+};
+
+NFS_COPY_RDATA(0x008AE18C)
+const Rdata_008AE18C NFS_COPY_NAME(rdata_008AE18C) = {"IDI_TREEDEPTH_FX", {}};
+
+NFS_COPY_RDATA(0x008AE1A0)
+const Rdata_008AE1A0 NFS_COPY_NAME(rdata_008AE1A0) = {"fx\\treedepth.efx", {}};
+
+NFS_COPY_RDATA(0x008AE1B4)
+const Rdata_008AE1B4 NFS_COPY_NAME(rdata_008AE1B4) = "TreeDepthShader";
+
+NFS_COPY_RDATA(0x008AE1C4)
+const Rdata_008AE1C4 NFS_COPY_NAME(rdata_008AE1C4) = {
+    "IDI_GLOSSYWINDOWDEPTH_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE1E0)
+const Rdata_008AE1E0 NFS_COPY_NAME(rdata_008AE1E0) = {
+    "fx\\GlossyWindowDepth.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE1FC)
+const Rdata_008AE1FC NFS_COPY_NAME(rdata_008AE1FC) = {"GlossyWindowDepth", {}};
+
+NFS_COPY_RDATA(0x008AE210)
+const Rdata_008AE210 NFS_COPY_NAME(rdata_008AE210) = "IDI_CARDEPTH_FX";
+
+NFS_COPY_RDATA(0x008AE220)
+const Rdata_008AE220 NFS_COPY_NAME(rdata_008AE220) = "fx\\cardepth.efx";
+
+NFS_COPY_RDATA(0x008AE230)
+const Rdata_008AE230 NFS_COPY_NAME(rdata_008AE230) = {"CarShaderDepth", {}};
+
+NFS_COPY_RDATA(0x008AE240)
+const Rdata_008AE240 NFS_COPY_NAME(rdata_008AE240) = {
+    "IDI_WORLDNORMALMAPDEPTH_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE25C)
+const Rdata_008AE25C NFS_COPY_NAME(rdata_008AE25C) = {
+    "fx\\worldnormalmapdepth.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE278)
+const Rdata_008AE278 NFS_COPY_NAME(rdata_008AE278) = "WorldNormalMapDepth";
+
+NFS_COPY_RDATA(0x008AE28C)
+const Rdata_008AE28C NFS_COPY_NAME(rdata_008AE28C) = {"IDI_WORLDDEPTH_FX", {}};
+
+NFS_COPY_RDATA(0x008AE2A0)
+const Rdata_008AE2A0 NFS_COPY_NAME(rdata_008AE2A0) = {"fx\\worlddepth.efx", {}};
+
+NFS_COPY_RDATA(0x008AE2B4)
+const Rdata_008AE2B4 NFS_COPY_NAME(rdata_008AE2B4) = {"WorldDepthShader", {}};
+
+NFS_COPY_RDATA(0x008AE2C8)
+const Rdata_008AE2C8 NFS_COPY_NAME(rdata_008AE2C8) = {
+    "IDI_CAR_SHADOW_MAP_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE2E0)
+const Rdata_008AE2E0 NFS_COPY_NAME(rdata_008AE2E0) = {
+    "fx\\car_shadow_map.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE2F8)
+const Rdata_008AE2F8 NFS_COPY_NAME(rdata_008AE2F8) = {"CarShadowMapShader", {}};
+
+NFS_COPY_RDATA(0x008AE30C)
+const Rdata_008AE30C NFS_COPY_NAME(rdata_008AE30C) = {"IDI_SHADOW_CG_FX", {}};
+
+NFS_COPY_RDATA(0x008AE320)
+const Rdata_008AE320 NFS_COPY_NAME(rdata_008AE320) = {"fx\\shadow_cg.efx", {}};
+
+NFS_COPY_RDATA(0x008AE334)
+const Rdata_008AE334 NFS_COPY_NAME(rdata_008AE334) = {
+    "ShadowPolyCurrentGen", {}
+};
+
+NFS_COPY_RDATA(0x008AE34C)
+const Rdata_008AE34C NFS_COPY_NAME(rdata_008AE34C) = {"IDI_SKYBOX_CG_FX", {}};
+
+NFS_COPY_RDATA(0x008AE360)
+const Rdata_008AE360 NFS_COPY_NAME(rdata_008AE360) = {"fx\\skybox_cg.efx", {}};
+
+NFS_COPY_RDATA(0x008AE374)
+const Rdata_008AE374 NFS_COPY_NAME(rdata_008AE374) = {"SkyboxCurrentGen", {}};
+
+NFS_COPY_RDATA(0x008AE388)
+const Rdata_008AE388 NFS_COPY_NAME(rdata_008AE388) = {
+    "IDI_SHADOW_MAP_MESH_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE3A0)
+const Rdata_008AE3A0 NFS_COPY_NAME(rdata_008AE3A0) = {
+    "fx\\shadow_map_mesh.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE3B8)
+const Rdata_008AE3B8 NFS_COPY_NAME(rdata_008AE3B8) = "shadow_map_mesh";
+
+NFS_COPY_RDATA(0x008AE3C8)
+const Rdata_008AE3C8 NFS_COPY_NAME(rdata_008AE3C8) = {"IDI_SKYBOX_FX", {}};
+
+NFS_COPY_RDATA(0x008AE3D8)
+const Rdata_008AE3D8 NFS_COPY_NAME(rdata_008AE3D8) = {"fx\\skybox.efx", {}};
+
+NFS_COPY_RDATA(0x008AE3E8)
+const Rdata_008AE3E8 NFS_COPY_NAME(rdata_008AE3E8) = {"skyshader", {}};
+
+NFS_COPY_RDATA(0x008AE3F4)
+const Rdata_008AE3F4 NFS_COPY_NAME(rdata_008AE3F4) = {"IDI_PARTICLES_FX", {}};
+
+NFS_COPY_RDATA(0x008AE408)
+const Rdata_008AE408 NFS_COPY_NAME(rdata_008AE408) = {"fx\\Particles.efx", {}};
+
+NFS_COPY_RDATA(0x008AE41C)
+const Rdata_008AE41C NFS_COPY_NAME(rdata_008AE41C) = "ParticlesShader";
+
+NFS_COPY_RDATA(0x008AE42C)
+const Rdata_008AE42C NFS_COPY_NAME(rdata_008AE42C) = {"IDI_WORLDPRELIT_FX", {}};
+
+NFS_COPY_RDATA(0x008AE440)
+const Rdata_008AE440 NFS_COPY_NAME(rdata_008AE440) = {
+    "fx\\worldprelit.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE454)
+const Rdata_008AE454 NFS_COPY_NAME(rdata_008AE454) = {"WorldPrelitShader", {}};
+
+NFS_COPY_RDATA(0x008AE468)
+const Rdata_008AE468 NFS_COPY_NAME(rdata_008AE468) = {
+    "IDI_VISUALTREATMENT_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE480)
+const Rdata_008AE480 NFS_COPY_NAME(rdata_008AE480) = {
+    "fx\\visualtreatment.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE498)
+const Rdata_008AE498 NFS_COPY_NAME(rdata_008AE498) = {
+    "VisualTreatmentShader", {}
+};
+
+NFS_COPY_RDATA(0x008AE4B0)
+const Rdata_008AE4B0 NFS_COPY_NAME(rdata_008AE4B0) = {"IDI_RUNWAYLIGHT_FX", {}};
+
+NFS_COPY_RDATA(0x008AE4C4)
+const Rdata_008AE4C4 NFS_COPY_NAME(rdata_008AE4C4) = {
+    "fx\\runwaylight.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE4D8)
+const Rdata_008AE4D8 NFS_COPY_NAME(rdata_008AE4D8) = {"RunwayLightShader", {}};
+
+NFS_COPY_RDATA(0x008AE4EC)
+const Rdata_008AE4EC NFS_COPY_NAME(rdata_008AE4EC) = {"IDI_RAIN_DROP_FX", {}};
+
+NFS_COPY_RDATA(0x008AE500)
+const Rdata_008AE500 NFS_COPY_NAME(rdata_008AE500) = {"fx\\rain_drop.efx", {}};
+
+NFS_COPY_RDATA(0x008AE514)
+const Rdata_008AE514 NFS_COPY_NAME(rdata_008AE514) = {"RainDropShader", {}};
+
+NFS_COPY_RDATA(0x008AE524)
+const Rdata_008AE524 NFS_COPY_NAME(rdata_008AE524) = "IDI_SCREENFILTER_FX";
+
+NFS_COPY_RDATA(0x008AE538)
+const Rdata_008AE538 NFS_COPY_NAME(rdata_008AE538) = "fx\\screenfilter.efx";
+
+NFS_COPY_RDATA(0x008AE54C)
+const Rdata_008AE54C NFS_COPY_NAME(rdata_008AE54C) = {"ScreenFilterShader", {}};
+
+NFS_COPY_RDATA(0x008AE560)
+const Rdata_008AE560 NFS_COPY_NAME(rdata_008AE560) = {"IDI_OVERBRIGHT_FX", {}};
+
+NFS_COPY_RDATA(0x008AE574)
+const Rdata_008AE574 NFS_COPY_NAME(rdata_008AE574) = {"fx\\overbright.efx", {}};
+
+NFS_COPY_RDATA(0x008AE588)
+const Rdata_008AE588 NFS_COPY_NAME(rdata_008AE588) = {"OverbrightShader", {}};
+
+NFS_COPY_RDATA(0x008AE59C)
+const Rdata_008AE59C NFS_COPY_NAME(rdata_008AE59C) = {"IDI_FILTER_FX", {}};
+
+NFS_COPY_RDATA(0x008AE5AC)
+const Rdata_008AE5AC NFS_COPY_NAME(rdata_008AE5AC) = {"fx\\filter.efx", {}};
+
+NFS_COPY_RDATA(0x008AE5BC)
+const Rdata_008AE5BC NFS_COPY_NAME(rdata_008AE5BC) = {"FilterShader", {}};
+
+NFS_COPY_RDATA(0x008AE5CC)
+const Rdata_008AE5CC NFS_COPY_NAME(rdata_008AE5CC) = {"IDI_FE_MASK_FX", {}};
+
+NFS_COPY_RDATA(0x008AE5DC)
+const Rdata_008AE5DC NFS_COPY_NAME(rdata_008AE5DC) = {"fx\\fe_mask.efx", {}};
+
+NFS_COPY_RDATA(0x008AE5EC)
+const Rdata_008AE5EC NFS_COPY_NAME(rdata_008AE5EC) = {"FEMaskShader", {}};
+
+NFS_COPY_RDATA(0x008AE5FC)
+const Rdata_008AE5FC NFS_COPY_NAME(rdata_008AE5FC) = {"IDI_FE_FX", {}};
+
+NFS_COPY_RDATA(0x008AE608)
+const Rdata_008AE608 NFS_COPY_NAME(rdata_008AE608) = {"fx\\fe.efx", {}};
+
+NFS_COPY_RDATA(0x008AE614)
+const Rdata_008AE614 NFS_COPY_NAME(rdata_008AE614) = {"FEShader", {}};
+
+NFS_COPY_RDATA(0x008AE620)
+const Rdata_008AE620 NFS_COPY_NAME(rdata_008AE620) = {"IDI_WORLDNOFOG_FX", {}};
+
+NFS_COPY_RDATA(0x008AE634)
+const Rdata_008AE634 NFS_COPY_NAME(rdata_008AE634) = {"fx\\worldnofog.efx", {}};
+
+NFS_COPY_RDATA(0x008AE648)
+const Rdata_008AE648 NFS_COPY_NAME(rdata_008AE648) = {"WorldNoFogShader", {}};
+
+NFS_COPY_RDATA(0x008AE65C)
+const Rdata_008AE65C NFS_COPY_NAME(rdata_008AE65C) = "IDI_WORLDMIN_FX";
+
+NFS_COPY_RDATA(0x008AE66C)
+const Rdata_008AE66C NFS_COPY_NAME(rdata_008AE66C) = "fx\\worldmin.efx";
+
+NFS_COPY_RDATA(0x008AE67C)
+const Rdata_008AE67C NFS_COPY_NAME(rdata_008AE67C) = {"WorldMinShader", {}};
+
+NFS_COPY_RDATA(0x008AE68C)
+const Rdata_008AE68C NFS_COPY_NAME(rdata_008AE68C) = "IDI_TREE_FX";
+
+NFS_COPY_RDATA(0x008AE698)
+const Rdata_008AE698 NFS_COPY_NAME(rdata_008AE698) = "fx\\tree.efx";
+
+NFS_COPY_RDATA(0x008AE6A4)
+const Rdata_008AE6A4 NFS_COPY_NAME(rdata_008AE6A4) = "billboardshader";
+
+NFS_COPY_RDATA(0x008AE6B4)
+const Rdata_008AE6B4 NFS_COPY_NAME(rdata_008AE6B4) = "IDI_GLOSSYWINDOW_FX";
+
+NFS_COPY_RDATA(0x008AE6C8)
+const Rdata_008AE6C8 NFS_COPY_NAME(rdata_008AE6C8) = "fx\\GlossyWindow.efx";
+
+NFS_COPY_RDATA(0x008AE6DC)
+const Rdata_008AE6DC NFS_COPY_NAME(rdata_008AE6DC) = {"GlossyWindow", {}};
+
+NFS_COPY_RDATA(0x008AE6EC)
+const Rdata_008AE6EC NFS_COPY_NAME(rdata_008AE6EC) = {"IDI_CAR_FX", {}};
+
+NFS_COPY_RDATA(0x008AE6F8)
+const Rdata_008AE6F8 NFS_COPY_NAME(rdata_008AE6F8) = {"fx\\car.efx", {}};
+
+NFS_COPY_RDATA(0x008AE704)
+const Rdata_008AE704 NFS_COPY_NAME(rdata_008AE704) = {"CarShader", {}};
+
+NFS_COPY_RDATA(0x008AE710)
+const Rdata_008AE710 NFS_COPY_NAME(rdata_008AE710) = {
+    "IDI_WORLDNORMALMAP_FX", {}
+};
+
+NFS_COPY_RDATA(0x008AE728)
+const Rdata_008AE728 NFS_COPY_NAME(rdata_008AE728) = {
+    "fx\\worldnormalmap.efx", {}
+};
+
+NFS_COPY_RDATA(0x008AE740)
+const Rdata_008AE740 NFS_COPY_NAME(rdata_008AE740) = {"WorldNormalMap", {}};
+
+NFS_COPY_RDATA(0x008AE750)
+const Rdata_008AE750 NFS_COPY_NAME(rdata_008AE750) = {"IDI_WORLDBONE_FX", {}};
+
+NFS_COPY_RDATA(0x008AE764)
+const Rdata_008AE764 NFS_COPY_NAME(rdata_008AE764) = {"fx\\worldbone.efx", {}};
+
+NFS_COPY_RDATA(0x008AE778)
+const Rdata_008AE778 NFS_COPY_NAME(rdata_008AE778) = "WorldBoneShader";
+
+NFS_COPY_RDATA(0x008AE788)
+const Rdata_008AE788 NFS_COPY_NAME(rdata_008AE788) = "IDI_WORLDREFLECT_FX";
+
+NFS_COPY_RDATA(0x008AE79C)
+const Rdata_008AE79C NFS_COPY_NAME(rdata_008AE79C) = "fx\\worldreflect.efx";
+
+NFS_COPY_RDATA(0x008AE7B0)
+const Rdata_008AE7B0 NFS_COPY_NAME(rdata_008AE7B0) = {"WorldReflectShader", {}};
+
+NFS_COPY_RDATA(0x008AE7C4)
+const Rdata_008AE7C4 NFS_COPY_NAME(rdata_008AE7C4) = {"IDI_WORLD_FX", {}};
+
+NFS_COPY_RDATA(0x008AE7F0)
+const Rdata_008AE7F0 NFS_COPY_NAME(rdata_008AE7F0) = {"ZNEG", {}};
+
+NFS_COPY_RDATA(0x008AE7F8)
+const Rdata_008AE7F8 NFS_COPY_NAME(rdata_008AE7F8) = {"ZPOS", {}};
+
+NFS_COPY_RDATA(0x008AE800)
+const Rdata_008AE800 NFS_COPY_NAME(rdata_008AE800) = {"YNEG", {}};
+
+NFS_COPY_RDATA(0x008AE808)
+const Rdata_008AE808 NFS_COPY_NAME(rdata_008AE808) = {"YPOS", {}};
+
+NFS_COPY_RDATA(0x008AE810)
+const Rdata_008AE810 NFS_COPY_NAME(rdata_008AE810) = {"XNEG", {}};
+
+NFS_COPY_RDATA(0x008AE818)
+const Rdata_008AE818 NFS_COPY_NAME(rdata_008AE818) = {"XPOS", {}};
+
+NFS_COPY_RDATA(0x008AE854)
+const Rdata_008AE854 NFS_COPY_NAME(rdata_008AE854) = {"eStripSlotPool", {}};
+
+NFS_COPY_RDATA(0x008AE87C)
+const Rdata_008AE87C NFS_COPY_NAME(rdata_008AE87C) = {"RVM_MASK", {}};
+
+NFS_COPY_RDATA(0x008AE888)
+const uint32_t NFS_COPY_NAME(rdata_008AE888) = 0x004d5652u;
+
+NFS_COPY_RDATA(0x008AE88C)
+const Rdata_008AE88C NFS_COPY_NAME(rdata_008AE88C) = {"%s_%s", {}};
+
+NFS_COPY_RDATA(0x008AE8E0)
+const Rdata_008AE8E0 NFS_COPY_NAME(rdata_008AE8E0) = {"NVIDIA NVPerfHUD", {}};
+
+NFS_COPY_RDATA(0x008AE924)
+const Rdata_008AE924 NFS_COPY_NAME(rdata_008AE924) = {
+    "eAnimTextureSlotPool", {}
+};
+
+NFS_COPY_RDATA(0x008AE93C)
+const Rdata_008AE93C NFS_COPY_NAME(rdata_008AE93C) = {"Screenshot%03d.tga", {}};
+
+NFS_COPY_RDATA(0x008AE950)
+const Rdata_008AE950 NFS_COPY_NAME(rdata_008AE950) = {"StreamAnim%06d.tga", {}};
+
+NFS_COPY_RDATA(0x008AE964)
+const Rdata_008AE964 NFS_COPY_NAME(rdata_008AE964) = "SKY_MIDDAY_A_REFLECTION";
+
+NFS_COPY_RDATA(0x008AE97C)
+const Rdata_008AE97C NFS_COPY_NAME(rdata_008AE97C) = {
+    "SKY_MIDDAY_A_ENVIRONMENT_CAP_A", {}
+};
+
+NFS_COPY_RDATA(0x008AE99C)
+const Rdata_008AE99C NFS_COPY_NAME(rdata_008AE99C) = {
+    "SKY_MIDDAY_A_ENVIRONMENT_A", {}
+};
+
+NFS_COPY_RDATA(0x008AE9B8)
+const Rdata_008AE9B8 NFS_COPY_NAME(rdata_008AE9B8) = {"SKY_MIDDAY_A_CAP_B", {}};
+
+NFS_COPY_RDATA(0x008AE9CC)
+const Rdata_008AE9CC NFS_COPY_NAME(rdata_008AE9CC) = {
+    "SKY_MIDDAY_A_CLOUDS_B", {}
+};
+
+NFS_COPY_RDATA(0x008AE9E4)
+const Rdata_008AE9E4 NFS_COPY_NAME(rdata_008AE9E4) = "SKY_MIDDAY_A_GRADIENT_A";
+
+NFS_COPY_RDATA(0x008AE9FC)
+const Rdata_008AE9FC NFS_COPY_NAME(rdata_008AE9FC) = {"SKY_MIDDAY_A_CAP_A", {}};
+
+NFS_COPY_RDATA(0x008AEA10)
+const Rdata_008AEA10 NFS_COPY_NAME(rdata_008AEA10) = {
+    "SKY_MIDDAY_A_CLOUDS_A", {}
+};
+
+NFS_COPY_RDATA(0x008AEA28)
+const Rdata_008AEA28 NFS_COPY_NAME(rdata_008AEA28) = {"VTMode", {}};
+
+NFS_COPY_RDATA(0x008AEBC8)
+const Rdata_008AEBC8 NFS_COPY_NAME(rdata_008AEBC8) = "WORLDVIEWPROJECTION";
+
+NFS_COPY_RDATA(0x008AEBDC)
+const Rdata_008AEBDC NFS_COPY_NAME(rdata_008AEBDC) = {"WORLDVIEW", {}};
+
+NFS_COPY_RDATA(0x008AEBE8)
+const Rdata_008AEBE8 NFS_COPY_NAME(rdata_008AEBE8) = {"WORLDLIGHTDIRVEC", {}};
+
+NFS_COPY_RDATA(0x008AEBFC)
+const Rdata_008AEBFC NFS_COPY_NAME(rdata_008AEBFC) = {"WINDOWREFLECTION", {}};
+
+NFS_COPY_RDATA(0x008AEC10)
+const Rdata_008AEC10 NFS_COPY_NAME(rdata_008AEC10) = {"LOCALWORLD", {}};
+
+NFS_COPY_RDATA(0x008AEC1C)
+const Rdata_008AEC1C NFS_COPY_NAME(rdata_008AEC1C) = {"TINTCOLOR", {}};
+
+NFS_COPY_RDATA(0x008AEC28)
+const Rdata_008AEC28 NFS_COPY_NAME(rdata_008AEC28) = "TEXTUREOFFSETMATRIX";
+
+NFS_COPY_RDATA(0x008AEC3C)
+const Rdata_008AEC3C NFS_COPY_NAME(rdata_008AEC3C) = {"TEXTUREOFFSET", {}};
+
+NFS_COPY_RDATA(0x008AEC4C)
+const Rdata_008AEC4C NFS_COPY_NAME(rdata_008AEC4C) = {"SUNCOLOR", {}};
+
+NFS_COPY_RDATA(0x008AEC58)
+const Rdata_008AEC58 NFS_COPY_NAME(rdata_008AEC58) = {"SKY_DIFFUSESCALE", {}};
+
+NFS_COPY_RDATA(0x008AEC6C)
+const Rdata_008AEC6C NFS_COPY_NAME(rdata_008AEC6C) = {"SKY_TEXTURE_MISC_3", {}};
+
+NFS_COPY_RDATA(0x008AEC80)
+const Rdata_008AEC80 NFS_COPY_NAME(rdata_008AEC80) = {"SKY_TEXTURE_MISC_2", {}};
+
+NFS_COPY_RDATA(0x008AEC94)
+const Rdata_008AEC94 NFS_COPY_NAME(rdata_008AEC94) = {"SKY_TEXTURE_MISC_1", {}};
+
+NFS_COPY_RDATA(0x008AECA8)
+const Rdata_008AECA8 NFS_COPY_NAME(rdata_008AECA8) = "SKYRGBA";
+
+NFS_COPY_RDATA(0x008AECB0)
+const Rdata_008AECB0 NFS_COPY_NAME(rdata_008AECB0) = "SKYMORPHTEXTURE";
+
+NFS_COPY_RDATA(0x008AECC0)
+const Rdata_008AECC0 NFS_COPY_NAME(rdata_008AECC0) = {"SKYMORPHALPHA2", {}};
+
+NFS_COPY_RDATA(0x008AECD0)
+const Rdata_008AECD0 NFS_COPY_NAME(rdata_008AECD0) = {"SKYMORPHALPHA", {}};
+
+NFS_COPY_RDATA(0x008AECE0)
+const Rdata_008AECE0 NFS_COPY_NAME(rdata_008AECE0) = {"SPLINE", {}};
+
+NFS_COPY_RDATA(0x008AECE8)
+const Rdata_008AECE8 NFS_COPY_NAME(rdata_008AECE8) = {"SPECULARRANGE", {}};
+
+NFS_COPY_RDATA(0x008AECF8)
+const Rdata_008AECF8 NFS_COPY_NAME(rdata_008AECF8) = {"SPECULARPOWER", {}};
+
+NFS_COPY_RDATA(0x008AED08)
+const Rdata_008AED08 NFS_COPY_NAME(rdata_008AED08) = "SPECULARMIN";
+
+NFS_COPY_RDATA(0x008AED14)
+const Rdata_008AED14 NFS_COPY_NAME(rdata_008AED14) = {"SPECULARMAPTEXTURE", {}};
+
+NFS_COPY_RDATA(0x008AED28)
+const Rdata_008AED28 NFS_COPY_NAME(rdata_008AED28) = {"SPECULARCOLOUR", {}};
+
+NFS_COPY_RDATA(0x008AED38)
+const Rdata_008AED38 NFS_COPY_NAME(rdata_008AED38) = "SHADOWTRANSFORM";
+
+NFS_COPY_RDATA(0x008AED48)
+const Rdata_008AED48 NFS_COPY_NAME(rdata_008AED48) = {"SHADOWMAPSCALE", {}};
+
+NFS_COPY_RDATA(0x008AED58)
+const Rdata_008AED58 NFS_COPY_NAME(rdata_008AED58) = {"SHADOWMAP", {}};
+
+NFS_COPY_RDATA(0x008AED64)
+const Rdata_008AED64 NFS_COPY_NAME(rdata_008AED64) = "SHADOWLEVEL";
+
+NFS_COPY_RDATA(0x008AED70)
+const Rdata_008AED70 NFS_COPY_NAME(rdata_008AED70) = {
+    "SHADOWCURRENTGEN_COLOR", {}
+};
+
+NFS_COPY_RDATA(0x008AED88)
+const Rdata_008AED88 NFS_COPY_NAME(rdata_008AED88) = {"SHADOWCOLORMAP", {}};
+
+NFS_COPY_RDATA(0x008AED98)
+const Rdata_008AED98 NFS_COPY_NAME(rdata_008AED98) = {"SCREENOFFSET", {}};
+
+NFS_COPY_RDATA(0x008AEDA8)
+const Rdata_008AEDA8 NFS_COPY_NAME(rdata_008AEDA8) = "SATURATIONSCALE";
+
+NFS_COPY_RDATA(0x008AEDB8)
+const Rdata_008AEDB8 NFS_COPY_NAME(rdata_008AEDB8) = "REFLECTEDTEXMIN";
+
+NFS_COPY_RDATA(0x008AEDC8)
+const Rdata_008AEDC8 NFS_COPY_NAME(rdata_008AEDC8) = {"REFLECTEDTEX", {}};
+
+NFS_COPY_RDATA(0x008AEDD8)
+const Rdata_008AEDD8 NFS_COPY_NAME(rdata_008AEDD8) = {"REFLECTEDPROJ", {}};
+
+NFS_COPY_RDATA(0x008AEDE8)
+const Rdata_008AEDE8 NFS_COPY_NAME(rdata_008AEDE8) = {"RAINDROPALPHA", {}};
+
+NFS_COPY_RDATA(0x008AEDF8)
+const Rdata_008AEDF8 NFS_COPY_NAME(rdata_008AEDF8) = {"RAINDROPOFFSET", {}};
+
+NFS_COPY_RDATA(0x008AEE08)
+const Rdata_008AEE08 NFS_COPY_NAME(rdata_008AEE08) = "RAMPMAP";
+
+NFS_COPY_RDATA(0x008AEE10)
+const Rdata_008AEE10 NFS_COPY_NAME(rdata_008AEE10) = {"OVERBRIGHTOFFSET", {}};
+
+NFS_COPY_RDATA(0x008AEE24)
+const Rdata_008AEE24 NFS_COPY_NAME(rdata_008AEE24) = "OVERBRIGHTGREYSCALE";
+
+NFS_COPY_RDATA(0x008AEE38)
+const Rdata_008AEE38 NFS_COPY_NAME(rdata_008AEE38) = {"OPACITYMAPTEXTURE", {}};
+
+NFS_COPY_RDATA(0x008AEE4C)
+const Rdata_008AEE4C NFS_COPY_NAME(rdata_008AEE4C) = {"NormalMapTexture", {}};
+
+NFS_COPY_RDATA(0x008AEE60)
+const Rdata_008AEE60 NFS_COPY_NAME(rdata_008AEE60) = "MOTIONALPHA";
+
+NFS_COPY_RDATA(0x008AEE6C)
+const Rdata_008AEE6C NFS_COPY_NAME(rdata_008AEE6C) = {
+    "LOCALDIRECTIONMATRIX", {}
+};
+
+NFS_COPY_RDATA(0x008AEE84)
+const Rdata_008AEE84 NFS_COPY_NAME(rdata_008AEE84) = {"LOCALCOLOURMATRIX", {}};
+
+NFS_COPY_RDATA(0x008AEE98)
+const Rdata_008AEE98 NFS_COPY_NAME(rdata_008AEE98) = {"LOCALLIGHTDIRVEC", {}};
+
+NFS_COPY_RDATA(0x008AEEAC)
+const Rdata_008AEEAC NFS_COPY_NAME(rdata_008AEEAC) = "LOCALEYEPOS";
+
+NFS_COPY_RDATA(0x008AEEB8)
+const Rdata_008AEEB8 NFS_COPY_NAME(rdata_008AEEB8) = {"LIGHTDIR", {}};
+
+NFS_COPY_RDATA(0x008AEEC4)
+const Rdata_008AEEC4 NFS_COPY_NAME(rdata_008AEEC4) = {"LIGHTCOLOR", {}};
+
+NFS_COPY_RDATA(0x008AEED0)
+const Rdata_008AEED0 NFS_COPY_NAME(rdata_008AEED0) = {"INVSHADOWSTRENGTH", {}};
+
+NFS_COPY_RDATA(0x008AEEE4)
+const Rdata_008AEEE4 NFS_COPY_NAME(rdata_008AEEE4) = {"HeightMapTexture", {}};
+
+NFS_COPY_RDATA(0x008AEEF8)
+const Rdata_008AEEF8 NFS_COPY_NAME(rdata_008AEEF8) = {"HEADLIGHTWVP", {}};
+
+NFS_COPY_RDATA(0x008AEF08)
+const Rdata_008AEF08 NFS_COPY_NAME(rdata_008AEF08) = {"HEADLIGHTTEX", {}};
+
+NFS_COPY_RDATA(0x008AEF18)
+const Rdata_008AEF18 NFS_COPY_NAME(rdata_008AEF18) = {"HEADLIGHTCOLOR", {}};
+
+NFS_COPY_RDATA(0x008AEF28)
+const Rdata_008AEF28 NFS_COPY_NAME(rdata_008AEF28) = {"HEADLIGHTCLIPTEX", {}};
+
+NFS_COPY_RDATA(0x008AEF3C)
+const Rdata_008AEF3C NFS_COPY_NAME(rdata_008AEF3C) = {"HEADLIGHTCLIPMAT", {}};
+
+NFS_COPY_RDATA(0x008AEF50)
+const Rdata_008AEF50 NFS_COPY_NAME(rdata_008AEF50) = {"HARMONIC", {}};
+
+NFS_COPY_RDATA(0x008AEF5C)
+const Rdata_008AEF5C NFS_COPY_NAME(rdata_008AEF5C) = "GAINMAP";
+
+NFS_COPY_RDATA(0x008AEF64)
+const Rdata_008AEF64 NFS_COPY_NAME(rdata_008AEF64) = {"FOGVALUE", {}};
+
+NFS_COPY_RDATA(0x008AEF70)
+const Rdata_008AEF70 NFS_COPY_NAME(rdata_008AEF70) = "FOG_CONST_3";
+
+NFS_COPY_RDATA(0x008AEF7C)
+const Rdata_008AEF7C NFS_COPY_NAME(rdata_008AEF7C) = "FOG_CONST_2";
+
+NFS_COPY_RDATA(0x008AEF88)
+const Rdata_008AEF88 NFS_COPY_NAME(rdata_008AEF88) = "FOG_CONST_1";
+
+NFS_COPY_RDATA(0x008AEF94)
+const Rdata_008AEF94 NFS_COPY_NAME(rdata_008AEF94) = {"FOG_ONE_OVER_BRBM", {}};
+
+NFS_COPY_RDATA(0x008AEFA8)
+const Rdata_008AEFA8 NFS_COPY_NAME(rdata_008AEFA8) = {"FOG_BR_PLUS_BM", {}};
+
+NFS_COPY_RDATA(0x008AEFB8)
+const Rdata_008AEFB8 NFS_COPY_NAME(rdata_008AEFB8) = {"FOGON", {}};
+
+NFS_COPY_RDATA(0x008AEFC0)
+const Rdata_008AEFC0 NFS_COPY_NAME(rdata_008AEFC0) = {"FOGCOLOR", {}};
+
+NFS_COPY_RDATA(0x008AEFCC)
+const Rdata_008AEFCC NFS_COPY_NAME(rdata_008AEFCC) = {"FOCALRANGE", {}};
+
+NFS_COPY_RDATA(0x008AEFD8)
+const Rdata_008AEFD8 NFS_COPY_NAME(rdata_008AEFD8) = {"FILTERWEIGHTS", {}};
+
+NFS_COPY_RDATA(0x008AEFE8)
+const Rdata_008AEFE8 NFS_COPY_NAME(rdata_008AEFE8) = {"FILTERTEXTURE3", {}};
+
+NFS_COPY_RDATA(0x008AEFF8)
+const Rdata_008AEFF8 NFS_COPY_NAME(rdata_008AEFF8) = {"FILTERTEXTURE2", {}};
+
+NFS_COPY_RDATA(0x008AF008)
+const Rdata_008AF008 NFS_COPY_NAME(rdata_008AF008) = {"FILTERTEXTURE1", {}};
+
+NFS_COPY_RDATA(0x008AF018)
+const Rdata_008AF018 NFS_COPY_NAME(rdata_008AF018) = {"FILTERTEXTURE0", {}};
+
+NFS_COPY_RDATA(0x008AF028)
+const Rdata_008AF028 NFS_COPY_NAME(rdata_008AF028) = "FILTERBLEND";
+
+NFS_COPY_RDATA(0x008AF034)
+const Rdata_008AF034 NFS_COPY_NAME(rdata_008AF034) = {"FEMaskMap", {}};
+
+NFS_COPY_RDATA(0x008AF040)
+const Rdata_008AF040 NFS_COPY_NAME(rdata_008AF040) = {"FECOLORWRITEFLAG", {}};
+
+NFS_COPY_RDATA(0x008AF054)
+const Rdata_008AF054 NFS_COPY_NAME(rdata_008AF054) = {"FFSKYCOLOR", {}};
+
+NFS_COPY_RDATA(0x008AF060)
+const Rdata_008AF060 NFS_COPY_NAME(rdata_008AF060) = {"FFSKYBLENDFACTOR", {}};
+
+NFS_COPY_RDATA(0x008AF074)
+const Rdata_008AF074 NFS_COPY_NAME(rdata_008AF074) = {"FFAMBIENTCOLOR", {}};
+
+NFS_COPY_RDATA(0x008AF084)
+const Rdata_008AF084 NFS_COPY_NAME(rdata_008AF084) = {"EnvMapTexture", {}};
+
+NFS_COPY_RDATA(0x008AF094)
+const Rdata_008AF094 NFS_COPY_NAME(rdata_008AF094) = "ENVMAPPOWER";
+
+NFS_COPY_RDATA(0x008AF0A0)
+const Rdata_008AF0A0 NFS_COPY_NAME(rdata_008AF0A0) = {"ENVMAPMIN", {}};
+
+NFS_COPY_RDATA(0x008AF0AC)
+const Rdata_008AF0AC NFS_COPY_NAME(rdata_008AF0AC) = {"ENVMAPANGE", {}};
+
+NFS_COPY_RDATA(0x008AF0B8)
+const Rdata_008AF0B8 NFS_COPY_NAME(rdata_008AF0B8) = {"DOFOFFSET2", {}};
+
+NFS_COPY_RDATA(0x008AF0C4)
+const Rdata_008AF0C4 NFS_COPY_NAME(rdata_008AF0C4) = {"DOFOFFSET1", {}};
+
+NFS_COPY_RDATA(0x008AF0D0)
+const Rdata_008AF0D0 NFS_COPY_NAME(rdata_008AF0D0) = {"DOFFALLOFF", {}};
+
+NFS_COPY_RDATA(0x008AF0DC)
+const Rdata_008AF0DC NFS_COPY_NAME(rdata_008AF0DC) = "DISPLACEMAP";
+
+NFS_COPY_RDATA(0x008AF0E8)
+const Rdata_008AF0E8 NFS_COPY_NAME(rdata_008AF0E8) = {"DIFFUSETEX", {}};
+
+NFS_COPY_RDATA(0x008AF0F4)
+const Rdata_008AF0F4 NFS_COPY_NAME(rdata_008AF0F4) = {"DIFFUSERANGE", {}};
+
+NFS_COPY_RDATA(0x008AF104)
+const Rdata_008AF104 NFS_COPY_NAME(rdata_008AF104) = {"DIFFUSEMIN", {}};
+
+NFS_COPY_RDATA(0x008AF110)
+const Rdata_008AF110 NFS_COPY_NAME(rdata_008AF110) = {"DiffuseMap", {}};
+
+NFS_COPY_RDATA(0x008AF11C)
+const Rdata_008AF11C NFS_COPY_NAME(rdata_008AF11C) = {"DIFFUSECOLOUR", {}};
+
+NFS_COPY_RDATA(0x008AF12C)
+const Rdata_008AF12C NFS_COPY_NAME(rdata_008AF12C) = {"CULL_MODE", {}};
+
+NFS_COPY_RDATA(0x008AF138)
+const Rdata_008AF138 NFS_COPY_NAME(rdata_008AF138) = "CLOUDSCROLL";
+
+NFS_COPY_RDATA(0x008AF144)
+const Rdata_008AF144 NFS_COPY_NAME(rdata_008AF144) = {"COLORWRITEMODE", {}};
+
+NFS_COPY_RDATA(0x008AF154)
+const Rdata_008AF154 NFS_COPY_NAME(rdata_008AF154) = {"BLENDMATRICES", {}};
+
+NFS_COPY_RDATA(0x008AF164)
+const Rdata_008AF164 NFS_COPY_NAME(rdata_008AF164) = {
+    "BASETEXTUREFILTERPARAM", {}
+};
+
+NFS_COPY_RDATA(0x008AF17C)
+const Rdata_008AF17C NFS_COPY_NAME(rdata_008AF17C) = {
+    "BASEMIPTEXTUREFILTER", {}
+};
+
+NFS_COPY_RDATA(0x008AF194)
+const Rdata_008AF194 NFS_COPY_NAME(rdata_008AF194) = {
+    "BASEMINTEXTUREFILTER", {}
+};
+
+NFS_COPY_RDATA(0x008AF1AC)
+const Rdata_008AF1AC NFS_COPY_NAME(rdata_008AF1AC) = {
+    "BASEMAGTEXTUREFILTER", {}
+};
+
+NFS_COPY_RDATA(0x008AF1C4)
+const Rdata_008AF1C4 NFS_COPY_NAME(rdata_008AF1C4) = {"BLENDSTATE", {}};
+
+NFS_COPY_RDATA(0x008AF1D0)
+const Rdata_008AF1D0 NFS_COPY_NAME(rdata_008AF1D0) = {"AMBIENTCOLOUR", {}};
+
+NFS_COPY_RDATA(0x008AF1E0)
+const Rdata_008AF1E0 NFS_COPY_NAME(rdata_008AF1E0) = {"AMBIENTCOEFF", {}};
+
+NFS_COPY_RDATA(0x008AF1F0)
+const Rdata_008AF1F0 NFS_COPY_NAME(rdata_008AF1F0) = "AMBIENT";
+
+NFS_COPY_RDATA(0x008AF1F8)
+const Rdata_008AF1F8 NFS_COPY_NAME(rdata_008AF1F8) = {
+    &nfs_code_7166896, &nfs_code_8147456, &nfs_code_8147456, &nfs_code_7169152,
+    &nfs_code_7170720, &nfs_code_7100368, &nfs_code_7169264, &nfs_code_7098704,
+    &nfs_code_7098720, &nfs_code_7169376, &nfs_code_7102704, &nfs_code_7098768,
+    &nfs_code_7169488, &nfs_code_7173120, &nfs_code_7101552, &nfs_code_7169600,
+    &nfs_code_7172592, &nfs_code_7100592, &nfs_code_7169712, &nfs_code_7101280,
+    &nfs_code_7101296, &nfs_code_7169824, &nfs_code_7101312, &nfs_code_7101568,
+    &nfs_code_7169936, &nfs_code_7104272, &nfs_code_7098944, &nfs_code_7170048,
+    &nfs_code_7101584, &nfs_code_7101680, &nfs_code_7170160, &nfs_code_7101696,
+    &nfs_code_7101712, &nfs_code_7170272, &nfs_code_7099056, &nfs_code_7099072,
+    &nfs_code_7170384, &nfs_code_7104032, &nfs_code_7099120, &nfs_code_7170496,
+    &nfs_code_7104048, &nfs_code_7099168, &nfs_code_7170608, &nfs_code_7099216,
+    &nfs_code_7099232
+};
+
+NFS_COPY_RDATA(0x008AF2AC)
+const Rdata_008AF2AC NFS_COPY_NAME(rdata_008AF2AC) = {"HEADLIGHTS", {}};
+
+NFS_COPY_RDATA(0x008AF9A0)
+const float NFS_COPY_NAME(rdata_008AF9A0) = 0.004166667f;
+
+NFS_COPY_RDATA(0x008AF9A4)
+const Rdata_008AF9A4 NFS_COPY_NAME(rdata_008AF9A4) = {
+    0.003125f, "WHITE16X16", {}
+};
+
+NFS_COPY_RDATA(0x008AF9B4)
+const Rdata_008AF9B4 NFS_COPY_NAME(rdata_008AF9B4) = {"SKY_NEXGEN_CAP_B", {}};
+
+NFS_COPY_RDATA(0x008AF9C8)
+const Rdata_008AF9C8 NFS_COPY_NAME(rdata_008AF9C8) = "SKY_NEXGEN_CLOUDS_B";
+
+NFS_COPY_RDATA(0x008AF9DC)
+const Rdata_008AF9DC NFS_COPY_NAME(rdata_008AF9DC) = {"SKY_NEXGEN_CAP_A", {}};
+
+NFS_COPY_RDATA(0x008AFA04)
+const float NFS_COPY_NAME(rdata_008AFA04) = 0.0020833334f;
+
+NFS_COPY_RDATA(0x008AFA08)
+const Rdata_008AFA08 NFS_COPY_NAME(rdata_008AFA08) = {
+    0.0015625f, "Desaturation_1", {}
+};
+
+NFS_COPY_RDATA(0x008AFA1C)
+const Rdata_008AFA1C NFS_COPY_NAME(rdata_008AFA1C) = {"Desaturation_0", {}};
+
+NFS_COPY_RDATA(0x008AFA2C)
+const Rdata_008AFA2C NFS_COPY_NAME(rdata_008AFA2C) = {
+    "BlackBloomIntensity_1", {}
+};
+
+NFS_COPY_RDATA(0x008AFA44)
+const Rdata_008AFA44 NFS_COPY_NAME(rdata_008AFA44) = {
+    "BlackBloomIntensity_0", {}
+};
+
+NFS_COPY_RDATA(0x008AFA5C)
+const Rdata_008AFA5C NFS_COPY_NAME(rdata_008AFA5C) = {"RadialBlurOffset", {}};
+
+NFS_COPY_RDATA(0x008AFA70)
+const Rdata_008AFA70 NFS_COPY_NAME(rdata_008AFA70) = {
+    "VisualEffectVignette", {}
+};
+
+NFS_COPY_RDATA(0x008AFA88)
+const Rdata_008AFA88 NFS_COPY_NAME(rdata_008AFA88) = {
+    "VisualEffectRadialBlur", {}
+};
+
+NFS_COPY_RDATA(0x008AFAA0)
+const Rdata_008AFAA0 NFS_COPY_NAME(rdata_008AFAA0) = {
+    "VisualEffectBrightness", {}
+};
+
+NFS_COPY_RDATA(0x008AFAB8)
+const Rdata_008AFAB8 NFS_COPY_NAME(rdata_008AFAB8) = {"DetailMapIntensity", {}};
+
+NFS_COPY_RDATA(0x008AFACC)
+const Rdata_008AFACC NFS_COPY_NAME(rdata_008AFACC) = {"Desaturation", {}};
+
+NFS_COPY_RDATA(0x008AFADC)
+const Rdata_008AFADC NFS_COPY_NAME(rdata_008AFADC) = "ColourBloomTint";
+
+NFS_COPY_RDATA(0x008AFAEC)
+const Rdata_008AFAEC NFS_COPY_NAME(rdata_008AFAEC) = {
+    "ColourBloomIntensity", {}
+};
+
+NFS_COPY_RDATA(0x008AFB04)
+const Rdata_008AFB04 NFS_COPY_NAME(rdata_008AFB04) = "BlackBloomIntensity";
+
+NFS_COPY_RDATA(0x008AFB24)
+const float NFS_COPY_NAME(rdata_008AFB24) = 0.333f;
+
+NFS_COPY_RDATA(0x008AFB28)
+const float NFS_COPY_NAME(rdata_008AFB28) = 0.3334f;
+
+NFS_COPY_RDATA(0x008AFB44)
+const Rdata_008AFB44 NFS_COPY_NAME(rdata_008AFB44) = "shadowLevel";
+
+NFS_COPY_RDATA(0x008AFB50)
+const Rdata_008AFB50 NFS_COPY_NAME(rdata_008AFB50) = {"shader", {}};
+
+NFS_COPY_RDATA(0x008AFED0)
+const Rdata_008AFED0 NFS_COPY_NAME(rdata_008AFED0) = {1.1, "UVESVIGNETTE", {}};
+
+NFS_COPY_RDATA(0x008B0014)
+const Rdata_008B0014 NFS_COPY_NAME(rdata_008B0014) = {"MovieTexture", {}};
+
+NFS_COPY_RDATA(0x008B0040)
+const Rdata_008B0040 NFS_COPY_NAME(rdata_008B0040) = "eMeshRender";
+
+NFS_COPY_RDATA(0x008B004C)
+const Group_008B004C NFS_COPY_NAME(group_008B004C) = {
+    {5.960465e-8f, 0x6465654eu, {0x726f6620u, 0x65705320u}, {0x65, 0x64, 0x99}},
+    " Most Wanted"
+};
+NFS_COPY_ALIAS(rdata_008B004C, group_008B004C, 0);
+NFS_COPY_ALIAS(rdata_008B005F, group_008B004C, 19);
+
+NFS_COPY_RDATA(0x008B006C)
+const Rdata_008B006C NFS_COPY_NAME(rdata_008B006C) = {"GameFrame", {}};
+
+NFS_COPY_RDATA(0x008B0078)
+const Rdata_008B0078 NFS_COPY_NAME(rdata_008B0078) = {"IDI_ICON1", {}};
+
+NFS_COPY_RDATA(0x008B0084)
+const Rdata_008B0084 NFS_COPY_NAME(rdata_008B0084) = {
+    "g_vertexBufferHeaderPool", {}
+};
+
+NFS_COPY_RDATA(0x008B00A0)
+const Rdata_008B00A0 NFS_COPY_NAME(rdata_008B00A0) = {
+    "g_textureHeaderPool", {}
+};
+
+NFS_COPY_RDATA(0x008B00B8)
+const NfsDouble NFS_COPY_NAME(rdata_008B00B8) = 0.01953125;
+
+NFS_COPY_RDATA(0x008B0100)
+const NfsDouble NFS_COPY_NAME(rdata_008B0100) = 0.311;
+
+NFS_COPY_RDATA(0x008B0108)
+const NfsDouble NFS_COPY_NAME(rdata_008B0108) = 0.523;
+
+NFS_COPY_RDATA(0x008B0110)
+const NfsDouble NFS_COPY_NAME(rdata_008B0110) = 0.212;
+
+NFS_COPY_RDATA(0x008B0118)
+const NfsDouble NFS_COPY_NAME(rdata_008B0118) = 0.321;
+
+NFS_COPY_RDATA(0x008B0120)
+const NfsDouble NFS_COPY_NAME(rdata_008B0120) = 0.275;
+
+NFS_COPY_RDATA(0x008B0128)
+const NfsDouble NFS_COPY_NAME(rdata_008B0128) = 0.596;
+
+NFS_COPY_RDATA(0x008B0130)
+const NfsDouble NFS_COPY_NAME(rdata_008B0130) = 0.114;
+
+NFS_COPY_RDATA(0x008B0138)
+const NfsDouble NFS_COPY_NAME(rdata_008B0138) = 0.299;
+
+NFS_COPY_RDATA(0x008B0140)
+const NfsDouble NFS_COPY_NAME(rdata_008B0140) = 0.587;
+
+NFS_COPY_RDATA(0x008B0178)
+const NfsDouble NFS_COPY_NAME(rdata_008B0178) = 1.115;
+
+NFS_COPY_RDATA(0x008B0180)
+const NfsDouble NFS_COPY_NAME(rdata_008B0180) = 0.075;
+
+NFS_COPY_RDATA(0x008B0188)
+const Rdata_008B0188 NFS_COPY_NAME(rdata_008B0188) = {
+    1.0811f, {0x00002000u, 0x00010000u, 0x00000000u, 0x40490fdbu}
+};
+
+NFS_COPY_RDATA(0x008B2F0C)
+const float NFS_COPY_NAME(rdata_008B2F0C) = 1.75f;
+
+NFS_COPY_RDATA(0x008B2F10)
+const Rdata_008B2F10 NFS_COPY_NAME(rdata_008B2F10) = {
+    0.75f, {0x3f800000u, 0x3f000000u, 0x3fa00000u}
+};
+
+NFS_COPY_RDATA(0x008B2FD4)
+const Rdata_008B2FD4 NFS_COPY_NAME(rdata_008B2FD4) = {
+    1.4f, {0x42480000u, 0x40000000u, 0x3ba3d70au, 0x3ba3d70au}
+};
+
+NFS_COPY_RDATA(0x008B4BAC)
+const float NFS_COPY_NAME(rdata_008B4BAC) = -0.29999995f;
+
+NFS_COPY_RDATA(0x008C1938)
+const Rdata_008C1938 NFS_COPY_NAME(rdata_008C1938) = "Created Texture Element";
+
+// World shader catalogue metadata.
+NFS_COPY_RDATA(0x008AE7D4)
+const Rdata_008AE7D4 NFS_COPY_NAME(rdata_008AE7D4) = {"fx\\world.efx", {}};
+
+NFS_COPY_RDATA(0x008AE7E4)
+const Rdata_008AE7E4 NFS_COPY_NAME(rdata_008AE7E4) = "WorldShader";
+
+// Persistent graphics setting names read by the renderer and published by the UI.
+NFS_COPY_RDATA(0x008AEA30)
+const Rdata_008AEA30 NFS_COPY_NAME(rdata_008AEA30) = {"g_VisualTreatment", {}};
+
+NFS_COPY_RDATA(0x008AEA44)
+const Rdata_008AEA44 NFS_COPY_NAME(rdata_008AEA44) = {"g_ShadowDetail", {}};
+
+NFS_COPY_RDATA(0x008AEA60)
+const Rdata_008AEA60 NFS_COPY_NAME(rdata_008AEA60) = {"g_PerformanceLevel", {}};
+
+NFS_COPY_RDATA(0x008AEA74)
+const Rdata_008AEA74 NFS_COPY_NAME(rdata_008AEA74) = {"g_RacingResolution", {}};
+
+NFS_COPY_RDATA(0x008AEA88)
+const Rdata_008AEA88 NFS_COPY_NAME(rdata_008AEA88) = {"g_TextureFiltering", {}};
+
+NFS_COPY_RDATA(0x008AEA9C)
+const Rdata_008AEA9C NFS_COPY_NAME(rdata_008AEA9C) = {"g_RainEnable", {}};
+
+NFS_COPY_RDATA(0x008AEAAC)
+const Rdata_008AEAAC NFS_COPY_NAME(rdata_008AEAAC) = "g_FSAALevel";
+
+NFS_COPY_RDATA(0x008AEAB8)
+const Rdata_008AEAB8 NFS_COPY_NAME(rdata_008AEAB8) = {"g_OverBrightEnable", {}};
+
+NFS_COPY_RDATA(0x008AEACC)
+const Rdata_008AEACC NFS_COPY_NAME(rdata_008AEACC) = {"g_CarLodLevel", {}};
+
+NFS_COPY_RDATA(0x008AEADC)
+const Rdata_008AEADC NFS_COPY_NAME(rdata_008AEADC) = "g_WorldLodLevel";
+
+NFS_COPY_RDATA(0x008AEAEC)
+const Rdata_008AEAEC NFS_COPY_NAME(rdata_008AEAEC) = {
+    "g_ParticleSystemEnable", {}
+};
+
+NFS_COPY_RDATA(0x008AEB04)
+const Rdata_008AEB04 NFS_COPY_NAME(rdata_008AEB04) = {"g_MotionBlurEnable", {}};
+
+NFS_COPY_RDATA(0x008AEB18)
+const Rdata_008AEB18 NFS_COPY_NAME(rdata_008AEB18) = {
+    "g_RoadReflectionEnable", {}
+};
+
+NFS_COPY_RDATA(0x008AEB30)
+const Rdata_008AEB30 NFS_COPY_NAME(rdata_008AEB30) = {
+    "g_CarEnvironmentMapUpdateData", {}
+};
+
+NFS_COPY_RDATA(0x008AEB50)
+const Rdata_008AEB50 NFS_COPY_NAME(rdata_008AEB50) = {
+    "g_CarEnvironmentMapEnable", {}
+};
+
+NFS_COPY_RDATA(0x008ADE98)
+const Rdata_008ADE98 NFS_COPY_NAME(rdata_008ADE98) = "NFS Most Wanted";
+
+NFS_COPY_RDATA(0x00899D6C)
+const Rdata_00899D6C NFS_COPY_NAME(texturePackPoolDescriptor) = {
+    0.45f, "TexturePackSlotPool"
+};
+NFS_COPY_ALIAS(rdata_00899D6C, texturePackPoolDescriptor, 0);
+
+NFS_COPY_RDATA(0x00899DDC)
+const Rdata_00899DDC NFS_COPY_NAME(polygonPoolDescriptor) = {
+    0.000015259022f, "ePolySlotPool", {}
+};
+NFS_COPY_ALIAS(rdata_00899DDC, polygonPoolDescriptor, 0);
+
+NFS_COPY_RDATA(0x008AF2B8)
+const float NFS_COPY_NAME(screenPassWideScale) = 3.3333333f;
+NFS_COPY_ALIAS(rdata_008AF2B8, screenPassWideScale, 0);
+
+using SunFlareDemoNameStorage = char[8];
+NFS_COPY_RDATA(0x008AF998)
+const SunFlareDemoNameStorage NFS_COPY_NAME(sunFlareDemoName) = "E3DEMO";
+
+using RainDropTextureNameStorage = char[12];
+NFS_COPY_RDATA(0x008AF9F8)
+const RainDropTextureNameStorage NFS_COPY_NAME(rainDropTextureName) = "RAINDROPPC";
+
+using TrackBarrierTexturePrefixStorage = char[20];
+NFS_COPY_RDATA(0x008AFFEC)
+const TrackBarrierTexturePrefixStorage NFS_COPY_NAME(trackBarrierTexturePrefix) = "SFX_TRACKBARRIER";
+
+}  // namespace nfs::copy

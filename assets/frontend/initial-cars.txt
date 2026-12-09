@@ -1,0 +1,5 @@
+# Reset and checksum sources; names and resource paths remain external data.
+bundle GLOBAL/GlobalB.lzc
+attributes GLOBAL/attributes.bin db
+attributes GLOBAL/FE_ATTRIB.bin frontend
+career M3GTRCAREERSTART

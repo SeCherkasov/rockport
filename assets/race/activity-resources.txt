@@ -1,0 +1,2 @@
+# AnimationResources directory and shared ICE tracks for gameplay NIS.
+directory GLOBAL/InGameB.lzc

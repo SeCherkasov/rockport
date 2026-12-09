@@ -1,0 +1,3 @@
+# AICopManager::PlaceRoadblockParts 43E4xx external scenery resources.
+2 9663ad06 XO_Sawhorse_1b_00
+3 ca89ef8f XO_SpikeBelt_1b_DW_00

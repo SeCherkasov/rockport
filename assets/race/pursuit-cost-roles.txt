@@ -1,0 +1,6 @@
+# Special ground attachment roles from AIPursuit::OnAttached (423DF0).
+# Other ground vehicle names use the ordinary attachment count.
+copcross
+copsuv
+copsuvl
+copsporthench

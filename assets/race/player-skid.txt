@@ -1,0 +1,10 @@
+# WheelSoundController original scalar defaults (data008EE6A8..BC,
+# copied into data008EEB08..14 by885850). Curves and samples remain in ABKC.
+ahead 5
+up 3
+longitudinal 200
+lateral 81
+output-low 0
+output-high 1023
+input-low 4000
+input-high 10000

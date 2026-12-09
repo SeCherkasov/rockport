@@ -1,0 +1,8 @@
+# 74B8B0 bindings, fixed frontend kind 2 (73E2F0), zero-heat world (74BC20).
+# Numeric channels and curves are read from the supplied attributes.bin.
+garage 339f7d3d eec2271a
+world 339f7d3d eec2271a
+# Kind 1 binds the cinematic look at IVisualTreatment+1AC (74B8CD..74B912).
+cinematic 339f7d3d ee6074a3
+effect 6ab2d241 bfa7b6ac
+vignette UVESVIGNETTE

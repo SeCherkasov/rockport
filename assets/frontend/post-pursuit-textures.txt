@@ -1,0 +1,17 @@
+# HashForMode_57D380: GameLanguage 0 and unknown values use ENG.
+archive GLOBAL/DYNTEX.BIN
+ticket 0 BUSTED_ENG
+ticket 1 BUSTED_FRE
+ticket 2 BUSTED_GER
+ticket 3 BUSTED_ITA
+ticket 4 BUSTED_SPA
+ticket 5 BUSTED_DUT
+ticket 6 BUSTED_SWE
+ticket 7 BUSTED_DAN
+ticket 8 BUSTED_KOR
+# CHI is requested even when the installed archive does not supply it.
+ticket 9 BUSTED_CHI
+ticket 10 BUSTED_JAP
+ticket 11 BUSTED_THA
+ticket 12 BUSTED_POL
+ticket 13 BUSTED_FIN

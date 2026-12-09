@@ -1,0 +1,19 @@
+#include "game/frontend/scripts/fereflist.h"
+#include "core/hook.h"
+
+NFS_BIND_CODE(0x005ad430, nfs::frontend::FERefList::BorrowedSource);
+NFS_DIAGNOSTIC_CODE(0x005ad430, nfs::frontend::FERefList::BorrowedSource);
+NFS_BIND_CODE(0x005b2660, nfs::frontend::FERefList::Contains);
+NFS_DIAGNOSTIC_CODE(0x005b2660, nfs::frontend::FERefList::Contains);
+NFS_BIND_CODE(0x005b26a0, nfs::frontend::FERefList::IndexOf);
+NFS_DIAGNOSTIC_CODE(0x005b26a0, nfs::frontend::FERefList::IndexOf);
+NFS_BIND_CODE(0x005b26e0, nfs::frontend::FERefList::Unlink);
+NFS_DIAGNOSTIC_CODE(0x005b26e0, nfs::frontend::FERefList::Unlink);
+NFS_BIND_CODE(0x005b2730, nfs::frontend::FERefList::PopHead);
+NFS_DIAGNOSTIC_CODE(0x005b2730, nfs::frontend::FERefList::PopHead);
+NFS_BIND_CODE(0x005b2750, nfs::frontend::FERefList::PopTail);
+NFS_DIAGNOSTIC_CODE(0x005b2750, nfs::frontend::FERefList::PopTail);
+NFS_BIND_CODE(0x005b2770, nfs::frontend::FERefList::NodeAt);
+NFS_DIAGNOSTIC_CODE(0x005b2770, nfs::frontend::FERefList::NodeAt);
+NFS_BIND_CODE(0x005b27a0, nfs::frontend::FERefList::Count);
+NFS_DIAGNOSTIC_CODE(0x005b27a0, nfs::frontend::FERefList::Count);

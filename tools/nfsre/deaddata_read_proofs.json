@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "policy": "Manual machine-code witnesses for this exact snapshot. Changed inputs require fresh disassembly/path review; do not refresh hashes alone. One point proves owner liveness, not full size or every byte read.",
+  "sha256": {
+    "original": "80774c2e5d619b4f120b48d4462896fd504c263399d203a238769cffde1d253c",
+    "built": "7e1f1544f89be69bf1f8c1128bae4795f985517ca3d34af619ef755ab26da65b",
+    "view": "ea7a3aba5f0f75b6cfd431346faa9a604c2876f5b09890baaa97bf766f3906d2",
+    "library": "5f99c02c6d405d7414eeba81df40ebbe21eca1aa2d4726d837027f90d5e4d8af"
+  },
+  "reads": [
+    {
+      "owner": "0x008F1554",
+      "size": 2048,
+      "section": "data",
+      "point": "0x008F1554",
+      "width": 4,
+      "base": "0x008F1550",
+      "reader": "0x004E42A0",
+      "owner_sha256": "120f11cf4a1a6b880d1d219d2c5c782396f0c9ac87d90de71b4787a10f4d1d60",
+      "witness": "Original 4E435D/4E436C indexed DWORD; view C51EDD -> C52078, C5207C base, C52081 x>>6, C52084 load. shape=0, decibels=0, x=64 reads base+4."
+    },
+    {
+      "owner": "0x008FAF28",
+      "size": 1612,
+      "section": "data",
+      "point": "0x008FAF28",
+      "width": 4,
+      "base": "0x008FAF20",
+      "reader": "0x006CB190",
+      "owner_sha256": "1056d878516f015e1a5688516285068e482602557ad0f0ad2eb3b091705048ee",
+      "witness": "Original 6CB1D0 fld; view AA7081 base, AA70AA/AE compare, AA70B3 fld[eax+8]. Inputs equal the two keys of the nonzero first row read base+8."
+    },
+    {
+      "owner": "0x00894199",
+      "size": 35,
+      "section": "rdata",
+      "point": "0x008941A1",
+      "width": 1,
+      "base": "0x00894160",
+      "reader": "0x00462A80",
+      "owner_sha256": "e461cccb10806d26ccd4bee57efb0fd06e4040e1a0febfba6955f3256c24fbee",
+      "witness": "Original 462B08 indexed byte; view DDFB10/12 state=0, DDFB6D/72 class table, DDFB79 state+class*8, DDFB7C/81 state grid. Valid format %s: percent class=1 -> state=1; s class=8 -> index=65 reads 8941A1, with valid sink/varargs."
+    }
+  ]
+}

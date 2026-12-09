@@ -1,0 +1,154 @@
+#include "game/video/vp6/vp6_frame_filters.h"
+#include "core/field.h"
+#include "core/fill.h"
+#include "core/hook.h"
+#include "core/opaque.h"
+#include "core/original.h"
+
+// FilterBand, EA library unit 15.
+
+namespace nfs::video {
+namespace {
+
+template <class T>
+T& At(void* base, unsigned offset) {
+    return *reinterpret_cast<T*>(static_cast<unsigned char*>(base) + offset);
+}
+
+// Absolute difference in the form the original takes it: `b - a` when that
+// is above zero, `a - b` otherwise.
+inline int Distance_80200b(int a, int b) {
+    const int difference = b - a;
+    return difference > 0 ? difference : a - b;
+}
+
+// One line of eight pixels across a block edge: w1..w8 at edge[-4 * pitch]
+// through edge[3 * pitch], the edge pixel being w5. Both halves' variances
+// (sum of squares less ((s + 1) >> 1) * (s >> 1)) are added to sums[low] and
+// sums[high]; when both are below `flat` and |w5 - w4| is below the
+// threshold the eight pixels are smoothed into out (same offsets) and the
+// answer is true. Every read comes before the first write, as in the
+// original, so `out` may be `edge` itself.
+bool SmoothLine_80200b(const unsigned char* edge, unsigned char* out,
+                       int pitch, int threshold, int flat, int* sums,
+                       unsigned low, unsigned high) {
+    const int w1 = edge[-4 * pitch];
+    const int w2 = edge[-3 * pitch];
+    const int w3 = edge[-2 * pitch];
+    const int w4 = edge[-1 * pitch];
+    const int w5 = edge[0];
+    const int w6 = edge[1 * pitch];
+    const int w7 = edge[2 * pitch];
+    const int w8 = edge[3 * pitch];
+    const int leftSum = w1 + w2 + w3 + w4;
+    const int rightSum = w5 + w6 + w7 + w8;
+    int left = w1 * w1 + w2 * w2 + w3 * w3 + w4 * w4;
+    int right = w5 * w5 + w6 * w6 + w7 * w7 + w8 * w8;
+    left -= ((leftSum + 1) >> 1) * (leftSum >> 1);
+    right -= ((rightSum + 1) >> 1) * (rightSum >> 1);
+    sums[low] += left;
+    sums[high] += right;
+    if (!(left < flat && right < flat && w5 - w4 < threshold &&
+          w4 - w5 < threshold)) {
+        return false;
+    }
+    const int outerLeft = edge[-5 * pitch];
+    const int outerRight = edge[4 * pitch];
+    const int pl = Distance_80200b(outerLeft, w1) < threshold ? outerLeft
+                                                              : w1;
+    const int pr = Distance_80200b(outerRight, w8) < threshold ? outerRight
+                                                               : w8;
+    int acc = pl * 3 + w1 + w2 + w3 + w4 + 4;
+    out[-4 * pitch] =
+        static_cast<unsigned char>(((w1 + acc) * 2 - w4 + w5) >> 4);
+    acc += w5 - pl;
+    out[-3 * pitch] =
+        static_cast<unsigned char>(((w2 + acc) * 2 - w5 + w6) >> 4);
+    acc += w6 - pl;
+    out[-2 * pitch] =
+        static_cast<unsigned char>(((w3 + acc) * 2 - w6 + w7) >> 4);
+    acc += w7 - pl;
+    out[-1 * pitch] = static_cast<unsigned char>(
+        ((acc + w4) * 2 - w7 - w1 + pl + w8) >> 4);
+    acc += w8 - w1;
+    out[0] = static_cast<unsigned char>(
+        ((w5 + acc) * 2 - w8 - w2 + pr + w1) >> 4);
+    acc += pr - w2;
+    out[1 * pitch] =
+        static_cast<unsigned char>(((w6 + acc) * 2 - w3 + w2) >> 4);
+    acc += pr - w3;
+    out[2 * pitch] =
+        static_cast<unsigned char>(((w7 + acc) * 2 - w4 + w3) >> 4);
+    acc += pr + w8;
+    out[3 * pitch] = static_cast<unsigned char>((acc * 2 - w5 - w4) >> 4);
+    return true;
+}
+
+int Flatness_80200b(int threshold) {
+    return static_cast<int>(static_cast<unsigned>(threshold) *
+                            static_cast<unsigned>(threshold) * 3u) >>
+           5;
+}
+
+}  // namespace
+
+// 0x0080200B, 1695 bytes. The low-mode band filter stored at 0x009C6AA4 and
+// called by 0x0080399D with (context, source, target, stride, count, first,
+// thresholds) for every band after the first. Two passes.
+// First the horizontal edge between this band and the one above: for each
+// of the `count` blocks from `first` (unsigned `jb` at 0x008023D8) and each
+// of its eight columns, the eight pixels from four rows above to three rows
+// below the band's top in `source` are smoothed into `target` when flat
+// (threshold from [[context+0x24] + (block + count) * 4], variances added
+// to [[context+0x28]] at block and block + count), otherwise copied as they
+// are (0x0080235B). Then the vertical edges between neighbours of the band
+// above, in place in `target` eight rows up: blocks from `first` while
+// below count + first - 1, eight rows each, the same smoothing along the
+// row with the threshold of block + 1 and the variances at block and
+// block + 1, and nothing when not flat. Cdecl, seven stack words, bare
+// `ret`.
+void Vp6FrameFilters::FilterBandLow(void* context, const unsigned char* source,
+                       unsigned char* target, int stride, unsigned count,
+                       unsigned first, const int* thresholds) {
+    const unsigned end = count + first;
+    for (unsigned block = first; block < end; ++block) {
+        const int* const quant = At<const int*>(context, 0x24);
+        const int threshold = thresholds[quant[block + count]];
+        const int flat = Flatness_80200b(threshold);
+        const unsigned char* in = source + (block - first) * 8u;
+        unsigned char* out = target + (block - first) * 8u;
+        for (int column = 8; column != 0; --column) {
+            if (!SmoothLine_80200b(in, out, stride, threshold, flat,
+                                   At<int*>(context, 0x28), block,
+                                   block + count)) {
+                out[-4 * stride] = in[-4 * stride];
+                out[-3 * stride] = in[-3 * stride];
+                out[-2 * stride] = in[-2 * stride];
+                out[-1 * stride] = in[-1 * stride];
+                out[0] = in[0];
+                out[1 * stride] = in[1 * stride];
+                out[2 * stride] = in[2 * stride];
+                out[3 * stride] = in[3 * stride];
+            }
+            ++in;
+            ++out;
+        }
+    }
+    unsigned char* const above = target - stride * 8 + 8;
+    for (unsigned block = first; block < end - 1u; ++block) {
+        const int* const quant = At<const int*>(context, 0x24);
+        const int threshold = thresholds[quant[block + 1u]];
+        const int flat = Flatness_80200b(threshold);
+        unsigned char* row = above + (block - first) * 8u;
+        for (int line = 8; line != 0; --line) {
+            SmoothLine_80200b(row, row, 1, threshold, flat,
+                              At<int*>(context, 0x28), block, block + 1u);
+            row += stride;
+        }
+    }
+}
+
+}  // namespace nfs::video
+
+NFS_BIND_CODE(0x0080200b, nfs::video::Vp6FrameFilters::FilterBandLow);
+NFS_DIAGNOSTIC_CODE(0x0080200b, nfs::video::Vp6FrameFilters::FilterBandLow);

@@ -1,0 +1,8 @@
+# Single-player race interface resources (HudResourceManager lifecycle).
+GLOBAL/InGameA.bun
+GLOBAL/InGameB.lzc
+LANGUAGES/LanguageTextures.bin
+hud-textures race GLOBAL/HUDTEXRACE.BIN
+hud-textures drag GLOBAL/HUDTEXDRAG.BIN
+# Common vehicle/particle atlas; FNG ownership remains with the screen packages.
+textures GLOBAL/INGAMEC.BUN

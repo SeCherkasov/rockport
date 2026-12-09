@@ -1,0 +1,23 @@
+#include "game/containers/key_insertion.h"
+#include "core/hook.h"
+
+NFS_BIND_CODE(0x00457270, nfs::containers::KeyInsertion::SortTypeHandlers);
+NFS_DIAGNOSTIC_CODE(0x00457270, nfs::containers::KeyInsertion::SortTypeHandlers);
+NFS_BIND_CODE(0x005ed100, nfs::containers::KeyInsertion::SortGameplayEntries);
+NFS_DIAGNOSTIC_CODE(0x005ed100, nfs::containers::KeyInsertion::SortGameplayEntries);
+NFS_BIND_CODE(0x004cbb90, nfs::containers::KeyInsertion::SortAudioEffects);
+NFS_DIAGNOSTIC_CODE(0x004cbb90, nfs::containers::KeyInsertion::SortAudioEffects);
+NFS_BIND_CODE(0x005d5530, nfs::containers::KeyInsertion::SortResolvers);
+NFS_DIAGNOSTIC_CODE(0x005d5530, nfs::containers::KeyInsertion::SortResolvers);
+NFS_BIND_CODE(0x005d55e0, nfs::containers::KeyInsertion::SortBuiltins);
+NFS_DIAGNOSTIC_CODE(0x005d55e0, nfs::containers::KeyInsertion::SortBuiltins);
+NFS_BIND_CODE(0x005ed2e0, nfs::containers::KeyInsertion::SortGameplayKeys);
+NFS_DIAGNOSTIC_CODE(0x005ed2e0, nfs::containers::KeyInsertion::SortGameplayKeys);
+NFS_BIND_CODE(0x005ed4c0, nfs::containers::KeyInsertion::SortGameplayRecords);
+NFS_DIAGNOSTIC_CODE(0x005ed4c0, nfs::containers::KeyInsertion::SortGameplayRecords);
+NFS_BIND_CODE(0x0072e6e0, nfs::containers::KeyInsertion::SortRelocations);
+NFS_DIAGNOSTIC_CODE(0x0072e6e0, nfs::containers::KeyInsertion::SortRelocations);
+NFS_BIND_CODE(0x0070e000, nfs::containers::KeyInsertion::SortRequestWords);
+NFS_DIAGNOSTIC_CODE(0x0070e000, nfs::containers::KeyInsertion::SortRequestWords);
+NFS_BIND_CODE(0x0070e250, nfs::containers::KeyInsertion::SortPursuitWords);
+NFS_DIAGNOSTIC_CODE(0x0070e250, nfs::containers::KeyInsertion::SortPursuitWords);

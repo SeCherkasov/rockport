@@ -1,0 +1,51 @@
+// Historical records still referenced by the game or its comparison code.
+#define NFS_COPY_DEFINITIONS
+#include "core/original_data/dead/objects.h"
+
+namespace nfs::copy {
+
+NFS_COPY_REF(rdata_008A8680);
+NFS_COPY_REF(rdata_008A869C);
+NFS_COPY_REF(rdata_008A86B0);
+NFS_COPY_REF(rdata_008A86CC);
+NFS_COPY_REF(rdata_008A86E8);
+NFS_COPY_REF(rdata_008A8700);
+NFS_COPY_REF(rdata_008A8724);
+NFS_COPY_REF(rdata_008A8744);
+NFS_COPY_REF(rdata_008A8768);
+NFS_COPY_REF(rdata_008A8784);
+
+NFS_COPY_DATA(0x008F7EAC)
+NfsPtr NFS_COPY_NAME(data_008F7EAC) = rdata_008A8784_ref;
+
+NFS_COPY_DATA(0x008F7EB0)
+NfsPtr NFS_COPY_NAME(data_008F7EB0) = rdata_008A8768_ref;
+
+NFS_COPY_DATA(0x008F7EB4)
+NfsPtr NFS_COPY_NAME(data_008F7EB4) = rdata_008A8744_ref;
+
+NFS_COPY_DATA(0x008F7EB8)
+NfsPtr NFS_COPY_NAME(data_008F7EB8) = rdata_008A8724_ref;
+
+NFS_COPY_DATA(0x008F7EBC)
+NfsPtr NFS_COPY_NAME(data_008F7EBC) = rdata_008A8700_ref;
+
+NFS_COPY_DATA(0x008F7EC0)
+NfsPtr NFS_COPY_NAME(data_008F7EC0) = rdata_008A86E8_ref;
+
+NFS_COPY_DATA(0x008F7EC4)
+NfsPtr NFS_COPY_NAME(data_008F7EC4) = rdata_008A86CC_ref;
+
+NFS_COPY_DATA(0x008F7EC8)
+NfsPtr NFS_COPY_NAME(data_008F7EC8) = rdata_008A86B0_ref;
+
+NFS_COPY_DATA(0x008F7ECC)
+NfsPtr NFS_COPY_NAME(data_008F7ECC) = rdata_008A869C_ref;
+
+NFS_COPY_DATA(0x008F7ED0)
+NfsPtr NFS_COPY_NAME(data_008F7ED0) = rdata_008A8680_ref;
+
+NFS_COPY_DATA(0x008F86E8)
+uint32_t NFS_COPY_NAME(data_008F86E8) = 0x00000001u;
+
+}  // namespace nfs::copy

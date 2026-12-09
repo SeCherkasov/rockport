@@ -1,0 +1,20 @@
+# UpdateLightTextures505350: data8F2434 -> bss915114 (three light textures).
+# LightFlare505380 does not consume SunResources503790's shader9 table915A18.
+texture 0 8868656f
+texture 1 88d8e8a2
+texture 2 3394fe62
+# Images belong to the boot GlobalB.lzc texture owner shared with the race.
+# flare_glow::Layers: type and original lightflare collection.
+flare 1 b60dac69
+flare 2 d364e8ac
+flare 3 30ea58b4
+# CreateLightFlares74DF10 police markers; UpdateLightFlareParameters502640.
+flare 5 f51bf17f
+flare 6 dde4b816
+flare 7 44c51b58
+flare 10 93007a08
+flare 11 0299e454
+flare 12 47cb2ad7
+# Original flare_glow row21 (8F2834), deliberately excluded from attribute refresh.
+# min/max size, RGBA, facing exponent, eye offset, min/max depth scale, texture index.
+pooled-sun 1 20 255 255.5 255 255 1 5 0.8 1 1

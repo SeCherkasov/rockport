@@ -1,0 +1,6 @@
+# TrackStreamer section directory and its original stream file slot.
+track TRACKS/L2RA.BUN
+stream 1 TRACKS/STREAML2RA.BUN
+texture GLOBAL/GlobalB.lzc 443bac6f
+texture GLOBAL/InGameA.bun
+preculler TRACKS/PrecullerBooBooScript.hoo
